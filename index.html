@@ -3515,7 +3515,7 @@
               <div><strong>Android（Chrome）：</strong>點選右上角「⋮」選單 → 選擇「加到主畫面」或「安裝應用程式」。</div>
             </div>
             <div class="flex items-center justify-end gap-2">
-              <a id="btn-download-home-icon" download="tokyo-trip-home-icon.svg" class="px-3 py-1.5 text-[11px] font-bold rounded-lg border inline-flex items-center gap-1 cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent);">
+              <a id="btn-download-home-icon" download="tokyo-trip-home-icon.png" class="px-3 py-1.5 text-[11px] font-bold rounded-lg border inline-flex items-center gap-1 cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent);">
                 <i class="fa-solid fa-image"></i><span>下載目前風格圖示</span>
               </a>
             </div>
@@ -5204,8 +5204,326 @@
       </svg>`;
     }
 
-    function buildHomeScreenIconDataUrl(size = 512) {
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildThemeBrandSvgMarkup(size, true));
+    const homeIconPngCache = new Map();
+
+    function drawStarPolygon(ctx, cx, cy, spikes, outerR, innerR) {
+      let rot = Math.PI / 2 * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+    }
+
+    function renderHomeScreenIconPngDataUrl(size = 512, themeKey = state?.theme || 'minimal') {
+      const cacheKey = `${themeKey}_${size}`;
+      if (homeIconPngCache.has(cacheKey)) {
+        return homeIconPngCache.get(cacheKey);
+      }
+
+      const p = getThemeIconPalette();
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildThemeBrandSvgMarkup(size, true));
+      }
+
+      const s = size / 512;
+      ctx.save();
+      ctx.scale(s, s);
+
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, p.bgStart);
+      grad.addColorStop(1, p.bgEnd);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      if (themeKey === 'sketch') {
+        const ink = p.mountainStroke;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        drawStarPolygon(ctx, 112, 112, 4, 26, 8);
+        ctx.fillStyle = p.starFill;
+        ctx.fill();
+        ctx.lineWidth = 5.5;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+
+        drawStarPolygon(ctx, 236, 98, 5, 19, 8);
+        ctx.fillStyle = p.starSecondary;
+        ctx.fill();
+        ctx.lineWidth = 4.5;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(52, 396);
+        ctx.bezierCurveTo(108, 326, 156, 238, 202, 184);
+        ctx.bezierCurveTo(218, 176, 234, 178, 248, 188);
+        ctx.bezierCurveTo(296, 242, 348, 328, 404, 396);
+        ctx.closePath();
+        ctx.fillStyle = p.mountainFill;
+        ctx.fill();
+        ctx.lineWidth = 7.5;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(166, 226);
+        ctx.bezierCurveTo(180, 202, 192, 189, 202, 184);
+        ctx.bezierCurveTo(216, 177, 232, 179, 248, 188);
+        ctx.lineTo(276, 230);
+        ctx.lineTo(248, 225);
+        ctx.lineTo(222, 236);
+        ctx.lineTo(196, 224);
+        ctx.closePath();
+        ctx.fillStyle = p.snowFill;
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(366, 106);
+        ctx.lineTo(366, 178);
+        ctx.lineWidth = 6.5;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(342, 178);
+        ctx.lineTo(390, 178);
+        ctx.lineTo(424, 396);
+        ctx.lineTo(308, 396);
+        ctx.closePath();
+        ctx.fillStyle = p.towerFill;
+        ctx.fill();
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(326, 258);
+        ctx.quadraticCurveTo(366, 253, 406, 258);
+        ctx.moveTo(318, 320);
+        ctx.quadraticCurveTo(366, 315, 414, 320);
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = p.snowFill;
+        ctx.stroke();
+      } else if (themeKey === 'blocks') {
+        const shellStroke = '#153656';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 6.5;
+        ctx.strokeStyle = shellStroke;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(196, 160, 22, 13);
+        ctx.strokeRect(196, 160, 22, 13);
+        ctx.fillRect(254, 160, 22, 13);
+        ctx.strokeRect(254, 160, 22, 13);
+
+        ctx.beginPath();
+        ctx.moveTo(180, 173);
+        ctx.lineTo(292, 173);
+        ctx.lineTo(292, 226);
+        ctx.lineTo(260, 226);
+        ctx.lineTo(246, 211);
+        ctx.lineTo(232, 226);
+        ctx.lineTo(214, 211);
+        ctx.lineTo(198, 226);
+        ctx.lineTo(180, 226);
+        ctx.closePath();
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(154, 213, 24, 13);
+        ctx.strokeRect(154, 213, 24, 13);
+        ctx.fillRect(224, 213, 24, 13);
+        ctx.strokeRect(224, 213, 24, 13);
+
+        ctx.fillRect(132, 226, 214, 54);
+        ctx.strokeRect(132, 226, 214, 54);
+        ctx.fillRect(74, 280, 276, 62);
+        ctx.strokeRect(74, 280, 276, 62);
+
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(366, 84, 20, 40);
+        ctx.strokeRect(366, 84, 20, 40);
+        ctx.fillRect(330, 124, 92, 44);
+        ctx.strokeRect(330, 124, 92, 44);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(314, 168, 124, 46);
+        ctx.strokeRect(314, 168, 124, 46);
+
+        ctx.beginPath();
+        ctx.moveTo(300, 214);
+        ctx.lineTo(452, 214);
+        ctx.lineTo(452, 342);
+        ctx.lineTo(404, 342);
+        ctx.lineTo(404, 294);
+        ctx.arc(376, 294, 28, 0, Math.PI, true);
+        ctx.lineTo(348, 342);
+        ctx.lineTo(300, 342);
+        ctx.closePath();
+        ctx.fillStyle = '#ef4444';
+        ctx.fill();
+        ctx.stroke();
+      } else if (themeKey === 'royal') {
+        drawStarPolygon(ctx, 124, 135, 4, 31, 10);
+        ctx.fillStyle = p.towerFill;
+        ctx.fill();
+
+        drawStarPolygon(ctx, 248, 112, 4, 20, 7);
+        ctx.fillStyle = p.snowFill;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(216, 178);
+        ctx.lineTo(92, 382);
+        ctx.lineTo(340, 382);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(220, 230, 255, 0.28)';
+        ctx.fill();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = p.snowFill;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(216, 178);
+        ctx.lineTo(172, 246);
+        ctx.lineTo(198, 258);
+        ctx.lineTo(216, 240);
+        ctx.lineTo(234, 258);
+        ctx.lineTo(260, 246);
+        ctx.closePath();
+        ctx.fillStyle = p.snowFill;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(358, 126);
+        ctx.lineTo(358, 192);
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = p.towerFill;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(334, 192);
+        ctx.lineTo(382, 192);
+        ctx.lineTo(414, 382);
+        ctx.lineTo(302, 382);
+        ctx.closePath();
+        ctx.fillStyle = p.towerFill;
+        ctx.fill();
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = p.snowFill;
+        ctx.stroke();
+
+        ctx.fillStyle = p.snowFill;
+        ctx.fillRect(316, 260, 84, 14);
+        ctx.fillRect(308, 316, 100, 12);
+      } else {
+        drawStarPolygon(ctx, 124, 134, 4, 30, 10);
+        ctx.fillStyle = p.towerFill;
+        ctx.fill();
+
+        drawStarPolygon(ctx, 248, 108, 4, 18, 6);
+        ctx.fillStyle = p.starSecondary;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(204, 198);
+        ctx.lineTo(236, 198);
+        ctx.lineTo(348, 386);
+        ctx.lineTo(92, 386);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(223, 235, 226, 0.26)';
+        ctx.fill();
+        ctx.lineWidth = 7.5;
+        ctx.strokeStyle = p.snowFill;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(204, 198);
+        ctx.lineTo(176, 244);
+        ctx.lineTo(198, 256);
+        ctx.lineTo(220, 238);
+        ctx.lineTo(242, 256);
+        ctx.lineTo(264, 244);
+        ctx.lineTo(236, 198);
+        ctx.closePath();
+        ctx.fillStyle = p.snowFill;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(352, 154);
+        ctx.lineTo(352, 206);
+        ctx.lineWidth = 8.5;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = p.towerFill;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(330, 206);
+        ctx.lineTo(374, 206);
+        ctx.lineTo(406, 386);
+        ctx.lineTo(298, 386);
+        ctx.closePath();
+        ctx.lineWidth = 7.5;
+        ctx.strokeStyle = p.snowFill;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(312, 276);
+        ctx.lineTo(392, 276);
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = p.towerFill;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(304, 330);
+        ctx.lineTo(400, 330);
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = p.starSecondary;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+      const dataUrl = canvas.toDataURL('image/png');
+      homeIconPngCache.set(cacheKey, dataUrl);
+      return dataUrl;
+    }
+
+    function buildHomeScreenIconDataUrl(size = 512, themeKey = state?.theme || 'minimal') {
+      return renderHomeScreenIconPngDataUrl(size, themeKey);
+    }
+
+    function replaceMetaLinkNode(id, rel, href, extraAttrs = {}) {
+      const existing = document.getElementById(id);
+      const node = document.createElement('link');
+      node.id = id;
+      node.rel = rel;
+      node.href = href;
+      Object.entries(extraAttrs).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+      });
+      if (existing && existing.parentNode) {
+        existing.parentNode.replaceChild(node, existing);
+      } else {
+        document.head.appendChild(node);
+      }
+      return node;
     }
 
     function syncBrandIcons() {
@@ -5213,6 +5531,7 @@
         const themeKey = state?.theme || 'minimal';
         const tMeta = THEME_META[themeKey] || THEME_META.minimal;
         const svgMarkup = buildThemeBrandSvgMarkup(512, true);
+        const revStamp = `${themeKey}-${Date.now()}`;
 
         document.querySelectorAll('#home-icon-switcher [data-icon-theme]').forEach(btn => {
           const isMatch = btn.getAttribute('data-icon-theme') === themeKey;
@@ -5232,42 +5551,45 @@
           guideTitle.textContent = `目前風格主畫面圖示：${tMeta.name}`;
         }
 
-        const icon192 = buildHomeScreenIconDataUrl(192);
-        const icon512 = buildHomeScreenIconDataUrl(512);
+        const icon192 = buildHomeScreenIconDataUrl(192, themeKey);
+        const icon512 = buildHomeScreenIconDataUrl(512, themeKey);
         const downloadIconLink = document.getElementById('btn-download-home-icon');
         if (downloadIconLink) {
           downloadIconLink.href = icon512;
-          downloadIconLink.download = `tokyo-trip-${themeKey}-icon.svg`;
+          downloadIconLink.download = `tokyo-trip-${themeKey}-icon.png`;
         }
 
-        const favLink = document.getElementById('favicon-link');
-        if (favLink) favLink.href = icon192;
-        const appleIconLink = document.getElementById('apple-touch-icon-link');
-        if (appleIconLink) appleIconLink.href = icon512;
+        const appleTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+        if (appleTitleMeta) {
+          appleTitleMeta.setAttribute('content', `${tMeta.name}·東京五日遊`);
+        }
+
+        replaceMetaLinkNode('favicon-link', 'icon', icon192, { type: 'image/png', sizes: '192x192' });
+        replaceMetaLinkNode('apple-touch-icon-link', 'apple-touch-icon', icon512, { sizes: '512x512' });
 
         const manifestLink = document.getElementById('pwa-manifest-link');
-        if (manifestLink) {
-          if (manifestLink.dataset.blobUrl) {
-            URL.revokeObjectURL(manifestLink.dataset.blobUrl);
-          }
-          const p = getThemeIconPalette();
-          const manifest = {
-            name: `日本東京五日遊 · ${tMeta.name} PWA`,
-            short_name: `東京五日遊·${tMeta.name}`,
-            start_url: './',
-            display: 'standalone',
-            background_color: p.bgStart,
-            theme_color: tMeta.color,
-            icons: [
-              { src: icon192, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-              { src: icon512, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
-            ]
-          };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const blobUrl = URL.createObjectURL(blob);
-          manifestLink.dataset.blobUrl = blobUrl;
-          manifestLink.href = blobUrl;
+        if (manifestLink && manifestLink.dataset.blobUrl) {
+          URL.revokeObjectURL(manifestLink.dataset.blobUrl);
         }
+        const p = getThemeIconPalette();
+        const manifest = {
+          id: `./?theme=${themeKey}&v=${revStamp}`,
+          name: `日本東京五日遊 · ${tMeta.name}`,
+          short_name: `${tMeta.name}·東京遊`,
+          start_url: `./?theme=${themeKey}`,
+          scope: './',
+          display: 'standalone',
+          background_color: p.bgStart,
+          theme_color: tMeta.color,
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const blobUrl = URL.createObjectURL(blob);
+        const updatedManifestLink = replaceMetaLinkNode('pwa-manifest-link', 'manifest', blobUrl);
+        updatedManifestLink.dataset.blobUrl = blobUrl;
       } catch (e) {
         // Ignore in sandboxed frames
       }
