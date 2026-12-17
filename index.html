@@ -726,31 +726,6 @@
       font-size: 0.78rem;
     }
 
-    @media (min-width: 640px) {
-      [data-theme="sketch"] .stop-spot-title {
-        font-size: 1.1rem;
-      }
-      [data-theme="sketch"] .stop-spot-time {
-        font-size: 1.42rem;
-      }
-    }
-
-    [data-theme="sketch"] .stop-spot-meta-chip,
-    [data-theme="sketch"] .stop-spot-note-box,
-    [data-theme="sketch"] .note-entry-desc {
-      font-size: 0.84rem;
-      line-height: 1.56;
-    }
-
-    [data-theme="sketch"] .day-tab-btn .text-xs {
-      font-size: 0.82rem;
-    }
-
-    [data-theme="sketch"] .day-tab-stop-pill {
-      font-size: 0.64rem;
-      padding: 0.14rem 0.28rem;
-    }
-
     .summary-stop-grid {
       display: grid;
       grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1726,9 +1701,14 @@
       transform: translate3d(0, 0, 0) scaleX(1);
     }
 
-    /* Rotate return plane to point cleanly toward arrival end */
+    /* Rotate return plane 180 degrees */
     .boarding-route-plane--return {
       transform: translate3d(0, 0, 0) rotate(180deg);
+    }
+
+    .boarding-route-plane--return i {
+      display: inline-block;
+      transform: rotate(180deg);
     }
 
     .boarding-route-plane i {
@@ -2041,72 +2021,12 @@
       pointer-events: none;
     }
 
-    .notes-overview-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.45rem;
-    }
-
-    @media (min-width: 640px) {
-      .notes-overview-strip {
-        gap: 0.55rem;
-      }
-    }
-
-    .notes-overview-stat {
-      padding: 0.5rem 0.65rem;
-      border-radius: calc(var(--radius-subtle) - 2px);
-      background-color: var(--bg-subtle);
-      border: 1px solid color-mix(in srgb, var(--border-color) 80%, transparent);
-      display: flex;
-      flex-direction: column;
-      gap: 0.14rem;
-    }
-
     .notes-overview-index {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
       padding-top: 0.25rem;
       border-top: 1px dashed color-mix(in srgb, var(--border-color) 75%, transparent);
-    }
-
-    .notes-overview-toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    @media (min-width: 640px) {
-      .notes-overview-toolbar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .notes-filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .notes-filter-btn {
-      padding: 0.28rem 0.62rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-surface);
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .notes-filter-btn[data-active="true"] {
-      background-color: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
     }
 
     .notes-overview-chip {
@@ -2518,11 +2438,7 @@
         align-items: start;
       }
 
-      /* ===================================================================
-         Theme-Specific Desktop Main View Layouts (lg: >= 1024px)
-         =================================================================== */
-
-      /* 1. 簡約時尚 (minimal): Calm editorial desktop layout with subtle top bar & generous spacing */
+      /* 1. 簡約時尚 (minimal) */
       [data-theme="minimal"] main.workspace-container {
         max-width: 64rem;
         gap: 1.15rem;
@@ -2540,7 +2456,7 @@
         box-shadow: 0 -4px 18px rgba(30, 42, 34, 0.06);
       }
 
-      /* 2. 手繪文青 (sketch): Scrapbook journal desktop layout with asymmetric lead card & cozy rhythm */
+      /* 2. 手繪文青 (sketch) */
       [data-theme="sketch"] main.workspace-container {
         max-width: 68rem;
         gap: 1.2rem;
@@ -2571,7 +2487,7 @@
         border-top-width: 2px;
       }
 
-      /* 3. 積木拼接 (blocks): Playful modular desktop grid with 3-column timeline & hard block framing */
+      /* 3. 積木拼接 (blocks) */
       [data-theme="blocks"] main.workspace-container {
         max-width: 74rem;
         gap: 1.15rem;
@@ -2598,7 +2514,7 @@
         box-shadow: 0 -4px 0 #153656;
       }
 
-      /* 4. 藍橘雜誌 (royal): Editorial magazine desktop spread with featured lead story & 2-column columns */
+      /* 4. 藍橘雜誌 (royal) */
       [data-theme="royal"] main.workspace-container {
         max-width: 70rem;
         gap: 1.15rem;
@@ -2871,27 +2787,65 @@
     }
 
     .settings-action-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem;
-      padding-top: 0.15rem;
-    }
-
-    @media (min-width: 640px) {
-      .settings-action-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.55rem;
-      }
-    }
-
-    .settings-action-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
       padding-top: 0.2rem;
+    }
+
+    .home-icon-guide-box {
+      padding: 0.78rem 0.88rem;
+      border-radius: var(--radius-subtle);
+      background-color: color-mix(in srgb, var(--bg-subtle) 78%, var(--bg-surface));
+      border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border-color));
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .home-icon-preview-frame {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+
+    .home-icon-switcher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    @media (min-width: 640px) {
+      .home-icon-switcher-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .home-icon-preset-btn {
+      padding: 0.36rem 0.5rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .home-icon-preset-btn[data-active="true"] {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
     .bottom-nav-btn {
@@ -3311,13 +3265,13 @@
         </div>
 
         <div id="notes-overview-body" class="space-y-2.5">
-        <div class="w-full">
-          <input id="notes-overview-search" type="search" placeholder="搜尋標題、路線或內容..." class="w-full px-3 py-2 text-xs rounded-xl border bg-transparent" style="border-color: var(--border-color); background-color: var(--bg-surface);" />
-        </div>
+          <div class="w-full">
+            <input id="notes-overview-search" type="search" placeholder="搜尋標題、路線或內容..." class="w-full px-3 py-2 text-xs rounded-xl border bg-transparent" style="border-color: var(--border-color); background-color: var(--bg-surface);" />
+          </div>
 
-        <div id="notes-overview-index" class="notes-overview-index">
-          <span class="text-xs" style="color: var(--text-muted);">尚無筆記可快速聯動，新增後即可一鍵定位。</span>
-        </div>
+          <div id="notes-overview-index" class="notes-overview-index">
+            <span class="text-xs" style="color: var(--text-muted);">尚無筆記可快速聯動，新增後即可一鍵定位。</span>
+          </div>
         </div>
       </div>
 
@@ -3519,6 +3473,9 @@
             <button type="button" id="btn-export-handbook" class="px-3.5 py-2 text-xs font-bold btn-accent flex items-center justify-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-book-open"></i><span>匯出旅遊手冊</span>
             </button>
+            <button type="button" id="btn-add-home-icon-guide" class="px-3.5 py-2 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 cursor-pointer" style="border-color: var(--accent); background-color: var(--accent-soft); color: var(--accent);">
+              <i class="fa-solid fa-mobile-screen-button"></i><span>加入主畫面圖示</span>
+            </button>
             <button type="button" id="btn-export-json" class="px-3.5 py-2 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-subtle); color: var(--text-primary);">
               <i class="fa-solid fa-download"></i><span>匯出 JSON</span>
             </button>
@@ -3529,6 +3486,39 @@
             <button type="button" id="btn-reset-trip" class="px-3.5 py-2 text-xs font-bold rounded-xl border flex items-center justify-center cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent-2);">
               重設 REV.250
             </button>
+          </div>
+
+          <div id="home-icon-guide-panel" class="home-icon-guide-box hidden" aria-live="polite">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div id="settings-home-icon-preview" class="home-icon-preview-frame" aria-hidden="true"></div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate" style="color: var(--text-primary);" id="home-icon-guide-title">目前風格主畫面圖示：簡約時尚</div>
+                  <div class="text-[11px] leading-snug" style="color: var(--text-muted);" id="home-icon-guide-status">已同步更新 PWA Manifest 與 Apple Touch Icon</div>
+                </div>
+              </div>
+              <button type="button" id="btn-close-home-icon-guide" class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs cursor-pointer shrink-0" style="border-color: var(--border-color); background-color: var(--bg-surface);" aria-label="關閉主畫面圖示說明">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold" style="color: var(--text-primary);">切換四個風格主畫面圖示</div>
+              <div id="home-icon-switcher" class="home-icon-switcher-grid" role="group" aria-label="切換四個風格主畫面圖示">
+                <button type="button" data-icon-theme="minimal" data-active="false" class="home-icon-preset-btn">簡約時尚</button>
+                <button type="button" data-icon-theme="sketch" data-active="false" class="home-icon-preset-btn">手繪文青</button>
+                <button type="button" data-icon-theme="blocks" data-active="false" class="home-icon-preset-btn">積木拼接</button>
+                <button type="button" data-icon-theme="royal" data-active="false" class="home-icon-preset-btn">藍橘雜誌</button>
+              </div>
+            </div>
+            <div class="text-[11px] leading-relaxed space-y-1" style="color: var(--text-muted);">
+              <div><strong>iPhone / iPad（Safari）：</strong>點選下方或網址列「分享」圖示 → 選擇「加入主畫面」即可使用目前風格圖示。</div>
+              <div><strong>Android（Chrome）：</strong>點選右上角「⋮」選單 → 選擇「加到主畫面」或「安裝應用程式」。</div>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <a id="btn-download-home-icon" download="tokyo-trip-home-icon.svg" class="px-3 py-1.5 text-[11px] font-bold rounded-lg border inline-flex items-center gap-1 cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent);">
+                <i class="fa-solid fa-image"></i><span>下載目前風格圖示</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -4796,9 +4786,6 @@
       ]
     };
 
-    // =======================================================================
-    // 2. Dual-Engine Persistence (localStorage + IndexedDB)
-    // =======================================================================
     let state = loadInitialState();
     let packingFilter = 'ALL';
     let summaryCollapsed = false;
@@ -4807,6 +4794,7 @@
     let focusRestoreTimer = null;
     let notesOverviewCollapsed = false;
     let notesOverviewQuery = '';
+    let editingTodoId = null;
 
     function syncModalViewportLock() {
       const vv = window.visualViewport;
@@ -4889,10 +4877,6 @@
           restorePageSizeAfterTyping(false);
         }
       }, 240);
-    }
-
-    function resetViewportScale() {
-      restorePageSizeAfterTyping(true);
     }
 
     function esc(str) {
@@ -5226,12 +5210,36 @@
 
     function syncBrandIcons() {
       try {
+        const themeKey = state?.theme || 'minimal';
+        const tMeta = THEME_META[themeKey] || THEME_META.minimal;
+        const svgMarkup = buildThemeBrandSvgMarkup(512, true);
+
+        document.querySelectorAll('#home-icon-switcher [data-icon-theme]').forEach(btn => {
+          const isMatch = btn.getAttribute('data-icon-theme') === themeKey;
+          btn.setAttribute('data-active', isMatch ? 'true' : 'false');
+        });
+
         const headerBrandIcon = document.getElementById('header-brand-icon');
         if (headerBrandIcon) {
-          headerBrandIcon.innerHTML = buildThemeBrandSvgMarkup(512, true);
+          headerBrandIcon.innerHTML = svgMarkup;
         }
+        const settingsIconPreview = document.getElementById('settings-home-icon-preview');
+        if (settingsIconPreview) {
+          settingsIconPreview.innerHTML = svgMarkup;
+        }
+        const guideTitle = document.getElementById('home-icon-guide-title');
+        if (guideTitle) {
+          guideTitle.textContent = `目前風格主畫面圖示：${tMeta.name}`;
+        }
+
         const icon192 = buildHomeScreenIconDataUrl(192);
         const icon512 = buildHomeScreenIconDataUrl(512);
+        const downloadIconLink = document.getElementById('btn-download-home-icon');
+        if (downloadIconLink) {
+          downloadIconLink.href = icon512;
+          downloadIconLink.download = `tokyo-trip-${themeKey}-icon.svg`;
+        }
+
         const favLink = document.getElementById('favicon-link');
         if (favLink) favLink.href = icon192;
         const appleIconLink = document.getElementById('apple-touch-icon-link');
@@ -5243,7 +5251,6 @@
             URL.revokeObjectURL(manifestLink.dataset.blobUrl);
           }
           const p = getThemeIconPalette();
-          const tMeta = THEME_META[state?.theme || 'minimal'] || THEME_META.minimal;
           const manifest = {
             name: `日本東京五日遊 · ${tMeta.name} PWA`,
             short_name: `東京五日遊·${tMeta.name}`,
@@ -5263,6 +5270,19 @@
         }
       } catch (e) {
         // Ignore in sandboxed frames
+      }
+    }
+
+    function toggleHomeIconGuide(forceOpen = null) {
+      const panel = document.getElementById('home-icon-guide-panel');
+      if (!panel) return;
+      syncBrandIcons();
+      const shouldShow = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldShow);
+      const statusEl = document.getElementById('home-icon-guide-status');
+      if (shouldShow && statusEl) {
+        const tMeta = THEME_META[state?.theme || 'minimal'] || THEME_META.minimal;
+        statusEl.textContent = `已同步 ${tMeta.name} 主畫面圖示（${new Date().toLocaleTimeString('zh-Hant-TW', { hour12: false })}）`;
       }
     }
 
@@ -5403,7 +5423,7 @@
       if (packValEl) packValEl.textContent = `${packDone} / ${packTotal} 件 (${packPct}%)`;
       if (packBarEl) packBarEl.style.width = `${packPct}%`;
 
-      const { jpy, twd, combinedTwd, rate } = getTotals();
+      const { combinedTwd, rate } = getTotals();
       const expCount = (state.expenses || []).length;
       const rateHint = document.getElementById('metrics-rate-hint');
       const expCountEl = document.getElementById('metric-expense-count');
@@ -5995,8 +6015,6 @@
     // =======================================================================
     // 7. Todos, Expenses, Notes & Companions
     // =======================================================================
-    let editingTodoId = null;
-
     function renderTodos() {
       const listEl = document.getElementById('itinerary-todo-list');
       const countEl = document.getElementById('itinerary-todo-count');
@@ -6011,7 +6029,7 @@
         return;
       }
 
-      listEl.innerHTML = state.todos.map((t, idx) => {
+      listEl.innerHTML = state.todos.map(t => {
         const isEditing = editingTodoId === t.id;
         const safeUrl = normalizeTodoUrl(t.url || '');
 
@@ -6361,8 +6379,7 @@
         </div>
       `;
 
-      const draftImageHolder = { image: note.image || '' };
-      card.dataset.draftImage = draftImageHolder.image;
+      card.dataset.draftImage = note.image || '';
 
       const fileInput = card.querySelector(`[data-edit-note-file="${CSS.escape(note.id)}"]`);
       const fileLabel = card.querySelector(`[data-edit-note-file-label="${CSS.escape(note.id)}"]`);
@@ -7504,6 +7521,20 @@
       });
 
       document.getElementById('btn-export-handbook')?.addEventListener('click', exportTravelHandbook);
+      document.getElementById('btn-add-home-icon-guide')?.addEventListener('click', () => toggleHomeIconGuide());
+      document.getElementById('btn-close-home-icon-guide')?.addEventListener('click', () => toggleHomeIconGuide(false));
+      document.getElementById('home-icon-switcher')?.addEventListener('click', e => {
+        const btn = e.target.closest('[data-icon-theme]');
+        if (!btn) return;
+        const chosenTheme = btn.getAttribute('data-icon-theme');
+        if (!chosenTheme) return;
+        setTheme(chosenTheme);
+        const statusEl = document.getElementById('home-icon-guide-status');
+        if (statusEl) {
+          const tMeta = THEME_META[chosenTheme] || THEME_META.minimal;
+          statusEl.textContent = `已切換並同步 ${tMeta.name} 主畫面圖示（${new Date().toLocaleTimeString('zh-Hant-TW', { hour12: false })}）`;
+        }
+      });
       document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
       document.getElementById('btn-copy-share-url')?.addEventListener('click', () => {
         const shareUrl = getShareableRoomUrl(SHARED_ROOM_ID);
