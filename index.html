@@ -3159,6 +3159,11 @@
             <option value="03/22 (日)">日期：03/22 (日) D4</option>
             <option value="03/23 (一)">日期：03/23 (一) D5</option>
           </select>
+          <div class="sm:col-span-12 flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-[11px] font-bold" style="color: var(--text-muted);">分攤對象：</span>
+            <div id="exp-split-checkboxes" class="flex flex-wrap items-center gap-2"></div>
+            <button type="button" id="btn-exp-split-all" class="px-2 py-0.5 text-[10.5px] font-bold rounded-md border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-subtle); color: var(--accent);">全選</button>
+          </div>
         </form>
 
         <div class="expense-rate-ribbon">
@@ -3179,6 +3184,7 @@
           <span class="text-xs font-bold num-tabular" style="color: var(--accent);" id="exp-per-person">每人平均：NT$0</span>
         </div>
         <div id="settlement-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        <div id="settlement-transfers" class="p-3 rounded-xl border space-y-1.5 text-xs" style="border-color: var(--border-color); background-color: color-mix(in srgb, var(--bg-subtle) 65%, var(--bg-surface));"></div>
       </div>
 
       <div class="theme-card p-4 sm:p-5 space-y-3">
@@ -4706,6 +4712,7 @@
     let notesOverviewCollapsed = false;
     let notesOverviewQuery = '';
     let editingTodoId = null;
+    let editingExpenseId = null;
 
     function syncModalViewportLock() {
       const vv = window.visualViewport;
@@ -6375,13 +6382,35 @@
 
       const companions = state.companions.length ? state.companions : ['大姐', '二姐', '弟弟'];
       const perPerson = combinedTwd / companions.length;
-      document.getElementById('exp-per-person').textContent = `每人平均：NT$${formatNum(perPerson)}`;
+      document.getElementById('exp-per-person').textContent = `總額均攤參考：NT$${formatNum(perPerson)}`;
 
       const overviewPerPersonEl = document.getElementById('exp-overview-per-person');
       if (overviewPerPersonEl) overviewPerPersonEl.textContent = `NT$${formatNum(perPerson)}`;
 
+      // Render split checkboxes in expense form
+      const splitBoxEl = document.getElementById('exp-split-checkboxes');
+      if (splitBoxEl) {
+        const prevChecked = new Set(
+          Array.from(splitBoxEl.querySelectorAll('input[type="checkbox"]:checked')).map(el => el.value)
+        );
+        const keepPrev = splitBoxEl.children.length > 0 && prevChecked.size > 0;
+        splitBoxEl.innerHTML = companions.map(person => {
+          const checked = keepPrev ? prevChecked.has(person) : true;
+          return `
+            <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer select-none" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+              <input type="checkbox" name="exp-split-member" value="${esc(person)}" ${checked ? 'checked' : ''} class="w-3.5 h-3.5 rounded cursor-pointer" style="accent-color: var(--accent);" />
+              <span>${esc(person)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+
       const paidMap = {};
-      companions.forEach(c => { paidMap[c] = 0; });
+      const owedMap = {};
+      companions.forEach(c => {
+        paidMap[c] = 0;
+        owedMap[c] = 0;
+      });
       const categoryTotals = {};
       STOP_CATEGORIES.forEach(cat => { categoryTotals[cat] = 0; });
 
@@ -6390,6 +6419,16 @@
         const twdVal = e.currency === 'JPY' ? amt * rate : amt;
         const payer = companions.includes(e.payer) ? e.payer : companions[0];
         paidMap[payer] = (paidMap[payer] || 0) + twdVal;
+
+        const validSplitters = Array.isArray(e.splitAmong)
+          ? e.splitAmong.filter(p => companions.includes(p))
+          : [];
+        const splitTargets = validSplitters.length ? validSplitters : companions;
+        const share = twdVal / splitTargets.length;
+        splitTargets.forEach(p => {
+          owedMap[p] = (owedMap[p] || 0) + share;
+        });
+
         const cat = STOP_CATEGORIES.includes(e.category) ? e.category : '其他';
         categoryTotals[cat] = (categoryTotals[cat] || 0) + twdVal;
       });
@@ -6443,20 +6482,70 @@
       const settlementEl = document.getElementById('settlement-cards');
       settlementEl.innerHTML = companions.map(person => {
         const paid = paidMap[person] || 0;
-        const diff = paid - perPerson;
-        const diffLabel = diff >= 0
+        const owed = owedMap[person] || 0;
+        const diff = paid - owed;
+        const diffLabel = diff >= 0.5
           ? `應收 +NT$${formatNum(diff)}`
-          : `應付 -NT$${formatNum(Math.abs(diff))}`;
+          : diff <= -0.5
+            ? `應付 -NT$${formatNum(Math.abs(diff))}`
+            : '已結清 NT$0';
         return `
           <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
             <div class="flex items-center justify-between gap-1.5">
               ${renderCompanionBadge(person, 'text-xs px-2.5 py-0.5')}
             </div>
             <div class="text-xs num-tabular pt-0.5" style="color: var(--text-muted);">已付：NT$${formatNum(paid)}</div>
-            <div class="text-xs font-bold num-tabular" style="color: ${diff >= 0 ? 'var(--accent)' : 'var(--accent-2)'};">${diffLabel}</div>
+            <div class="text-xs num-tabular" style="color: var(--text-muted);">應分攤：NT$${formatNum(owed)}</div>
+            <div class="text-xs font-bold num-tabular" style="color: ${diff >= 0.5 ? 'var(--accent)' : diff <= -0.5 ? 'var(--accent-2)' : 'var(--text-muted)'};">${diffLabel}</div>
           </div>
         `;
       }).join('');
+
+      // Calculate minimal transfers (who pays whom)
+      const transfersEl = document.getElementById('settlement-transfers');
+      if (transfersEl) {
+        const creditors = [];
+        const debtors = [];
+        companions.forEach(person => {
+          const bal = (paidMap[person] || 0) - (owedMap[person] || 0);
+          if (bal > 0.5) creditors.push({ name: person, amount: bal });
+          else if (bal < -0.5) debtors.push({ name: person, amount: -bal });
+        });
+        creditors.sort((a, b) => b.amount - a.amount);
+        debtors.sort((a, b) => b.amount - a.amount);
+
+        const transfers = [];
+        let i = 0;
+        let j = 0;
+        while (i < debtors.length && j < creditors.length) {
+          const pay = Math.min(debtors[i].amount, creditors[j].amount);
+          if (pay >= 1) {
+            transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: pay });
+          }
+          debtors[i].amount -= pay;
+          creditors[j].amount -= pay;
+          if (debtors[i].amount < 0.5) i += 1;
+          if (creditors[j].amount < 0.5) j += 1;
+        }
+
+        if (!transfers.length) {
+          transfersEl.innerHTML = `<div class="font-bold flex items-center gap-1.5" style="color: var(--accent);"><i class="fa-solid fa-circle-check"></i><span>目前帳目已平衡，無需轉帳結清。</span></div>`;
+        } else {
+          transfersEl.innerHTML = `
+            <div class="font-bold text-[11px]" style="color: var(--text-muted);">建議轉帳結清方式</div>
+            <div class="space-y-1">
+              ${transfers.map(t => `
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="font-semibold" style="color: var(--text-primary);">
+                    <strong>${esc(t.from)}</strong> → 支付給 → <strong>${esc(t.to)}</strong>
+                  </span>
+                  <span class="font-extrabold num-tabular" style="color: var(--accent-2);">NT$${formatNum(t.amount)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
 
       const listEl = document.getElementById('expense-items-list');
       const countEl = document.getElementById('exp-items-count');
@@ -6476,6 +6565,65 @@
         const convertedLabel = isJPY ? `≈ NT$${formatNum(convertedTwd)}` : `本幣 TWD`;
         const catLabel = e.category || '其他';
         const dateLabel = e.date || '03/19 (四)';
+        const validSplitters = Array.isArray(e.splitAmong)
+          ? e.splitAmong.filter(p => companions.includes(p))
+          : [];
+        const splitTargets = validSplitters.length ? validSplitters : companions;
+        const splitLabel = splitTargets.length === companions.length
+          ? '均攤：全體'
+          : `分攤：${splitTargets.join('・')}`;
+
+        if (editingExpenseId === e.id) {
+          return `
+            <div data-expense-row="${esc(e.id)}" class="p-3 rounded-xl border space-y-2.5" style="border-color: var(--accent); background-color: var(--bg-surface);">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold" style="color: var(--accent);">編輯支出 #${idx + 1}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-save-expense="${esc(e.id)}" class="px-3 py-1 text-xs font-bold btn-accent cursor-pointer">儲存</button>
+                  <button type="button" data-cancel-expense="${esc(e.id)}" class="px-2.5 py-1 text-xs font-bold rounded-lg border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-subtle);">取消</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <input type="text" data-edit-exp-title="${esc(e.id)}" value="${esc(e.title)}" placeholder="支出項目" class="sm:col-span-5 px-2.5 py-1.5 text-xs rounded-lg border bg-transparent" style="border-color: var(--border-color);" />
+                <input type="number" step="any" min="0" data-edit-exp-amount="${esc(e.id)}" value="${esc(amt)}" placeholder="金額" class="sm:col-span-3 px-2.5 py-1.5 text-xs rounded-lg border bg-transparent num-tabular" style="border-color: var(--border-color);" />
+                <select data-edit-exp-currency="${esc(e.id)}" class="sm:col-span-2 px-2 py-1.5 text-xs font-bold rounded-lg border" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+                  <option value="JPY" ${isJPY ? 'selected' : ''}>JPY 日圓</option>
+                  <option value="TWD" ${!isJPY ? 'selected' : ''}>TWD 台幣</option>
+                </select>
+                <select data-edit-exp-payer="${esc(e.id)}" class="sm:col-span-2 px-2 py-1.5 text-xs font-bold rounded-lg border" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+                  ${companions.map(p => `<option value="${esc(p)}" ${e.payer === p ? 'selected' : ''}>${esc(p)} 付</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <select data-edit-exp-category="${esc(e.id)}" class="px-2.5 py-1.5 text-xs font-bold rounded-lg border" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+                  ${STOP_CATEGORIES.map(cat => `<option value="${esc(cat)}" ${catLabel === cat ? 'selected' : ''}>類別：${esc(cat)}</option>`).join('')}
+                </select>
+                <select data-edit-exp-date="${esc(e.id)}" class="px-2.5 py-1.5 text-xs font-bold rounded-lg border" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+                  ${[
+                    { val: '03/19 (四)', label: '日期：03/19 (四) D1' },
+                    { val: '03/20 (五)', label: '日期：03/20 (五) D2' },
+                    { val: '03/21 (六)', label: '日期：03/21 (六) D3' },
+                    { val: '03/22 (日)', label: '日期：03/22 (日) D4' },
+                    { val: '03/23 (一)', label: '日期：03/23 (一) D5' }
+                  ].map(d => `<option value="${d.val}" ${dateLabel === d.val ? 'selected' : ''}>${d.label}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <span class="text-[11px] font-bold" style="color: var(--text-muted);">分攤對象：</span>
+                ${companions.map(person => `
+                  <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer select-none" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+                    <input type="checkbox" data-edit-exp-split="${esc(e.id)}" value="${esc(person)}" ${splitTargets.includes(person) ? 'checked' : ''} class="w-3.5 h-3.5 rounded cursor-pointer" style="accent-color: var(--accent);" />
+                    <span>${esc(person)}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div class="expense-ledger-row">
             <div class="expense-ledger-main">
@@ -6485,6 +6633,7 @@
                 <div class="expense-ledger-tags">
                   <span class="expense-meta-tag num-tabular">${esc(dateLabel)}</span>
                   <span class="expense-meta-tag">${esc(catLabel)}</span>
+                  <span class="expense-meta-tag">${esc(splitLabel)}</span>
                   ${renderCompanionBadge(e.payer, 'text-[10.5px] px-2 py-0.5')}
                 </div>
               </div>
@@ -6494,7 +6643,10 @@
                 <span class="expense-ledger-amount num-tabular">${displayAmt}</span>
                 <span class="expense-ledger-converted num-tabular">${convertedLabel}</span>
               </div>
-              <button type="button" data-delete-expense="${esc(e.id)}" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border cursor-pointer shrink-0" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent-2);">刪除</button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-edit-expense="${esc(e.id)}" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface);">編輯</button>
+                <button type="button" data-delete-expense="${esc(e.id)}" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent-2);">刪除</button>
+              </div>
             </div>
           </div>
         `;
@@ -7616,6 +7768,11 @@
         const amount = Number(amtEl.value);
         if (!title || !(amount > 0)) return;
 
+        const checkedSplitters = Array.from(
+          document.querySelectorAll('#exp-split-checkboxes input[type="checkbox"]:checked')
+        ).map(el => el.value);
+        const companions = state.companions.length ? state.companions : ['大姐', '二姐', '弟弟'];
+
         state.expenses.unshift({
           id: 'exp-' + Date.now(),
           title,
@@ -7623,13 +7780,20 @@
           currency: curEl.value,
           payer: payerEl.value,
           category: catEl ? catEl.value : '其他',
-          date: dateEl ? dateEl.value : '03/19 (四)'
+          date: dateEl ? dateEl.value : '03/19 (四)',
+          splitAmong: checkedSplitters.length ? checkedSplitters : [...companions]
         });
         state.expenses = dedupeExpenses(state.expenses);
         titleEl.value = '';
         amtEl.value = '';
         saveDualEngine();
         renderExpenses();
+      });
+
+      document.getElementById('btn-exp-split-all')?.addEventListener('click', () => {
+        document.querySelectorAll('#exp-split-checkboxes input[type="checkbox"]').forEach(el => {
+          el.checked = true;
+        });
       });
 
       document.getElementById('expense-rate-input').addEventListener('input', e => {
@@ -7642,9 +7806,62 @@
       });
 
       document.getElementById('expense-items-list').addEventListener('click', e => {
+        const editBtn = e.target.closest('[data-edit-expense]');
+        if (editBtn) {
+          editingExpenseId = editBtn.getAttribute('data-edit-expense');
+          renderExpenses();
+          const titleInput = document.querySelector(`[data-edit-exp-title="${CSS.escape(editingExpenseId)}"]`);
+          titleInput?.focus();
+          return;
+        }
+
+        const cancelBtn = e.target.closest('[data-cancel-expense]');
+        if (cancelBtn) {
+          editingExpenseId = null;
+          renderExpenses();
+          return;
+        }
+
+        const saveBtn = e.target.closest('[data-save-expense]');
+        if (saveBtn) {
+          const expId = saveBtn.getAttribute('data-save-expense');
+          const row = saveBtn.closest('[data-expense-row]');
+          const titleVal = (row?.querySelector(`[data-edit-exp-title="${CSS.escape(expId)}"]`)?.value || '').trim();
+          const amountVal = Number(row?.querySelector(`[data-edit-exp-amount="${CSS.escape(expId)}"]`)?.value);
+          if (!titleVal || !(amountVal > 0)) return;
+
+          const currencyVal = row?.querySelector(`[data-edit-exp-currency="${CSS.escape(expId)}"]`)?.value || 'JPY';
+          const payerVal = row?.querySelector(`[data-edit-exp-payer="${CSS.escape(expId)}"]`)?.value || (state.companions[0] || '大姐');
+          const categoryVal = row?.querySelector(`[data-edit-exp-category="${CSS.escape(expId)}"]`)?.value || '其他';
+          const dateVal = row?.querySelector(`[data-edit-exp-date="${CSS.escape(expId)}"]`)?.value || '03/19 (四)';
+          const checkedSplitters = Array.from(
+            row?.querySelectorAll(`[data-edit-exp-split="${CSS.escape(expId)}"]:checked`) || []
+          ).map(el => el.value);
+          const companions = state.companions.length ? state.companions : ['大姐', '二姐', '弟弟'];
+
+          const targetExp = state.expenses.find(item => item.id === expId);
+          if (targetExp) {
+            targetExp.title = titleVal;
+            targetExp.amount = amountVal;
+            targetExp.currency = currencyVal;
+            targetExp.payer = payerVal;
+            targetExp.category = categoryVal;
+            targetExp.date = dateVal;
+            targetExp.splitAmong = checkedSplitters.length ? checkedSplitters : [...companions];
+          }
+
+          editingExpenseId = null;
+          state.expenses = dedupeExpenses(state.expenses);
+          saveDualEngine();
+          renderExpenses();
+          return;
+        }
+
         const del = e.target.closest('[data-delete-expense]');
         if (!del) return;
-        state.expenses = state.expenses.filter(item => item.id !== del.getAttribute('data-delete-expense'));
+        const delId = del.getAttribute('data-delete-expense');
+        if (editingExpenseId === delId) editingExpenseId = null;
+        state.expenses = state.expenses.filter(item => item.id !== delId);
         saveDualEngine();
         renderExpenses();
       });
