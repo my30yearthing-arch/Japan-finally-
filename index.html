@@ -716,7 +716,77 @@
     }
 
     [data-theme="sketch"] #exp-total-combined {
-      font-size: 1.52rem;
+      font-size: 1.82rem;
+    }
+
+    [data-theme="sketch"] .expense-ledger-amount {
+      font-size: 1.12rem;
+    }
+
+    [data-theme="sketch"] .section-eyebrow {
+      font-size: 0.78rem;
+    }
+
+    /* Enlarged ledger numerals for quick scanning */
+    .expense-ledger-hero-amount {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .expense-ledger-hero-amount {
+        font-size: 1.85rem;
+      }
+    }
+
+    .expense-ledger-daily-amount {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .expense-ledger-daily-amount {
+        font-size: 1.2rem;
+      }
+    }
+
+    .expense-kpi-num {
+      font-size: 1.14rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .expense-kpi-num {
+        font-size: 1.28rem;
+      }
+    }
+
+    .expense-breakdown-num {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .settlement-stat-num {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .settlement-balance-num {
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .settlement-transfer-num {
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.2;
     }
 
     [data-theme="sketch"] .expense-ledger-amount {
@@ -1243,6 +1313,139 @@
     [data-theme="royal"] .expense-ledger-row {
       background-color: #fbf8f1;
       border-color: #b99f72;
+      border-left: 3.5px solid var(--accent-2);
+    }
+
+    /* Companions Settlement Card & Transfer Layout */
+    .settlement-member-card {
+      --settle-tone-bg: color-mix(in srgb, var(--comp-dot, var(--accent)) 10%, var(--bg-surface));
+      --settle-tone-border: color-mix(in srgb, var(--comp-dot, var(--accent)) 36%, var(--border-color));
+      --settle-stat-bg: color-mix(in srgb, var(--comp-dot, var(--accent)) 5%, var(--bg-surface));
+      padding: 0.78rem 0.9rem;
+      border-radius: var(--radius-subtle);
+      background: linear-gradient(180deg, var(--settle-tone-bg) 0%, var(--bg-surface) 100%);
+      border: var(--border-width) var(--border-style) var(--settle-tone-border);
+      border-top: 3.5px solid var(--comp-dot, var(--accent));
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .settlement-member-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed color-mix(in srgb, var(--comp-dot, var(--accent)) 28%, var(--border-color));
+    }
+
+    .settlement-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.42rem;
+    }
+
+    .settlement-stat-cell {
+      padding: 0.36rem 0.48rem;
+      border-radius: calc(var(--radius-subtle) - 4px);
+      background-color: var(--settle-stat-bg);
+      border: 1px solid color-mix(in srgb, var(--comp-dot, var(--accent)) 18%, var(--border-color));
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+    }
+
+    .settlement-balance-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.42rem 0.62rem;
+      border-radius: calc(var(--radius-subtle) - 3px);
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.25;
+      background-color: color-mix(in srgb, var(--bg-subtle) 72%, var(--bg-surface));
+      border: 1px solid color-mix(in srgb, var(--comp-dot, var(--accent)) 24%, var(--border-color));
+    }
+
+    .settlement-status-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: var(--radius-pill);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .settlement-status-tag--credit {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    }
+
+    .settlement-status-tag--debit {
+      background-color: var(--accent-2-soft);
+      color: var(--accent-2);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
+    }
+
+    .settlement-status-tag--settled {
+      background-color: color-mix(in srgb, var(--accent-3) 18%, var(--bg-surface));
+      color: var(--text-primary);
+      border: 1px solid color-mix(in srgb, var(--accent-3) 38%, var(--border-color));
+    }
+
+    .settlement-transfers-panel {
+      padding: 0.78rem 0.9rem;
+      border-radius: var(--radius-subtle);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 45%, var(--bg-subtle)) 0%, var(--bg-subtle) 100%);
+      border: var(--border-width) var(--border-style) color-mix(in srgb, var(--accent) 32%, var(--border-color));
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .settlement-transfer-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      padding: 0.5rem 0.72rem;
+      border-radius: calc(var(--radius-subtle) - 2px);
+      background-color: var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 26%, var(--border-color));
+      box-shadow: 0 1px 4px color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    [data-theme="minimal"] .settlement-member-card {
+      --settle-tone-bg: color-mix(in srgb, var(--comp-dot, var(--accent)) 8%, #ffffff);
+      background: linear-gradient(180deg, var(--settle-tone-bg) 0%, #ffffff 100%);
+    }
+
+    [data-theme="sketch"] .settlement-member-card,
+    [data-theme="sketch"] .settlement-transfers-panel {
+      border-style: dashed;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--comp-dot, var(--accent)) 10%, #fdf8ed) 0%, #fbf6eb 100%);
+    }
+
+    [data-theme="blocks"] .settlement-member-card,
+    [data-theme="blocks"] .settlement-transfers-panel {
+      border-width: 2px;
+      border-style: solid;
+      border-color: #153656;
+      box-shadow: 0 3px 0 #153656;
+    }
+
+    [data-theme="royal"] .settlement-member-card {
+      border-left: 3.5px solid var(--comp-dot, var(--accent));
+      background: linear-gradient(180deg, color-mix(in srgb, var(--comp-dot, var(--accent)) 8%, #fbf8f1) 0%, #fbf8f1 100%);
+    }
+
+    [data-theme="royal"] .settlement-transfers-panel {
       border-left: 3.5px solid var(--accent-2);
     }
 
@@ -3086,11 +3289,30 @@
               <span class="text-[11px] font-bold px-2 py-0.5 rounded badge-accent">折合台幣總支出</span>
               <span class="text-[11px] font-semibold num-tabular" style="color: var(--text-muted);" id="exp-overview-pace">5 日行程 · 基準匯率 0.21</span>
             </div>
-            <div class="text-xl sm:text-2xl font-extrabold num-tabular leading-tight" style="color: var(--accent-2);" id="exp-total-combined">NT$0</div>
+            <div class="expense-ledger-hero-amount num-tabular" style="color: var(--accent-2);" id="exp-total-combined">NT$0</div>
           </div>
           <div class="flex sm:flex-col items-baseline sm:items-end justify-between gap-1 shrink-0">
             <span class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">DAILY AVG · 5日均消</span>
-            <span class="text-sm sm:text-base font-extrabold num-tabular" style="color: var(--accent);" id="exp-daily-avg">NT$0 / 天</span>
+            <span class="expense-ledger-daily-amount num-tabular" style="color: var(--accent);" id="exp-daily-avg">NT$0 / 天</span>
+          </div>
+        </div>
+
+        <div class="expense-overview-kpi-grid">
+          <div class="expense-kpi-tile">
+            <span class="text-[10px] font-bold" style="color: var(--text-muted);">日圓 JPY 總計</span>
+            <span class="expense-kpi-num num-tabular" style="color: var(--accent);" id="exp-total-jpy">¥0</span>
+          </div>
+          <div class="expense-kpi-tile">
+            <span class="text-[10px] font-bold" style="color: var(--text-muted);">台幣 TWD 總計</span>
+            <span class="expense-kpi-num num-tabular" style="color: var(--accent-2);" id="exp-total-twd">NT$0</span>
+          </div>
+          <div class="expense-kpi-tile">
+            <span class="text-[10px] font-bold" style="color: var(--text-muted);">旅伴均攤（折合）</span>
+            <span class="expense-kpi-num num-tabular" style="color: var(--text-primary);" id="exp-overview-per-person">NT$0</span>
+          </div>
+          <div class="expense-kpi-tile">
+            <span class="text-[10px] font-bold" style="color: var(--text-muted);">記帳筆數／主類別</span>
+            <span class="text-sm sm:text-[15px] font-extrabold num-tabular truncate" style="color: var(--accent-3);" id="exp-overview-top-cat">0 筆 · 交通</span>
           </div>
         </div>
 
@@ -3180,11 +3402,14 @@
 
       <div class="theme-card p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h3 class="section-heading">旅伴分帳結算（大姐・二姐・弟弟）</h3>
-          <span class="text-xs font-bold num-tabular" style="color: var(--accent);" id="exp-per-person">每人平均：NT$0</span>
+          <div>
+            <div class="section-eyebrow">SPLIT SETTLEMENT</div>
+            <h3 class="section-heading mt-0.5">旅伴分帳結算</h3>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-accent num-tabular" id="exp-per-person">每人平均：NT$0</span>
         </div>
         <div id="settlement-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-        <div id="settlement-transfers" class="p-3 rounded-xl border space-y-1.5 text-xs" style="border-color: var(--border-color); background-color: color-mix(in srgb, var(--bg-subtle) 65%, var(--bg-surface));"></div>
+        <div id="settlement-transfers" class="settlement-transfers-panel text-xs"></div>
       </div>
 
       <div class="theme-card p-4 sm:p-5 space-y-3">
@@ -6446,7 +6671,7 @@
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-2 text-[11px]">
                 <span class="font-bold" style="color: var(--text-primary);">${esc(cat)}</span>
-                <span class="font-bold num-tabular" style="color: var(--text-muted);">NT$${formatNum(val)} <span class="opacity-80">(${pct}%)</span></span>
+                <span class="expense-breakdown-num num-tabular" style="color: var(--text-muted);">NT$${formatNum(val)} <span class="text-[11px] opacity-80">(${pct}%)</span></span>
               </div>
               <div class="expense-meter-track">
                 <div class="expense-meter-fill" style="width: ${pct}%; background-color: var(--accent);"></div>
@@ -6469,7 +6694,7 @@
                   <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${dotColor};"></span>
                   <span>${esc(person)}</span>
                 </span>
-                <span class="font-bold num-tabular" style="color: var(--text-muted);">NT$${formatNum(paid)} <span class="opacity-80">(${pct}%)</span></span>
+                <span class="expense-breakdown-num num-tabular" style="color: var(--text-muted);">NT$${formatNum(paid)} <span class="text-[11px] opacity-80">(${pct}%)</span></span>
               </div>
               <div class="expense-meter-track">
                 <div class="expense-meter-fill" style="width: ${pct}%; background-color: ${dotColor};"></div>
@@ -6480,23 +6705,43 @@
       }
 
       const settlementEl = document.getElementById('settlement-cards');
-      settlementEl.innerHTML = companions.map(person => {
+      settlementEl.innerHTML = companions.map((person, idx) => {
         const paid = paidMap[person] || 0;
         const owed = owedMap[person] || 0;
         const diff = paid - owed;
-        const diffLabel = diff >= 0.5
-          ? `應收 +NT$${formatNum(diff)}`
+        const dotColor = getThemeCompanionDotHex(idx);
+        const statusText = diff >= 0.5 ? '應收' : diff <= -0.5 ? '應付' : '已結清';
+        const statusClass = diff >= 0.5
+          ? 'settlement-status-tag--credit'
           : diff <= -0.5
-            ? `應付 -NT$${formatNum(Math.abs(diff))}`
-            : '已結清 NT$0';
+            ? 'settlement-status-tag--debit'
+            : 'settlement-status-tag--settled';
+        const diffLabel = diff >= 0.5
+          ? `+NT$${formatNum(diff)}`
+          : diff <= -0.5
+            ? `-NT$${formatNum(Math.abs(diff))}`
+            : 'NT$0';
+        const diffColor = diff >= 0.5 ? 'var(--accent)' : diff <= -0.5 ? 'var(--accent-2)' : 'var(--text-muted)';
         return `
-          <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-            <div class="flex items-center justify-between gap-1.5">
+          <div class="settlement-member-card" style="--comp-dot: ${dotColor};">
+            <div class="settlement-member-top">
               ${renderCompanionBadge(person, 'text-xs px-2.5 py-0.5')}
+              <span class="settlement-status-tag ${statusClass}">${statusText}</span>
             </div>
-            <div class="text-xs num-tabular pt-0.5" style="color: var(--text-muted);">已付：NT$${formatNum(paid)}</div>
-            <div class="text-xs num-tabular" style="color: var(--text-muted);">應分攤：NT$${formatNum(owed)}</div>
-            <div class="text-xs font-bold num-tabular" style="color: ${diff >= 0.5 ? 'var(--accent)' : diff <= -0.5 ? 'var(--accent-2)' : 'var(--text-muted)'};">${diffLabel}</div>
+            <div class="settlement-stat-grid">
+              <div class="settlement-stat-cell">
+                <span class="text-[10px] font-bold" style="color: var(--text-muted);">已付金額</span>
+                <span class="settlement-stat-num num-tabular" style="color: var(--text-primary);">NT$${formatNum(paid)}</span>
+              </div>
+              <div class="settlement-stat-cell">
+                <span class="text-[10px] font-bold" style="color: var(--text-muted);">應分攤</span>
+                <span class="settlement-stat-num num-tabular" style="color: var(--text-primary);">NT$${formatNum(owed)}</span>
+              </div>
+            </div>
+            <div class="settlement-balance-pill">
+              <span style="color: var(--text-muted);">結算差額</span>
+              <span class="settlement-balance-num num-tabular" style="color: ${diffColor};">${diffLabel}</span>
+            </div>
           </div>
         `;
       }).join('');
@@ -6529,17 +6774,25 @@
         }
 
         if (!transfers.length) {
-          transfersEl.innerHTML = `<div class="font-bold flex items-center gap-1.5" style="color: var(--accent);"><i class="fa-solid fa-circle-check"></i><span>目前帳目已平衡，無需轉帳結清。</span></div>`;
+          transfersEl.innerHTML = `<div class="font-bold flex items-center gap-2" style="color: var(--accent);"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>目前帳目已平衡，無需轉帳結清。</span></div>`;
         } else {
           transfersEl.innerHTML = `
-            <div class="font-bold text-[11px]" style="color: var(--text-muted);">建議轉帳結清方式</div>
-            <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[11px] flex items-center gap-1.5" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrows-left-right" style="color: var(--accent);" aria-hidden="true"></i>
+                <span>建議轉帳結清方式</span>
+              </span>
+              <span class="text-[10.5px] font-bold num-tabular" style="color: var(--accent);">${transfers.length} 筆轉帳</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${transfers.map(t => `
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="font-semibold" style="color: var(--text-primary);">
-                    <strong>${esc(t.from)}</strong> → 支付給 → <strong>${esc(t.to)}</strong>
-                  </span>
-                  <span class="font-extrabold num-tabular" style="color: var(--accent-2);">NT$${formatNum(t.amount)}</span>
+                <div class="settlement-transfer-chip">
+                  <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                    ${renderCompanionBadge(t.from, 'text-[11px] px-2 py-0.5')}
+                    <i class="fa-solid fa-arrow-right text-[10px]" style="color: var(--accent-2);" aria-hidden="true"></i>
+                    ${renderCompanionBadge(t.to, 'text-[11px] px-2 py-0.5')}
+                  </div>
+                  <span class="settlement-transfer-num num-tabular shrink-0" style="color: var(--accent-2);">NT$${formatNum(t.amount)}</span>
                 </div>
               `).join('')}
             </div>
@@ -6640,8 +6893,8 @@
             </div>
             <div class="expense-ledger-meta">
               <div class="expense-ledger-amounts">
-                <span class="expense-ledger-amount num-tabular">${displayAmt}</span>
-                <span class="expense-ledger-converted num-tabular">${convertedLabel}</span>
+                <span class="expense-ledger-amount text-base sm:text-lg font-extrabold num-tabular">${displayAmt}</span>
+                <span class="expense-ledger-converted text-xs font-bold num-tabular">${convertedLabel}</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" data-edit-expense="${esc(e.id)}" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface);">編輯</button>
