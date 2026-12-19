@@ -2649,8 +2649,102 @@
       if (headerBrandIcon) headerBrandIcon.innerHTML = svgMarkup;
 
       const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
-      document.getElementById('favicon-link')?.setAttribute('href', svgDataUrl);
-      document.getElementById('apple-touch-icon-link')?.setAttribute('href', svgDataUrl);
+      let iconUrl = svgDataUrl;
+      let iconType = 'image/svg+xml';
+
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const p = getThemeIconPalette();
+          const grad = ctx.createLinearGradient(0, 0, 512, 512);
+          grad.addColorStop(0, p.bgStart);
+          grad.addColorStop(1, p.bgEnd);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 512, 512);
+
+          // 富士山剪影與積雪
+          ctx.beginPath();
+          ctx.moveTo(92, 386);
+          ctx.lineTo(204, 198);
+          ctx.lineTo(236, 198);
+          ctx.lineTo(348, 386);
+          ctx.closePath();
+          ctx.fillStyle = p.mountainFill;
+          ctx.globalAlpha = 0.35;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = p.snowFill;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(204, 198);
+          ctx.lineTo(176, 244);
+          ctx.lineTo(198, 256);
+          ctx.lineTo(220, 238);
+          ctx.lineTo(242, 256);
+          ctx.lineTo(264, 244);
+          ctx.lineTo(236, 198);
+          ctx.closePath();
+          ctx.fillStyle = p.snowFill;
+          ctx.fill();
+
+          // 東京鐵塔輪廓
+          ctx.beginPath();
+          ctx.moveTo(352, 154);
+          ctx.lineTo(352, 206);
+          ctx.strokeStyle = p.towerFill;
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(330, 206);
+          ctx.lineTo(374, 206);
+          ctx.lineTo(406, 386);
+          ctx.lineTo(298, 386);
+          ctx.closePath();
+          ctx.strokeStyle = p.snowFill;
+          ctx.lineWidth = 8;
+          ctx.stroke();
+
+          // 風格星芒點綴
+          const drawStar = (cx, cy, rOuter, rInner, color) => {
+            ctx.beginPath();
+            for (let i = 0; i < 8; i++) {
+              const r = i % 2 === 0 ? rOuter : rInner;
+              const angle = (i * Math.PI) / 4;
+              const x = cx + Math.cos(angle) * r;
+              const y = cy + Math.sin(angle) * r;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+          };
+          drawStar(124, 134, 30, 10, p.starFill);
+          drawStar(248, 108, 18, 6, p.starSecondary);
+
+          const pngUrl = canvas.toDataURL('image/png');
+          if (pngUrl && pngUrl.startsWith('data:image/png')) {
+            iconUrl = pngUrl;
+            iconType = 'image/png';
+          }
+        }
+      } catch (_) {}
+
+      const cacheBustedUrl = `${iconUrl}${iconUrl.includes('?') ? '&' : '#'}theme=${encodeURIComponent(themeKey)}`;
+      document.getElementById('favicon-link')?.setAttribute('href', cacheBustedUrl);
+      const appleIcon = document.getElementById('apple-touch-icon-link');
+      if (appleIcon) {
+        appleIcon.setAttribute('rel', 'apple-touch-icon');
+        appleIcon.setAttribute('sizes', '512x512');
+        appleIcon.setAttribute('href', iconUrl);
+      }
 
       const manifestLink = document.getElementById('pwa-manifest-link');
       if (manifestLink?.dataset.blobUrl) URL.revokeObjectURL(manifestLink.dataset.blobUrl);
@@ -2661,7 +2755,7 @@
         display: 'standalone',
         theme_color: tMeta.color,
         background_color: tMeta.color,
-        icons: [{ src: svgDataUrl, sizes: '512x512', type: 'image/svg+xml' }]
+        icons: [{ src: iconUrl, sizes: '512x512', type: iconType, purpose: 'any maskable' }]
       })], { type: 'application/manifest+json' });
       const blobUrl = URL.createObjectURL(blob);
       if (manifestLink) {
