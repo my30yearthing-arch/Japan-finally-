@@ -1808,7 +1808,7 @@
     }
 
     // =======================================================================
-    // 3. Brand Icons (Borderless, Stars, Mount Fuji, Tokyo Tower)
+    // 3. Brand Icons (Exact SVG -> Canvas PNG Sync for Home Screen)
     // =======================================================================
     function buildThemeBrandSvgMarkup(size = 512) {
       const themeKey = state.theme || 'minimal';
@@ -1977,95 +1977,88 @@
       return baseSvg.replace(/<rect x="44" y="54" width="424" height="404" rx="22" fill="#fbf8f1"\/>/, '');
     }
 
-    function generateDesktopIconPngDataUrl(size = 512, options = {}) {
+    function renderSvgToPngDataUrl(svgMarkup, size = 512, bgColor = '') {
+      return new Promise(resolve => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return resolve('');
+          const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+          const blobUrl = URL.createObjectURL(svgBlob);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              ctx.clearRect(0, 0, size, size);
+              if (bgColor) {
+                ctx.fillStyle = bgColor;
+                ctx.fillRect(0, 0, size, size);
+              }
+              const pad = Math.round(size * 0.06);
+              ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+              resolve(canvas.toDataURL('image/png'));
+            } catch (_) {
+              resolve('');
+            } finally {
+              URL.revokeObjectURL(blobUrl);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(blobUrl);
+            resolve('');
+          };
+          img.src = blobUrl;
+        } catch (_) {
+          resolve('');
+        }
+      });
+    }
+
+    function generateDesktopIconPngDataUrl(size = 512) {
       try {
         const themeKey = state.theme || 'minimal';
-        const transparentBg = Boolean(options.transparent);
+        const bgMap = { minimal: '#f3f5f1', sketch: '#fbf6eb', blocks: '#f4f7fb', royal: '#fbf8f1' };
         const canvas = document.createElement('canvas');
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext('2d');
         if (!ctx) return '';
-
-        const s = size / 512;
-        ctx.clearRect(0, 0, size, size);
-
-        if (!transparentBg) {
-          const bgMap = { minimal: '#f3f5f1', sketch: '#fbf6eb', blocks: '#f4f7fb', royal: '#fbf8f1' };
-          ctx.fillStyle = bgMap[themeKey] || '#f3f5f1';
-          ctx.fillRect(0, 0, size, size);
-        }
-
-        const drawStar = (cx, cy, rO, rI, fill, alpha = 1) => {
-          ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath();
-          for (let i = 0; i < 8; i++) {
-            const r = i % 2 === 0 ? rO : rI;
-            const a = (i * Math.PI) / 4 - Math.PI / 2;
-            const x = cx * s + Math.cos(a) * r * s, y = cy * s + Math.sin(a) * r * s;
-            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
-        };
-
-        const roundRect = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x * s, y * s, w * s, h * s, r * s); };
-
-        if (themeKey === 'sketch') {
-          drawStar(124, 119, 32, 7.5, '#9d6b3b', 0.96);
-          drawStar(292, 134, 21, 5, '#7a6332', 0.9);
-          ctx.save();
-          ctx.beginPath(); ctx.moveTo(36 * s, 436 * s); ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s); ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s); ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s); ctx.closePath();
-          ctx.fillStyle = '#dfd3ba'; ctx.fill(); ctx.clip();
-          ctx.fillStyle = '#fbf6eb'; ctx.beginPath(); ctx.moveTo(162 * s, 238 * s); ctx.lineTo(184 * s, 218 * s); ctx.lineTo(200 * s, 244 * s); ctx.lineTo(216 * s, 218 * s); ctx.lineTo(238 * s, 238 * s); ctx.lineTo(220 * s, 174 * s); ctx.lineTo(180 * s, 174 * s); ctx.closePath(); ctx.fill();
-          ctx.restore();
-          ctx.save(); ctx.strokeStyle = '#6b4b32'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(36 * s, 436 * s); ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s); ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s); ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s); ctx.closePath(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(406 * s, 84 * s); ctx.lineTo(406 * s, 180 * s); ctx.lineWidth = 9 * s; ctx.stroke(); ctx.beginPath(); ctx.moveTo(362 * s, 180 * s); ctx.lineTo(450 * s, 180 * s); ctx.lineTo(468 * s, 436 * s); ctx.lineTo(344 * s, 436 * s); ctx.closePath(); ctx.fillStyle = '#b76c3f'; ctx.fill(); ctx.lineWidth = 10 * s; ctx.stroke(); ctx.restore();
-        } else if (themeKey === 'blocks') {
-          ctx.save();
-          ctx.fillStyle = '#3fa88c'; roundRect(74, 72, 166, 136, 26); ctx.fill(); roundRect(114, 50, 38, 26, 8); ctx.fill(); roundRect(180, 50, 38, 26, 8); ctx.fill();
-          ctx.fillStyle = '#f4d05c'; roundRect(262, 72, 176, 136, 26); ctx.fill(); roundRect(304, 50, 38, 26, 8); ctx.fill(); roundRect(368, 50, 38, 26, 8); ctx.fill();
-          ctx.fillStyle = '#2f80c8'; roundRect(74, 226, 108, 224, 22); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(128 * s, 288 * s); ctx.lineTo(99 * s, 392 * s); ctx.lineTo(157 * s, 392 * s); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = '#e06d3b'; roundRect(196, 226, 114, 224, 22); ctx.fill(); ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = 6 * s; ctx.beginPath(); ctx.moveTo(253 * s, 242 * s); ctx.lineTo(253 * s, 282 * s); ctx.moveTo(238 * s, 282 * s); ctx.lineTo(268 * s, 282 * s); ctx.lineTo(292 * s, 430 * s); ctx.lineTo(214 * s, 430 * s); ctx.closePath(); ctx.stroke();
-          ctx.fillStyle = '#eef4fa'; roundRect(324, 226, 114, 224, 22); ctx.fill(); ctx.fillStyle = '#f4d05c'; ctx.beginPath(); ctx.arc(381 * s, 284 * s, 23 * s, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#3fa88c'; roundRect(350, 340, 62, 80, 13); ctx.fill();
-          ctx.restore();
-        } else if (themeKey === 'royal') {
-          ctx.save();
-          if (!transparentBg) { ctx.fillStyle = '#fbf8f1'; roundRect(44, 54, 424, 404, 22); ctx.fill(); }
-          roundRect(44, 54, 424, 404, 22); ctx.clip();
-          ctx.fillStyle = '#002fa7'; ctx.fillRect(44 * s, 54 * s, 424 * s, 14 * s); ctx.fillStyle = '#e65c00'; ctx.fillRect(44 * s, 68 * s, 424 * s, 6 * s);
-          drawStar(234, 122, 22, 5.5, '#002fa7', 0.9); drawStar(330, 102, 16, 4, '#e65c00', 0.95);
-          ctx.beginPath(); ctx.moveTo(186 * s, 356 * s); ctx.lineTo(296 * s, 174 * s); ctx.lineTo(318 * s, 174 * s); ctx.lineTo(428 * s, 356 * s); ctx.closePath(); ctx.fillStyle = '#002fa7'; ctx.fill(); ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 9 * s; ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(124 * s, 206 * s); ctx.lineTo(168 * s, 206 * s); ctx.lineTo(196 * s, 360 * s); ctx.lineTo(96 * s, 360 * s); ctx.closePath(); ctx.fillStyle = '#dce6ff'; ctx.fill(); ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 9 * s; ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(44 * s, 368 * s); ctx.bezierCurveTo(128 * s, 352 * s, 170 * s, 384 * s, 212 * s, 368 * s); ctx.bezierCurveTo(254 * s, 352 * s, 296 * s, 384 * s, 380 * s, 368 * s); ctx.lineTo(468 * s, 362 * s); ctx.lineTo(468 * s, 458 * s); ctx.lineTo(44 * s, 458 * s); ctx.closePath(); ctx.fillStyle = '#dce6ff'; ctx.fill(); ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 8 * s; ctx.stroke();
-          ctx.restore();
-        } else {
-          drawStar(140, 122, 38, 10, '#e0b34c', 0.98);
-          ctx.save(); ctx.beginPath(); ctx.moveTo(46 * s, 432 * s); ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s); ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s); ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s); ctx.closePath(); ctx.fillStyle = '#4f775d'; ctx.fill(); ctx.clip();
-          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(160 * s, 268 * s); ctx.lineTo(180 * s, 250 * s); ctx.lineTo(196 * s, 274 * s); ctx.lineTo(212 * s, 250 * s); ctx.lineTo(232 * s, 268 * s); ctx.lineTo(215 * s, 198 * s); ctx.lineTo(177 * s, 198 * s); ctx.closePath(); ctx.fill();
-          ctx.restore();
-          ctx.save(); ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(46 * s, 432 * s); ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s); ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s); ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s); ctx.closePath(); ctx.stroke();
-          ctx.strokeStyle = '#c86442'; ctx.lineWidth = 9.5 * s; ctx.beginPath(); ctx.moveTo(386 * s, 68 * s); ctx.lineTo(386 * s, 158 * s); ctx.moveTo(356 * s, 158 * s); ctx.lineTo(416 * s, 158 * s); ctx.lineTo(442 * s, 432 * s); ctx.lineTo(330 * s, 432 * s); ctx.closePath(); ctx.stroke();
-          ctx.restore();
-        }
+        ctx.fillStyle = bgMap[themeKey] || '#f3f5f1';
+        ctx.fillRect(0, 0, size, size);
         return canvas.toDataURL('image/png');
-      } catch (_) { return ''; }
+      } catch (_) {
+        return '';
+      }
     }
 
-    function syncBrandIcons() {
+    let brandIconSyncSeq = 0;
+
+    async function syncBrandIcons() {
+      const seq = ++brandIconSyncSeq;
       const themeKey = state.theme || 'minimal';
       const tMeta = THEME_META[themeKey] || THEME_META.minimal;
+      const bgMap = { minimal: '#f3f5f1', sketch: '#fbf6eb', blocks: '#f4f7fb', royal: '#fbf8f1' };
+      const bgColor = bgMap[themeKey] || '#f3f5f1';
+
       const svgMarkup = buildThemeBrandSvgMarkup(512);
       const headerBrandIcon = document.getElementById('header-brand-icon');
       if (headerBrandIcon) headerBrandIcon.innerHTML = svgMarkup;
 
-      const png192 = generateDesktopIconPngDataUrl(192);
-      const png512 = generateDesktopIconPngDataUrl(512);
       const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
       const watermarkSvgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildThemeBrandWatermarkSvgMarkup());
-      const iconUrl = png512 || png192 || svgDataUrl;
-      latestDesktopIconPngUrl = iconUrl;
 
       const headerEl = document.querySelector('header.header-home-icon-backdrop');
       if (headerEl) headerEl.style.setProperty('--header-watermark-url', `url("${watermarkSvgDataUrl.replace(/"/g, '%22')}")`);
+
+      const [png192, png512] = await Promise.all([
+        renderSvgToPngDataUrl(svgMarkup, 192, bgColor),
+        renderSvgToPngDataUrl(svgMarkup, 512, bgColor)
+      ]);
+      if (seq !== brandIconSyncSeq) return;
+
+      const iconUrl = png512 || png192 || svgDataUrl;
+      latestDesktopIconPngUrl = iconUrl;
 
       document.getElementById('favicon-link')?.setAttribute('href', png192 || svgDataUrl);
       document.getElementById('apple-touch-icon-link')?.setAttribute('href', iconUrl);
@@ -2077,8 +2070,8 @@
       const startUrl = `./?${ROOM_PARAM_KEY}=${encodeURIComponent(SHARED_ROOM_ID)}`;
       const icons = png192 || png512
         ? [
-            ...(png192 ? [{ src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }] : []),
-            ...(png512 ? [{ src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] : [])
+            ...(png192 ? [{ src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' }] : []),
+            ...(png512 ? [{ src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' }] : [])
           ]
         : [{ src: svgDataUrl, sizes: '512x512', type: 'image/svg+xml' }];
 
@@ -2086,7 +2079,7 @@
         name: `${state.title || '日本東京五日遊'} · ${tMeta.name}`,
         short_name: `${tMeta.name}·東京遊`,
         start_url: startUrl, scope: './', display: 'standalone',
-        theme_color: tMeta.color, background_color: tMeta.color, icons
+        theme_color: tMeta.color, background_color: bgColor, icons
       })], { type: 'application/manifest+json' });
       const blobUrl = URL.createObjectURL(blob);
       if (manifestLink) { manifestLink.href = blobUrl; manifestLink.dataset.blobUrl = blobUrl; }
@@ -2904,8 +2897,10 @@
         const delId = e.target.closest('[data-delete-pack]')?.getAttribute('data-delete-pack'); if (delId) { state.packing = state.packing.filter(p => p.id !== delId); saveDualEngine(); renderPacking(); }
       });
       document.getElementById('btn-copy-share-url')?.addEventListener('click', () => { const input = document.getElementById('shared-room-url-input'); if (!input) return; input.select(); document.execCommand('copy'); updateSyncStatusUI(syncStatus.state, '已複製共用同步網址'); showToastNotice('已複製共用同步網址'); });
-      document.getElementById('btn-download-desktop-icon')?.addEventListener('click', () => {
-        const url = latestDesktopIconPngUrl || generateDesktopIconPngDataUrl(512);
+      document.getElementById('btn-download-desktop-icon')?.addEventListener('click', async () => {
+        const themeKey = state.theme || 'minimal';
+        const bgMap = { minimal: '#f3f5f1', sketch: '#fbf6eb', blocks: '#f4f7fb', royal: '#fbf8f1' };
+        const url = latestDesktopIconPngUrl || await renderSvgToPngDataUrl(buildThemeBrandSvgMarkup(512), 512, bgMap[themeKey] || '#f3f5f1') || generateDesktopIconPngDataUrl(512);
         if (!url) return;
         const a = Object.assign(document.createElement('a'), { href: url, download: `${state.id}-${state.theme}-icon-512.png` });
         document.body.appendChild(a); a.click(); a.remove();
