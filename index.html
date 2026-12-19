@@ -325,8 +325,59 @@
 
     .theme-card:hover { box-shadow: 0 6px 18px rgba(30, 42, 34, 0.08); }
     .theme-subtle { border-radius: var(--radius-subtle); background-color: var(--bg-subtle); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--border-color) 85%, transparent); }
-    .summary-inner-box { border-radius: var(--radius-subtle); background-color: var(--bg-summary); border: 1px solid color-mix(in srgb, var(--border-color) 75%, transparent); }
-    .summary-day-subtitle { font-family: var(--font-theme); font-size: 0.98rem; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .summary-inner-box {
+      border-radius: var(--radius-subtle);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--bg-summary) 88%, var(--bg-surface)) 0%, color-mix(in srgb, var(--bg-subtle) 58%, var(--bg-surface)) 100%);
+      border: 1px solid color-mix(in srgb, var(--border-color) 78%, transparent);
+    }
+    .summary-header-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    @media (min-width: 640px) {
+      .summary-header-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .summary-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.48rem;
+      min-width: 0;
+      flex: 1 1 auto;
+      padding-left: 0.65rem;
+      border-left: 3.5px solid var(--accent);
+    }
+    .summary-day-subtitle { font-family: var(--font-theme); font-size: 1.02rem; font-weight: 800; color: var(--text-primary); line-height: 1.3; }
+    .summary-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .summary-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .summary-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.66rem;
+      font-weight: 700;
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid color-mix(in srgb, var(--border-color) 75%, transparent);
+    }
     .section-eyebrow { font-family: var(--font-theme); font-size: 0.7rem; font-weight: var(--weight-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); line-height: 1.2; }
     .section-heading { font-family: var(--font-theme); font-size: 1.04rem; font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); color: var(--text-primary); }
     @media (min-width: 640px) { .section-heading { font-size: 1.12rem; } }
@@ -341,11 +392,21 @@
     @media (min-width: 640px) { .summary-stop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.52rem; } }
 
     .summary-stop-chip {
-      display: flex; align-items: center; gap: 0.48rem; padding: 0.42rem 0.62rem; min-height: 2.35rem;
+      display: flex; align-items: center; gap: 0.45rem; padding: 0.44rem 0.6rem; min-height: 2.45rem;
       border-radius: calc(var(--radius-subtle) - 2px); background-color: var(--bg-surface);
       border: 1px solid color-mix(in srgb, var(--border-color) 85%, transparent); width: 100%; text-align: left; cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
-    .summary-stop-chip:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent-soft) 45%, var(--bg-surface)); }
+    .summary-stop-chip:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent-soft) 45%, var(--bg-surface)); transform: translateY(-1px); }
+    .summary-stop-time {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      background-color: var(--accent-2-soft);
+      padding: 0.14rem 0.36rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
 
     @keyframes stopJumpPulse {
       0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 65%, transparent); border-color: var(--accent-2); }
@@ -422,7 +483,6 @@
     .packing-category-head { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; padding-bottom: 0.45rem; border-bottom: 1px dashed color-mix(in srgb, var(--border-color) 75%, transparent); }
     .packing-checklist-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.45rem; padding: 0.44rem 0.58rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: var(--bg-subtle); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--border-color) 72%, transparent); }
 
-    /* 旅伴元件各主題風格細部調校 */
     [data-theme="sketch"] .companion-pill { border-style: dashed; box-shadow: 1.5px 1.5px 0 rgba(71, 50, 35, 0.16); }
     [data-theme="sketch"] .companion-member-card[data-selected="true"] { border-style: dashed; box-shadow: 2.5px 2.5px 0 rgba(122, 76, 42, 0.25); }
     [data-theme="sketch"] .settlement-member-card { box-shadow: 2.5px 2.5px 0 rgba(71, 50, 35, 0.14); }
@@ -686,10 +746,15 @@
 
       <div id="day-tabs-grid" role="tablist" aria-label="行程日期分頁"></div>
 
-      <div class="theme-card p-3.5 sm:p-4 space-y-2.5" id="day-summary-card">
-        <div class="flex items-center justify-between gap-2">
-          <span class="summary-day-subtitle truncate" id="summary-day-title">銀座逛街．東京鐵塔</span>
-          <div class="flex items-center gap-1.5 shrink-0">
+      <div class="theme-card p-3.5 sm:p-4 space-y-3" id="day-summary-card">
+        <div class="summary-header-bar">
+          <div class="summary-title-group">
+            <span class="summary-day-subtitle truncate" id="summary-day-title">銀座逛街．東京鐵塔</span>
+            <button type="button" id="btn-edit-day-title" class="px-2 py-1 text-[11px] font-bold rounded-lg border cursor-pointer shrink-0 inline-flex items-center gap-1" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent);" title="編輯當日主標題">
+              <i class="fa-solid fa-pen text-[10px]"></i><span>編輯</span>
+            </button>
+          </div>
+          <div class="summary-actions-row">
             <button type="button" id="btn-add-day-stop" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border cursor-pointer inline-flex items-center gap-1" style="border-color: var(--border-color); background-color: var(--bg-subtle); color: var(--accent);">
               <i class="fa-solid fa-plus text-[10px]"></i><span>新增站點</span>
             </button>
@@ -700,11 +765,18 @@
         </div>
 
         <div id="day-summary-body" class="summary-inner-box p-3.5 space-y-3">
-          <div class="pb-2 border-b" style="border-color: color-mix(in srgb, var(--accent) 22%, transparent);">
-            <h2 class="section-heading" id="day-summary-badge">當日行程總覽 · D1</h2>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b" style="border-color: color-mix(in srgb, var(--accent) 22%, transparent);">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="section-heading" id="day-summary-badge">當日行程總覽 · D1</h2>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full badge-accent num-tabular" id="summary-day-date-pill">03/19 (四)</span>
+            </div>
+            <div id="summary-category-stats" class="summary-stats-strip"></div>
           </div>
           <div class="space-y-2">
-            <div class="text-xs font-bold" style="color: var(--text-muted);">當日站點動線預覽（點選可定位）</div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold" style="color: var(--text-muted);">
+              <span>當日站點動線預覽（點選可定位）</span>
+              <span class="num-tabular" id="summary-span-label">04:30 ～ 22:00</span>
+            </div>
             <div id="summary-stops-preview" class="summary-stop-grid"></div>
           </div>
         </div>
@@ -1784,6 +1856,9 @@
       }
     }
 
+    // =======================================================================
+    // 3. Brand Icons (Borderless, Stars, Mount Fuji, Tokyo Tower)
+    // =======================================================================
     function buildThemeBrandSvgMarkup(size = 512) {
       const themeKey = state.theme || 'minimal';
       const sparkle = (cx, cy, rO, rI, fill, alpha = 1) => {
@@ -1980,338 +2055,68 @@
         ctx.clearRect(0, 0, size, size);
 
         if (!transparentBg) {
-          const bgMap = {
-            minimal: '#f3f5f1',
-            sketch: '#fbf6eb',
-            blocks: '#f4f7fb',
-            royal: '#fbf8f1'
-          };
+          const bgMap = { minimal: '#f3f5f1', sketch: '#fbf6eb', blocks: '#f4f7fb', royal: '#fbf8f1' };
           ctx.fillStyle = bgMap[themeKey] || '#f3f5f1';
           ctx.fillRect(0, 0, size, size);
         }
 
         const drawStar = (cx, cy, rO, rI, fill, alpha = 1) => {
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.beginPath();
+          ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath();
           for (let i = 0; i < 8; i++) {
             const r = i % 2 === 0 ? rO : rI;
             const a = (i * Math.PI) / 4 - Math.PI / 2;
-            const x = cx * s + Math.cos(a) * r * s;
-            const y = cy * s + Math.sin(a) * r * s;
+            const x = cx * s + Math.cos(a) * r * s, y = cy * s + Math.sin(a) * r * s;
             if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
-          ctx.closePath();
-          ctx.fillStyle = fill;
-          ctx.fill();
-          ctx.restore();
+          ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
         };
 
-        const roundRect = (x, y, w, h, r) => {
-          ctx.beginPath();
-          ctx.roundRect(x * s, y * s, w * s, h * s, r * s);
-        };
+        const roundRect = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x * s, y * s, w * s, h * s, r * s); };
 
         if (themeKey === 'sketch') {
           drawStar(124, 119, 32, 7.5, '#9d6b3b', 0.96);
           drawStar(292, 134, 21, 5, '#7a6332', 0.9);
-
           ctx.save();
-          ctx.strokeStyle = 'rgba(122, 76, 42, 0.45)';
-          ctx.lineWidth = 2.6 * s;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(124 * s, 74 * s); ctx.lineTo(124 * s, 92 * s);
-          ctx.moveTo(124 * s, 146 * s); ctx.lineTo(124 * s, 164 * s);
-          ctx.moveTo(80 * s, 119 * s); ctx.lineTo(96 * s, 119 * s);
-          ctx.moveTo(152 * s, 119 * s); ctx.lineTo(168 * s, 119 * s);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(36 * s, 436 * s);
-          ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s);
-          ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s);
-          ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s);
-          ctx.closePath();
-          ctx.fillStyle = '#dfd3ba';
-          ctx.fill();
-          ctx.clip();
-
-          ctx.fillStyle = 'rgba(203, 184, 146, 0.72)';
-          ctx.beginPath();
-          ctx.moveTo(200 * s, 176 * s); ctx.lineTo(168 * s, 436 * s); ctx.lineTo(352 * s, 436 * s); ctx.closePath();
-          ctx.fill();
-
-          ctx.strokeStyle = 'rgba(107, 75, 50, 0.32)';
-          ctx.lineWidth = 2.4 * s;
-          ctx.beginPath();
-          ctx.moveTo(106 * s, 428 * s); ctx.lineTo(188 * s, 338 * s);
-          ctx.moveTo(134 * s, 428 * s); ctx.lineTo(206 * s, 348 * s);
-          ctx.moveTo(162 * s, 428 * s); ctx.lineTo(226 * s, 358 * s);
-          ctx.stroke();
-
-          ctx.fillStyle = '#fbf6eb';
-          ctx.beginPath();
-          ctx.moveTo(162 * s, 238 * s); ctx.lineTo(184 * s, 218 * s); ctx.lineTo(200 * s, 244 * s);
-          ctx.lineTo(216 * s, 218 * s); ctx.lineTo(238 * s, 238 * s); ctx.lineTo(220 * s, 174 * s); ctx.lineTo(180 * s, 174 * s);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.strokeStyle = '#6b4b32'; ctx.lineWidth = 7 * s; ctx.lineJoin = 'round';
-          ctx.beginPath();
-          ctx.moveTo(162 * s, 238 * s); ctx.lineTo(184 * s, 218 * s); ctx.lineTo(200 * s, 244 * s);
-          ctx.lineTo(216 * s, 218 * s); ctx.lineTo(238 * s, 238 * s);
-          ctx.stroke();
+          ctx.strokeStyle = 'rgba(122, 76, 42, 0.45)'; ctx.lineWidth = 2.6 * s; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(124 * s, 74 * s); ctx.lineTo(124 * s, 92 * s); ctx.moveTo(124 * s, 146 * s); ctx.lineTo(124 * s, 164 * s); ctx.moveTo(80 * s, 119 * s); ctx.lineTo(96 * s, 119 * s); ctx.moveTo(152 * s, 119 * s); ctx.lineTo(168 * s, 119 * s); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(36 * s, 436 * s); ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s); ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s); ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s); ctx.closePath();
+          ctx.fillStyle = '#dfd3ba'; ctx.fill(); ctx.clip();
+          ctx.fillStyle = 'rgba(203, 184, 146, 0.72)'; ctx.beginPath(); ctx.moveTo(200 * s, 176 * s); ctx.lineTo(168 * s, 436 * s); ctx.lineTo(352 * s, 436 * s); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fbf6eb'; ctx.beginPath(); ctx.moveTo(162 * s, 238 * s); ctx.lineTo(184 * s, 218 * s); ctx.lineTo(200 * s, 244 * s); ctx.lineTo(216 * s, 218 * s); ctx.lineTo(238 * s, 238 * s); ctx.lineTo(220 * s, 174 * s); ctx.lineTo(180 * s, 174 * s); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#6b4b32'; ctx.lineWidth = 7 * s; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(162 * s, 238 * s); ctx.lineTo(184 * s, 218 * s); ctx.lineTo(200 * s, 244 * s); ctx.lineTo(216 * s, 218 * s); ctx.lineTo(238 * s, 238 * s); ctx.stroke();
           ctx.restore();
-
-          ctx.save();
-          ctx.strokeStyle = '#6b4b32'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round';
-          ctx.beginPath();
-          ctx.moveTo(36 * s, 436 * s);
-          ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s);
-          ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s);
-          ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s);
-          ctx.closePath();
-          ctx.stroke();
-
-          ctx.save();
-          ctx.strokeStyle = 'rgba(122, 76, 42, 0.45)';
-          ctx.lineWidth = 2.6 * s;
-          ctx.setLineDash([10 * s, 7 * s]);
-          ctx.beginPath();
-          ctx.moveTo(44 * s, 439 * s);
-          ctx.quadraticCurveTo(110 * s, 364 * s, 193 * s, 193 * s);
-          ctx.quadraticCurveTo(202 * s, 181 * s, 213 * s, 193 * s);
-          ctx.quadraticCurveTo(292 * s, 360 * s, 346 * s, 438 * s);
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(406 * s, 84 * s); ctx.lineTo(406 * s, 180 * s); ctx.lineWidth = 9 * s; ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(384 * s, 132 * s); ctx.lineTo(428 * s, 132 * s); ctx.lineWidth = 6.5 * s; ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(362 * s, 180 * s); ctx.lineTo(450 * s, 180 * s); ctx.lineTo(468 * s, 436 * s); ctx.lineTo(344 * s, 436 * s); ctx.closePath();
-          ctx.fillStyle = '#b76c3f'; ctx.fill(); ctx.lineWidth = 10 * s; ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(353 * s, 266 * s); ctx.lineTo(459 * s, 266 * s); ctx.moveTo(348 * s, 348 * s); ctx.lineTo(464 * s, 348 * s);
-          ctx.lineWidth = 7.2 * s; ctx.stroke();
-
-          ctx.save();
-          ctx.strokeStyle = 'rgba(251, 246, 235, 0.55)';
-          ctx.lineWidth = 3.6 * s;
-          ctx.beginPath();
-          ctx.moveTo(365 * s, 180 * s); ctx.lineTo(456 * s, 348 * s);
-          ctx.moveTo(447 * s, 180 * s); ctx.lineTo(356 * s, 348 * s);
-          ctx.stroke();
-          ctx.restore();
-
-          ctx.beginPath(); ctx.arc(406 * s, 436 * s, 26 * s, Math.PI, 0);
-          ctx.fillStyle = '#fbf6eb'; ctx.fill(); ctx.lineWidth = 8.5 * s; ctx.stroke();
-
-          ctx.strokeStyle = 'rgba(94, 114, 57, 0.72)';
-          ctx.lineWidth = 6 * s;
-          ctx.beginPath();
-          ctx.moveTo(28 * s, 438 * s);
-          ctx.bezierCurveTo(128 * s, 426 * s, 188 * s, 450 * s, 248 * s, 438 * s);
-          ctx.bezierCurveTo(308 * s, 426 * s, 396 * s, 448 * s, 484 * s, 436 * s);
-          ctx.stroke();
-          ctx.restore();
+          ctx.save(); ctx.strokeStyle = '#6b4b32'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(36 * s, 436 * s); ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s); ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s); ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s); ctx.closePath(); ctx.stroke();
+          ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(406 * s, 84 * s); ctx.lineTo(406 * s, 180 * s); ctx.lineWidth = 9 * s; ctx.stroke(); ctx.beginPath(); ctx.moveTo(362 * s, 180 * s); ctx.lineTo(450 * s, 180 * s); ctx.lineTo(468 * s, 436 * s); ctx.lineTo(344 * s, 436 * s); ctx.closePath(); ctx.fillStyle = '#b76c3f'; ctx.fill(); ctx.lineWidth = 10 * s; ctx.stroke();
+          ctx.beginPath(); ctx.arc(406 * s, 436 * s, 26 * s, Math.PI, 0); ctx.fillStyle = '#fbf6eb'; ctx.fill(); ctx.lineWidth = 8.5 * s; ctx.stroke(); ctx.restore();
         } else if (themeKey === 'blocks') {
           ctx.save();
-          ctx.fillStyle = '#3fa88c';
-          roundRect(74, 72, 166, 136, 26); ctx.fill();
-          roundRect(114, 50, 38, 26, 8); ctx.fill();
-          roundRect(180, 50, 38, 26, 8); ctx.fill();
-
-          ctx.fillStyle = '#f4d05c';
-          roundRect(262, 72, 176, 136, 26); ctx.fill();
-          roundRect(304, 50, 38, 26, 8); ctx.fill();
-          roundRect(368, 50, 38, 26, 8); ctx.fill();
-
-          ctx.fillStyle = '#2f80c8'; roundRect(74, 226, 108, 224, 22); ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.moveTo(128 * s, 288 * s); ctx.lineTo(99 * s, 392 * s); ctx.lineTo(157 * s, 392 * s); ctx.closePath(); ctx.fill();
-
-          ctx.fillStyle = '#e06d3b'; roundRect(196, 226, 114, 224, 22); ctx.fill();
-          ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = 6 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          ctx.beginPath();
-          ctx.moveTo(253 * s, 242 * s); ctx.lineTo(253 * s, 282 * s);
-          ctx.moveTo(238 * s, 282 * s); ctx.lineTo(268 * s, 282 * s); ctx.lineTo(292 * s, 430 * s); ctx.lineTo(214 * s, 430 * s); ctx.closePath();
-          ctx.stroke();
-          ctx.lineWidth = 5.2 * s;
-          ctx.beginPath(); ctx.moveTo(238 * s, 264 * s); ctx.lineTo(268 * s, 264 * s); ctx.stroke();
-          ctx.lineWidth = 5.6 * s;
-          ctx.beginPath(); ctx.moveTo(229 * s, 332 * s); ctx.lineTo(277 * s, 332 * s); ctx.moveTo(221 * s, 382 * s); ctx.lineTo(285 * s, 382 * s); ctx.stroke();
-          ctx.lineWidth = 4.4 * s;
-          ctx.beginPath();
-          ctx.moveTo(240 * s, 282 * s); ctx.lineTo(279 * s, 382 * s);
-          ctx.moveTo(266 * s, 282 * s); ctx.lineTo(227 * s, 382 * s);
-          ctx.moveTo(229 * s, 382 * s); ctx.lineTo(287 * s, 430 * s);
-          ctx.moveTo(277 * s, 382 * s); ctx.lineTo(219 * s, 430 * s);
-          ctx.stroke();
-          ctx.beginPath(); ctx.arc(253 * s, 430 * s, 13 * s, Math.PI, 0);
-          ctx.fillStyle = '#1b2f45'; ctx.fill(); ctx.lineWidth = 5 * s; ctx.stroke();
-
-          ctx.fillStyle = '#eef4fa'; roundRect(324, 226, 114, 224, 22); ctx.fill();
-          ctx.fillStyle = '#f4d05c'; ctx.beginPath(); ctx.arc(381 * s, 284 * s, 23 * s, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#3fa88c'; roundRect(350, 340, 62, 80, 13); ctx.fill();
+          ctx.fillStyle = '#3fa88c'; roundRect(74, 72, 166, 136, 26); ctx.fill(); roundRect(114, 50, 38, 26, 8); ctx.fill(); roundRect(180, 50, 38, 26, 8); ctx.fill();
+          ctx.fillStyle = '#f4d05c'; roundRect(262, 72, 176, 136, 26); ctx.fill(); roundRect(304, 50, 38, 26, 8); ctx.fill(); roundRect(368, 50, 38, 26, 8); ctx.fill();
+          ctx.fillStyle = '#2f80c8'; roundRect(74, 226, 108, 224, 22); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(128 * s, 288 * s); ctx.lineTo(99 * s, 392 * s); ctx.lineTo(157 * s, 392 * s); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#e06d3b'; roundRect(196, 226, 114, 224, 22); ctx.fill(); ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = 6 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(253 * s, 242 * s); ctx.lineTo(253 * s, 282 * s); ctx.moveTo(238 * s, 282 * s); ctx.lineTo(268 * s, 282 * s); ctx.lineTo(292 * s, 430 * s); ctx.lineTo(214 * s, 430 * s); ctx.closePath(); ctx.stroke();
+          ctx.fillStyle = '#eef4fa'; roundRect(324, 226, 114, 224, 22); ctx.fill(); ctx.fillStyle = '#f4d05c'; ctx.beginPath(); ctx.arc(381 * s, 284 * s, 23 * s, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#3fa88c'; roundRect(350, 340, 62, 80, 13); ctx.fill();
           ctx.restore();
         } else if (themeKey === 'royal') {
           ctx.save();
-          if (!transparentBg) {
-            ctx.fillStyle = '#fbf8f1';
-            roundRect(44, 54, 424, 404, 22);
-            ctx.fill();
-          }
-          ctx.save();
-          roundRect(44, 54, 424, 404, 22);
-          ctx.clip();
-
-          ctx.fillStyle = '#002fa7';
-          ctx.fillRect(44 * s, 54 * s, 424 * s, 14 * s);
-          ctx.fillStyle = '#e65c00';
-          ctx.fillRect(44 * s, 68 * s, 424 * s, 6 * s);
-
-          ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 8 * s; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(76 * s, 106 * s); ctx.lineTo(178 * s, 106 * s); ctx.moveTo(76 * s, 132 * s); ctx.lineTo(144 * s, 132 * s); ctx.stroke();
-          drawStar(234, 122, 22, 5.5, '#002fa7', 0.9);
-          drawStar(330, 102, 16, 4, '#e65c00', 0.95);
-
-          ctx.save();
-          ctx.strokeStyle = 'rgba(158, 126, 79, 0.72)';
-          ctx.lineWidth = 3.5 * s;
-          ctx.setLineDash([7 * s, 5 * s]);
-          ctx.beginPath(); ctx.arc(386 * s, 118 * s, 34 * s, 0, Math.PI * 2); ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = 'rgba(0, 47, 167, 0.78)';
-          ctx.font = `700 ${Math.round(16 * s)}px "Noto Serif TC", serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('TYO', 386 * s, 120 * s);
-          ctx.restore();
-
-          ctx.beginPath(); ctx.moveTo(186 * s, 356 * s); ctx.lineTo(296 * s, 174 * s); ctx.lineTo(318 * s, 174 * s); ctx.lineTo(428 * s, 356 * s); ctx.closePath();
-          ctx.fillStyle = '#002fa7'; ctx.fill();
-          ctx.save(); ctx.clip();
-          ctx.fillStyle = '#001f73'; ctx.beginPath(); ctx.moveTo(307 * s, 174 * s); ctx.lineTo(428 * s, 356 * s); ctx.lineTo(307 * s, 356 * s); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = '#fbf8f1'; ctx.beginPath(); ctx.moveTo(282 * s, 174 * s); ctx.lineTo(332 * s, 174 * s); ctx.lineTo(358 * s, 232 * s); ctx.lineTo(330 * s, 214 * s); ctx.lineTo(307 * s, 242 * s); ctx.lineTo(284 * s, 214 * s); ctx.lineTo(256 * s, 232 * s); ctx.closePath(); ctx.fill();
-          ctx.restore();
-          ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 9 * s; ctx.lineJoin = 'round'; ctx.stroke();
-
-          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          ctx.beginPath(); ctx.moveTo(146 * s, 144 * s); ctx.lineTo(146 * s, 206 * s); ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 8 * s; ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(124 * s, 206 * s); ctx.lineTo(168 * s, 206 * s); ctx.lineTo(196 * s, 360 * s); ctx.lineTo(96 * s, 360 * s); ctx.closePath();
-          ctx.fillStyle = '#dce6ff'; ctx.fill(); ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 9 * s; ctx.stroke();
-          ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 7 * s;
-          ctx.beginPath(); ctx.moveTo(112 * s, 258 * s); ctx.lineTo(180 * s, 258 * s); ctx.moveTo(104 * s, 308 * s); ctx.lineTo(188 * s, 308 * s); ctx.stroke();
-          ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 5 * s;
-          ctx.beginPath(); ctx.moveTo(126 * s, 206 * s); ctx.lineTo(186 * s, 360 * s); ctx.moveTo(166 * s, 206 * s); ctx.lineTo(106 * s, 360 * s); ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(44 * s, 368 * s);
-          ctx.bezierCurveTo(128 * s, 352 * s, 170 * s, 384 * s, 212 * s, 368 * s);
-          ctx.bezierCurveTo(254 * s, 352 * s, 296 * s, 384 * s, 380 * s, 368 * s);
-          ctx.lineTo(468 * s, 362 * s); ctx.lineTo(468 * s, 458 * s); ctx.lineTo(44 * s, 458 * s); ctx.closePath();
-          ctx.fillStyle = '#dce6ff'; ctx.fill();
-          ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 8 * s; ctx.stroke();
-
-          ctx.strokeStyle = 'rgba(230, 92, 0, 0.72)'; ctx.lineWidth = 5 * s;
-          ctx.beginPath();
-          ctx.moveTo(72 * s, 402 * s);
-          ctx.bezierCurveTo(156 * s, 388 * s, 198 * s, 416 * s, 240 * s, 402 * s);
-          ctx.bezierCurveTo(282 * s, 388 * s, 324 * s, 416 * s, 408 * s, 402 * s);
-          ctx.stroke();
-
-          ctx.restore();
-          ctx.strokeStyle = 'rgba(0, 47, 167, 0.55)'; ctx.lineWidth = 7 * s;
-          ctx.setLineDash([14 * s, 8 * s]);
-          roundRect(44, 54, 424, 404, 22);
-          ctx.stroke();
-          ctx.setLineDash([]);
+          if (!transparentBg) { ctx.fillStyle = '#fbf8f1'; roundRect(44, 54, 424, 404, 22); ctx.fill(); }
+          roundRect(44, 54, 424, 404, 22); ctx.clip();
+          ctx.fillStyle = '#002fa7'; ctx.fillRect(44 * s, 54 * s, 424 * s, 14 * s); ctx.fillStyle = '#e65c00'; ctx.fillRect(44 * s, 68 * s, 424 * s, 6 * s);
+          drawStar(234, 122, 22, 5.5, '#002fa7', 0.9); drawStar(330, 102, 16, 4, '#e65c00', 0.95);
+          ctx.beginPath(); ctx.moveTo(186 * s, 356 * s); ctx.lineTo(296 * s, 174 * s); ctx.lineTo(318 * s, 174 * s); ctx.lineTo(428 * s, 356 * s); ctx.closePath(); ctx.fillStyle = '#002fa7'; ctx.fill(); ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 9 * s; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(124 * s, 206 * s); ctx.lineTo(168 * s, 206 * s); ctx.lineTo(196 * s, 360 * s); ctx.lineTo(96 * s, 360 * s); ctx.closePath(); ctx.fillStyle = '#dce6ff'; ctx.fill(); ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 9 * s; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(44 * s, 368 * s); ctx.bezierCurveTo(128 * s, 352 * s, 170 * s, 384 * s, 212 * s, 368 * s); ctx.bezierCurveTo(254 * s, 352 * s, 296 * s, 384 * s, 380 * s, 368 * s); ctx.lineTo(468 * s, 362 * s); ctx.lineTo(468 * s, 458 * s); ctx.lineTo(44 * s, 458 * s); ctx.closePath(); ctx.fillStyle = '#dce6ff'; ctx.fill(); ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 8 * s; ctx.stroke();
           ctx.restore();
         } else {
           drawStar(140, 122, 38, 10, '#e0b34c', 0.98);
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(46 * s, 432 * s);
-          ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s);
-          ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s);
-          ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s);
-          ctx.closePath();
-          ctx.fillStyle = '#4f775d';
-          ctx.fill();
-          ctx.clip();
-
-          ctx.fillStyle = 'rgba(58, 89, 69, 0.72)';
-          ctx.beginPath(); ctx.moveTo(196 * s, 204 * s); ctx.lineTo(196 * s, 432 * s); ctx.lineTo(346 * s, 432 * s); ctx.closePath(); ctx.fill();
-
-          ctx.save();
-          ctx.strokeStyle = 'rgba(220, 232, 223, 0.45)';
-          ctx.lineWidth = 3 * s;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(88 * s, 368 * s); ctx.quadraticCurveTo(196 * s, 348 * s, 304 * s, 368 * s);
-          ctx.moveTo(118 * s, 322 * s); ctx.quadraticCurveTo(196 * s, 306 * s, 274 * s, 322 * s);
-          ctx.stroke();
+          ctx.save(); ctx.beginPath(); ctx.moveTo(46 * s, 432 * s); ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s); ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s); ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s); ctx.closePath(); ctx.fillStyle = '#4f775d'; ctx.fill(); ctx.clip();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(160 * s, 268 * s); ctx.lineTo(180 * s, 250 * s); ctx.lineTo(196 * s, 274 * s); ctx.lineTo(212 * s, 250 * s); ctx.lineTo(232 * s, 268 * s); ctx.lineTo(215 * s, 198 * s); ctx.lineTo(177 * s, 198 * s); ctx.closePath(); ctx.fill();
           ctx.restore();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.moveTo(160 * s, 268 * s); ctx.lineTo(180 * s, 250 * s); ctx.lineTo(196 * s, 274 * s); ctx.lineTo(212 * s, 250 * s); ctx.lineTo(232 * s, 268 * s); ctx.lineTo(215 * s, 198 * s); ctx.lineTo(177 * s, 198 * s); ctx.closePath(); ctx.fill();
-
-          ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 7 * s; ctx.lineJoin = 'round';
-          ctx.beginPath(); ctx.moveTo(160 * s, 268 * s); ctx.lineTo(180 * s, 250 * s); ctx.lineTo(196 * s, 274 * s); ctx.lineTo(212 * s, 250 * s); ctx.lineTo(232 * s, 268 * s); ctx.stroke();
-          ctx.restore();
-
-          ctx.save();
-          ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round';
-          ctx.beginPath();
-          ctx.moveTo(46 * s, 432 * s);
-          ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s);
-          ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s);
-          ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s);
-          ctx.closePath();
-          ctx.stroke();
-
-          ctx.save();
-          ctx.strokeStyle = 'rgba(44, 68, 52, 0.35)';
-          ctx.lineWidth = 4 * s;
-          ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(34 * s, 436 * s); ctx.lineTo(462 * s, 436 * s); ctx.stroke();
-          ctx.restore();
-
-          ctx.lineCap = 'round';
-          ctx.strokeStyle = '#c86442'; ctx.lineWidth = 9.5 * s;
-          ctx.beginPath(); ctx.moveTo(386 * s, 68 * s); ctx.lineTo(386 * s, 158 * s); ctx.stroke();
-          ctx.lineWidth = 8.5 * s;
-          ctx.beginPath(); ctx.moveTo(360 * s, 114 * s); ctx.lineTo(412 * s, 114 * s); ctx.stroke();
-          ctx.lineWidth = 9.5 * s;
-          ctx.beginPath(); ctx.moveTo(356 * s, 158 * s); ctx.lineTo(416 * s, 158 * s); ctx.lineTo(442 * s, 432 * s); ctx.lineTo(330 * s, 432 * s); ctx.closePath(); ctx.stroke();
-
-          ctx.lineWidth = 8 * s;
-          ctx.beginPath(); ctx.moveTo(346 * s, 226 * s); ctx.lineTo(426 * s, 226 * s); ctx.moveTo(340 * s, 296 * s); ctx.lineTo(432 * s, 296 * s); ctx.moveTo(335 * s, 366 * s); ctx.lineTo(437 * s, 366 * s); ctx.stroke();
-
-          ctx.lineWidth = 5.5 * s;
-          ctx.beginPath();
-          ctx.moveTo(360 * s, 158 * s); ctx.lineTo(430 * s, 296 * s);
-          ctx.moveTo(412 * s, 158 * s); ctx.lineTo(342 * s, 296 * s);
-          ctx.moveTo(346 * s, 296 * s); ctx.lineTo(436 * s, 432 * s);
-          ctx.moveTo(426 * s, 296 * s); ctx.lineTo(336 * s, 432 * s);
-          ctx.stroke();
-
-          ctx.save();
-          ctx.strokeStyle = 'rgba(200, 100, 66, 0.65)';
-          ctx.lineWidth = 3.2 * s;
-          ctx.beginPath(); ctx.moveTo(352 * s, 261 * s); ctx.lineTo(420 * s, 261 * s); ctx.moveTo(344 * s, 331 * s); ctx.lineTo(428 * s, 331 * s); ctx.stroke();
-          ctx.restore();
-
-          ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 9 * s;
-          ctx.beginPath(); ctx.arc(386 * s, 432 * s, 20 * s, Math.PI, 0); ctx.stroke();
+          ctx.save(); ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(46 * s, 432 * s); ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s); ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s); ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s); ctx.closePath(); ctx.stroke();
+          ctx.strokeStyle = '#c86442'; ctx.lineWidth = 9.5 * s; ctx.beginPath(); ctx.moveTo(386 * s, 68 * s); ctx.lineTo(386 * s, 158 * s); ctx.moveTo(356 * s, 158 * s); ctx.lineTo(416 * s, 158 * s); ctx.lineTo(442 * s, 432 * s); ctx.lineTo(330 * s, 432 * s); ctx.closePath(); ctx.stroke();
           ctx.restore();
         }
-
         return canvas.toDataURL('image/png');
-      } catch (_) {
-        return '';
-      }
+      } catch (_) { return ''; }
     }
 
     function syncBrandIcons() {
@@ -2329,9 +2134,7 @@
       latestDesktopIconPngUrl = iconUrl;
 
       const headerEl = document.querySelector('header.header-home-icon-backdrop');
-      if (headerEl) {
-        headerEl.style.setProperty('--header-watermark-url', `url("${watermarkSvgDataUrl.replace(/"/g, '%22')}")`);
-      }
+      if (headerEl) headerEl.style.setProperty('--header-watermark-url', `url("${watermarkSvgDataUrl.replace(/"/g, '%22')}")`);
 
       document.getElementById('favicon-link')?.setAttribute('href', png192 || svgDataUrl);
       document.getElementById('apple-touch-icon-link')?.setAttribute('href', iconUrl);
@@ -2351,18 +2154,11 @@
       const blob = new Blob([JSON.stringify({
         name: `${state.title || '日本東京五日遊'} · ${tMeta.name}`,
         short_name: `${tMeta.name}·東京遊`,
-        start_url: startUrl,
-        scope: './',
-        display: 'standalone',
-        theme_color: tMeta.color,
-        background_color: tMeta.color,
-        icons
+        start_url: startUrl, scope: './', display: 'standalone',
+        theme_color: tMeta.color, background_color: tMeta.color, icons
       })], { type: 'application/manifest+json' });
       const blobUrl = URL.createObjectURL(blob);
-      if (manifestLink) {
-        manifestLink.href = blobUrl;
-        manifestLink.dataset.blobUrl = blobUrl;
-      }
+      if (manifestLink) { manifestLink.href = blobUrl; manifestLink.dataset.blobUrl = blobUrl; }
     }
 
     // =======================================================================
@@ -2466,12 +2262,26 @@
       const d = state.days[getActiveDayIdx()];
       const uniqueStops = dedupeStops(d.stops);
       document.getElementById('day-summary-badge').textContent = `當日行程總覽 · D${d.day}`;
+      const datePillEl = document.getElementById('summary-day-date-pill');
+      if (datePillEl) datePillEl.textContent = d.date || '';
       document.getElementById('summary-day-title').textContent = d.title;
       document.getElementById('day-timeline-heading').textContent = `D${d.day}（${d.date}）時間軸行程`;
       document.getElementById('day-timeline-count-label').textContent = `${uniqueStops.length}站`;
+
+      const catCounts = {};
+      uniqueStops.forEach(s => { const cat = inferStopCategory(s); catCounts[cat] = (catCounts[cat] || 0) + 1; });
+      const statsEl = document.getElementById('summary-category-stats');
+      if (statsEl) {
+        statsEl.innerHTML = Object.entries(catCounts).map(([cat, cnt]) => `<span class="summary-cat-pill num-tabular">${esc(cat)} ${cnt}</span>`).join('');
+      }
+
+      const times = uniqueStops.map(s => String(s.time || '').trim()).filter(t => /^\d{1,2}:\d{2}$/.test(t));
+      const spanEl = document.getElementById('summary-span-label');
+      if (spanEl) spanEl.textContent = times.length >= 2 ? `${times[0]} ～ ${times[times.length - 1]}` : (times[0] || '彈性安排');
+
       const stayMode = d.day === 1 ? '當晚入住 · 15:00 起' : d.day === 5 ? '退房日 · 07:00～10:00' : '當晚續住';
       document.getElementById('day-stay-strip').innerHTML = `<div class="min-w-0 flex-1 space-y-1"><div class="day-stay-title"><i class="fa-solid fa-hotel" style="color: var(--accent-2);"></i><span>當日住宿：${esc(state.hotel.name)}</span></div><div class="day-stay-sub whitespace-pre-line">${esc(state.hotel.desc || '')}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-map-target="${esc(state.hotel.name)}" class="map-nav-btn px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent);"><i class="fa-solid fa-location-dot"></i> 地圖</button><button type="button" id="btn-edit-day-stay" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface);"><i class="fa-solid fa-pen text-[10px]" style="color: var(--accent);"></i> 編輯</button><span class="day-stay-badge num-tabular">${esc(stayMode)}</span></div>`;
-      document.getElementById('summary-stops-preview').innerHTML = uniqueStops.map((stop, idx) => `<button type="button" data-jump-stop-id="${esc(stop.id)}" class="summary-stop-chip"><span class="summary-stop-index num-tabular">${idx + 1}</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded badge-accent shrink-0">${esc(inferStopCategory(stop))}</span><span class="text-xs font-semibold truncate flex-1">${esc(stop.title)}</span><i class="fa-solid fa-chevron-right text-[10px] opacity-65" style="color: var(--accent);"></i></button>`).join('');
+      document.getElementById('summary-stops-preview').innerHTML = uniqueStops.map((stop, idx) => `<button type="button" data-jump-stop-id="${esc(stop.id)}" class="summary-stop-chip"><span class="summary-stop-index num-tabular">${idx + 1}</span>${stop.time ? `<span class="summary-stop-time num-tabular">${esc(stop.time)}</span>` : ''}<span class="text-[10px] font-bold px-1.5 py-0.5 rounded badge-accent shrink-0">${esc(inferStopCategory(stop))}</span><span class="text-xs font-semibold truncate flex-1">${esc(stop.title)}</span><i class="fa-solid fa-chevron-right text-[10px] opacity-65" style="color: var(--accent);"></i></button>`).join('');
       document.getElementById('day-summary-body').classList.toggle('hidden', summaryCollapsed);
       document.getElementById('summary-toggle-label').textContent = summaryCollapsed ? '展開' : '收合';
     }
@@ -2902,6 +2712,56 @@
         state.activeDay = Number(day); saveDualEngine(); renderDayTabs(); renderDaySummaryCard(); renderTimelineStops();
       });
       document.getElementById('btn-toggle-day-summary').addEventListener('click', () => { summaryCollapsed = !summaryCollapsed; renderDaySummaryCard(); });
+      document.getElementById('btn-edit-day-title')?.addEventListener('click', () => {
+        const dayIdx = getActiveDayIdx();
+        const dayObj = state.days[dayIdx];
+        if (!dayObj) return;
+        const card = document.getElementById('day-summary-card');
+        if (!card || card.querySelector('#day-title-inline-editor')) return;
+
+        const bar = document.createElement('div');
+        bar.id = 'day-title-inline-editor';
+        bar.className = 'p-2.5 rounded-xl border flex flex-col sm:flex-row items-stretch sm:items-center gap-2';
+        bar.style.borderColor = 'var(--accent)';
+        bar.style.backgroundColor = 'var(--bg-subtle)';
+        bar.innerHTML = `
+          <span class="text-[11px] font-bold shrink-0" style="color: var(--accent);">D${dayObj.day} 主標題</span>
+          <input type="text" id="day-title-inline-input" value="${esc(dayObj.title || '')}" placeholder="輸入當日行程主標題..." class="flex-1 px-3 py-1.5 text-xs font-bold rounded-lg border" style="border-color: var(--border-color); background-color: var(--bg-surface);" />
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <button type="button" id="btn-save-day-title" class="px-3 py-1.5 text-xs font-bold btn-accent cursor-pointer">儲存</button>
+            <button type="button" id="btn-cancel-day-title" class="px-2.5 py-1.5 text-xs font-bold rounded-lg border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface);">取消</button>
+          </div>
+        `;
+
+        const bodyEl = document.getElementById('day-summary-body');
+        card.insertBefore(bar, bodyEl);
+
+        const inputEl = document.getElementById('day-title-inline-input');
+        inputEl?.focus();
+        inputEl?.select();
+
+        const commitSave = () => {
+          const nextTitle = (inputEl?.value || '').trim();
+          if (nextTitle) {
+            dayObj.title = nextTitle;
+            saveDualEngine();
+            renderDaySummaryCard();
+            showToastNotice(`已更新 D${dayObj.day} 主標題`);
+          }
+          bar.remove();
+        };
+
+        document.getElementById('btn-save-day-title')?.addEventListener('click', commitSave);
+        document.getElementById('btn-cancel-day-title')?.addEventListener('click', () => bar.remove());
+        inputEl?.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            commitSave();
+          } else if (ev.key === 'Escape') {
+            bar.remove();
+          }
+        });
+      });
       document.getElementById('btn-add-day-stop').addEventListener('click', () => openStopModal(getActiveDayIdx()));
       document.getElementById('day-summary-card').addEventListener('click', e => {
         const stopId = e.target.closest('[data-jump-stop-id]')?.getAttribute('data-jump-stop-id');
