@@ -125,22 +125,22 @@
     }
 
     [data-theme="blocks"] {
-      --bg-page: #edf7ff;
+      --bg-page: #f4f7fb;
       --bg-surface: #ffffff;
-      --bg-subtle: #e4f8f0;
-      --bg-summary: #fffde6;
-      --text-primary: #153656;
-      --text-muted: #35597a;
-      --accent: #3b9ae1;
-      --accent-2: #d97706;
-      --accent-3: #52d1b2;
-      --accent-soft: #d9eeff;
-      --accent-2-soft: #fff8d6;
-      --border-color: #153656;
+      --bg-subtle: #eef4fa;
+      --bg-summary: #fff9e6;
+      --text-primary: #1b2f45;
+      --text-muted: #47627d;
+      --accent: #2f80c8;
+      --accent-2: #e06d3b;
+      --accent-3: #3fa88c;
+      --accent-soft: #e2effb;
+      --accent-2-soft: #fff0e6;
+      --border-color: #1b2f45;
       --radius-card: 20px;
       --radius-subtle: 14px;
       --radius-pill: 14px;
-      --shadow-card: 0 4px 0 #153656;
+      --shadow-card: 0 4px 0 #1b2f45;
       --border-width: 2px;
       --border-style: solid;
       --font-theme: 'Fredoka', 'Noto Sans TC', sans-serif;
@@ -224,7 +224,7 @@
     }
 
     [data-theme="blocks"] body {
-      background-image: linear-gradient(45deg, rgba(59, 154, 225, 0.08) 25%, transparent 25%), linear-gradient(-45deg, rgba(82, 209, 178, 0.075) 25%, transparent 25%);
+      background-image: linear-gradient(45deg, rgba(47, 128, 200, 0.065) 25%, transparent 25%), linear-gradient(-45deg, rgba(244, 208, 92, 0.09) 25%, transparent 25%);
       background-size: 24px 24px;
     }
 
@@ -301,6 +301,7 @@
       background-position: right 0.95rem center;
       background-size: 84px 84px;
       opacity: 0.14;
+      background-color: transparent;
       background-image: var(--header-watermark-url, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpolygon points='88,80 99,105 124,116 99,127 88,152 77,127 52,116 77,105' fill='%233d6349'/%3E%3C/svg%3E"));
     }
 
@@ -391,26 +392,27 @@
     .expense-ledger-amount { font-size: 0.86rem; font-weight: 700; color: var(--accent-2); }
     .expense-meta-tag { font-size: 0.64rem; font-weight: 700; padding: 0.14rem 0.45rem; border-radius: 6px; background-color: var(--bg-surface); color: var(--text-muted); border: 1px solid color-mix(in srgb, var(--border-color) 75%, transparent); }
 
-    .settlement-member-card { --settle-tone-bg: color-mix(in srgb, var(--comp-dot, var(--accent)) 7%, var(--bg-surface)); --settle-tone-border: color-mix(in srgb, var(--comp-dot, var(--accent)) 28%, var(--border-color)); padding: 0.5rem 0.62rem; border-radius: var(--radius-subtle); background: linear-gradient(180deg, var(--settle-tone-bg) 0%, var(--bg-surface) 100%); border: var(--border-width) var(--border-style) var(--settle-tone-border); border-top: 2.5px solid var(--comp-dot, var(--accent)); display: flex; flex-direction: column; gap: 0.3rem; }
-    .settlement-member-top { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; padding-bottom: 0.24rem; border-bottom: 1px dashed color-mix(in srgb, var(--comp-dot, var(--accent)) 20%, var(--border-color)); }
-    .settlement-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
-    .settlement-stat-cell { padding: 0.18rem 0.32rem; border-radius: calc(var(--radius-subtle) - 5px); background-color: color-mix(in srgb, var(--comp-dot, var(--accent)) 4%, var(--bg-surface)); border: 1px solid color-mix(in srgb, var(--comp-dot, var(--accent)) 14%, var(--border-color)); display: flex; align-items: baseline; justify-content: space-between; }
-    .settlement-balance-pill { display: flex; align-items: center; justify-content: space-between; padding: 0.22rem 0.42rem; border-radius: calc(var(--radius-subtle) - 4px); font-size: 0.7rem; font-weight: 800; background-color: color-mix(in srgb, var(--bg-subtle) 65%, var(--bg-surface)); }
-    .settlement-status-tag { font-size: 9.5px; font-weight: 700; padding: 0.08rem 0.36rem; border-radius: var(--radius-pill); }
-    .settlement-status-tag--credit { background-color: var(--accent-soft); color: var(--accent); }
-    .settlement-status-tag--debit { background-color: var(--accent-2-soft); color: var(--accent-2); }
+    .settlement-member-card { --settle-tone-bg: color-mix(in srgb, var(--comp-dot, var(--accent)) 8%, var(--bg-surface)); --settle-tone-border: color-mix(in srgb, var(--comp-dot, var(--accent)) 35%, var(--border-color)); padding: 0.54rem 0.66rem; border-radius: var(--radius-subtle); background: linear-gradient(180deg, var(--settle-tone-bg) 0%, var(--bg-surface) 100%); border: var(--border-width) var(--border-style) var(--settle-tone-border); border-top: 3px solid var(--comp-dot, var(--accent)); display: flex; flex-direction: column; gap: 0.34rem; transition: transform 0.14s ease, box-shadow 0.16s ease; }
+    .settlement-member-top { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; padding-bottom: 0.26rem; border-bottom: 1px dashed color-mix(in srgb, var(--comp-dot, var(--accent)) 28%, var(--border-color)); }
+    .settlement-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.26rem; }
+    .settlement-stat-cell { padding: 0.2rem 0.36rem; border-radius: calc(var(--radius-subtle) - 5px); background-color: color-mix(in srgb, var(--comp-dot, var(--accent)) 5%, var(--bg-surface)); border: 1px solid color-mix(in srgb, var(--comp-dot, var(--accent)) 20%, var(--border-color)); display: flex; align-items: baseline; justify-content: space-between; }
+    .settlement-balance-pill { display: flex; align-items: center; justify-content: space-between; padding: 0.24rem 0.46rem; border-radius: calc(var(--radius-subtle) - 4px); font-size: 0.7rem; font-weight: 800; background-color: color-mix(in srgb, var(--bg-subtle) 65%, var(--bg-surface)); }
+    .settlement-status-tag { font-size: 9.5px; font-weight: 700; padding: 0.1rem 0.42rem; border-radius: var(--radius-pill); border: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent); }
+    .settlement-status-tag--credit { background-color: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .settlement-status-tag--debit { background-color: var(--accent-2-soft); color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
     .settlement-status-tag--settled { background-color: color-mix(in srgb, var(--accent-3) 18%, var(--bg-surface)); color: var(--text-primary); }
-    .settlement-transfers-panel { padding: 0.48rem 0.62rem; border-radius: var(--radius-subtle); background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 30%, var(--bg-subtle)) 0%, var(--bg-subtle) 100%); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--accent) 26%, var(--border-color)); display: flex; flex-direction: column; gap: 0.34rem; }
-    .settlement-transfer-chip { display: flex; align-items: center; justify-content: space-between; gap: 0.42rem; flex-wrap: wrap; padding: 0.32rem 0.5rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: var(--bg-surface); border: 1px solid color-mix(in srgb, var(--accent-2) 22%, var(--border-color)); }
+    .settlement-transfers-panel { padding: 0.52rem 0.66rem; border-radius: var(--radius-subtle); background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 32%, var(--bg-subtle)) 0%, var(--bg-subtle) 100%); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--accent) 30%, var(--border-color)); display: flex; flex-direction: column; gap: 0.36rem; }
+    .settlement-transfer-chip { display: flex; align-items: center; justify-content: space-between; gap: 0.42rem; flex-wrap: wrap; padding: 0.34rem 0.54rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: var(--bg-surface); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--accent-2) 28%, var(--border-color)); }
 
-    .companion-roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-    .companion-member-card { padding: 0.48rem 0.56rem; border-radius: calc(var(--radius-subtle) - 2px); background-color: var(--bg-subtle); border: var(--border-width) var(--border-style) var(--border-color); display: flex; flex-direction: column; gap: 0.24rem; text-align: left; cursor: pointer; }
-    .companion-member-card[data-selected="true"] { background-color: color-mix(in srgb, var(--accent-soft) 58%, var(--bg-surface)); border-color: var(--accent-2); border-width: 2px; }
+    .companion-roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+    .companion-member-card { padding: 0.52rem 0.62rem; border-radius: var(--radius-subtle); background-color: var(--bg-subtle); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--comp-dot, var(--accent)) 36%, var(--border-color)); border-top: 3px solid var(--comp-dot, var(--accent)); display: flex; flex-direction: column; gap: 0.26rem; text-align: left; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease; }
+    .companion-member-card:hover { transform: translateY(-1px); border-color: var(--comp-dot, var(--accent)); }
+    .companion-member-card[data-selected="true"] { background-color: color-mix(in srgb, var(--comp-dot, var(--accent)) 14%, var(--bg-surface)); border-color: var(--accent-2); border-width: 2px; }
     .companion-member-top { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; }
-    .companion-member-stat { display: flex; align-items: center; justify-content: space-between; padding-top: 0.2rem; border-top: 1px dashed color-mix(in srgb, var(--border-color) 70%, transparent); font-size: 0.65rem; font-weight: 700; color: var(--accent); }
+    .companion-member-stat { display: flex; align-items: center; justify-content: space-between; padding-top: 0.22rem; border-top: 1px dashed color-mix(in srgb, var(--comp-dot, var(--accent)) 28%, var(--border-color)); font-size: 0.65rem; font-weight: 700; color: var(--text-muted); }
     .companions-panel-card { padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.85rem; }
     .companions-section-head { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding-bottom: 0.6rem; border-bottom: 1px dashed color-mix(in srgb, var(--border-color) 75%, transparent); }
-    .companions-progress-box { padding: 0.65rem 0.78rem; border-radius: var(--radius-subtle); background-color: var(--bg-subtle); border: 1px solid color-mix(in srgb, var(--border-color) 80%, transparent); display: flex; flex-direction: column; gap: 0.45rem; }
+    .companions-progress-box { padding: 0.65rem 0.78rem; border-radius: var(--radius-subtle); background-color: var(--bg-subtle); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--border-color) 85%, transparent); display: flex; flex-direction: column; gap: 0.45rem; }
     .companions-add-form { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.55rem; }
     @media (min-width: 640px) { .companions-add-form { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.6rem; } }
     .packing-matrix-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.72rem; }
@@ -418,7 +420,24 @@
     @media (min-width: 1024px) { .packing-matrix-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .packing-category-card { padding: 0.82rem 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; border-top: 3px solid var(--accent); }
     .packing-category-head { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; padding-bottom: 0.45rem; border-bottom: 1px dashed color-mix(in srgb, var(--border-color) 75%, transparent); }
-    .packing-checklist-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.45rem; padding: 0.42rem 0.55rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: var(--bg-subtle); border: 1px solid color-mix(in srgb, var(--border-color) 65%, transparent); }
+    .packing-checklist-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.45rem; padding: 0.44rem 0.58rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: var(--bg-subtle); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--border-color) 72%, transparent); }
+
+    /* 旅伴元件各主題風格細部調校 */
+    [data-theme="sketch"] .companion-pill { border-style: dashed; box-shadow: 1.5px 1.5px 0 rgba(71, 50, 35, 0.16); }
+    [data-theme="sketch"] .companion-member-card[data-selected="true"] { border-style: dashed; box-shadow: 2.5px 2.5px 0 rgba(122, 76, 42, 0.25); }
+    [data-theme="sketch"] .settlement-member-card { box-shadow: 2.5px 2.5px 0 rgba(71, 50, 35, 0.14); }
+
+    [data-theme="blocks"] .companion-pill { border-width: 2px; border-radius: 10px; box-shadow: 0 2px 0 #1b2f45; }
+    [data-theme="blocks"] .companion-member-card { border-width: 2px; border-radius: 16px; box-shadow: 0 3px 0 #1b2f45; }
+    [data-theme="blocks"] .companion-member-card[data-selected="true"] { box-shadow: 0 4px 0 var(--accent-2); transform: translateY(-1px); }
+    [data-theme="blocks"] .settlement-member-card { border-width: 2px; border-radius: 16px; box-shadow: 0 3px 0 #1b2f45; }
+    [data-theme="blocks"] .settlement-transfer-chip { border-width: 2px; box-shadow: 0 2px 0 rgba(27, 47, 69, 0.22); }
+
+    [data-theme="royal"] .companion-pill { border-radius: 4px; border-width: 1.25px; letter-spacing: 0.04em; }
+    [data-theme="royal"] .companion-member-card { border-radius: 10px; box-shadow: 0 2px 0 rgba(0, 47, 167, 0.14); }
+    [data-theme="royal"] .companion-member-card[data-selected="true"] { border-color: var(--accent-2); box-shadow: 2px 2px 0 rgba(230, 92, 0, 0.35); }
+    [data-theme="royal"] .settlement-member-card { border-radius: 10px; box-shadow: 0 2px 0 rgba(0, 47, 167, 0.14); }
+    [data-theme="royal"] .settlement-status-tag { border-radius: 4px; letter-spacing: 0.06em; }
 
     .expense-quick-form { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.55rem; }
     @media (min-width: 640px) { .expense-quick-form { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.6rem; } }
@@ -427,7 +446,7 @@
     @media (min-width: 640px) { .expense-overview-hero { grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0.55rem; } }
     .expense-overview-companions-strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.38rem; padding-top: 0.45rem; border-top: 1px dashed color-mix(in srgb, var(--border-color) 75%, transparent); }
     @media (min-width: 640px) { .expense-overview-companions-strip { grid-template-columns: repeat(var(--companion-cols, 3), minmax(0, 1fr)); gap: 0.45rem; } }
-    .expense-overview-companion-chip { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; padding: 0.42rem 0.58rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent); border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent); border-top: 2.5px solid var(--comp-dot, var(--accent)); min-width: 0; }
+    .expense-overview-companion-chip { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; padding: 0.44rem 0.6rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); border: var(--border-width) var(--border-style) color-mix(in srgb, var(--comp-dot, var(--accent)) 28%, var(--border-color)); border-top: 3px solid var(--comp-dot, var(--accent)); min-width: 0; }
     .expense-overview-split-cell { padding: 0.42rem 0.58rem; border-radius: calc(var(--radius-subtle) - 3px); background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent); border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent); display: flex; flex-direction: column; gap: 0.08rem; }
     .expense-breakdown-panel { padding: 0.68rem 0.8rem; border-radius: var(--radius-subtle); background-color: color-mix(in srgb, var(--bg-subtle) 65%, var(--bg-surface)); border: 1px solid color-mix(in srgb, var(--border-color) 80%, transparent); display: flex; flex-direction: column; gap: 0.5rem; }
     .expense-meter-track { width: 100%; height: 0.36rem; border-radius: 9999px; background-color: color-mix(in srgb, var(--bg-subtle) 85%, var(--border-color)); overflow: hidden; }
@@ -505,12 +524,12 @@
 
     .companion-pill { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; border-width: 1.5px; border-style: solid; border-radius: var(--radius-pill); line-height: 1.2; white-space: nowrap; }
     .companion-dot { width: 0.45rem; height: 0.45rem; border-radius: 9999px; background-color: var(--comp-dot, var(--accent)); flex-shrink: 0; }
-    .companion-badge-0 { background-color: #dfebe2; color: #274631; border-color: #3d6349; --comp-dot: #3d6349; }
-    .companion-badge-1 { background-color: #fae8e1; color: #7d361d; border-color: #b95e3c; --comp-dot: #b95e3c; }
-    .companion-badge-2 { background-color: #e1ecf5; color: #2b4a63; border-color: #5d7f9c; --comp-dot: #5d7f9c; }
-    .companion-badge-3 { background-color: #ede8df; color: #4c4132; border-color: #7d6b53; --comp-dot: #7d6b53; }
-    .companion-badge-4 { background-color: #e2efec; color: #244b45; border-color: #3d756d; --comp-dot: #3d756d; }
-    .companion-badge-5 { background-color: #f4e6eb; color: #6b3347; border-color: #9e536e; --comp-dot: #9e536e; }
+    .companion-badge-0 { background-color: color-mix(in srgb, var(--comp-dot, var(--accent)) 14%, var(--bg-surface)); color: var(--text-primary); border-color: var(--comp-dot, var(--accent)); }
+    .companion-badge-1 { background-color: color-mix(in srgb, var(--comp-dot, var(--accent-2)) 14%, var(--bg-surface)); color: var(--text-primary); border-color: var(--comp-dot, var(--accent-2)); }
+    .companion-badge-2 { background-color: color-mix(in srgb, var(--comp-dot, var(--accent-3)) 14%, var(--bg-surface)); color: var(--text-primary); border-color: var(--comp-dot, var(--accent-3)); }
+    .companion-badge-3 { background-color: color-mix(in srgb, var(--comp-dot, var(--accent)) 14%, var(--bg-surface)); color: var(--text-primary); border-color: var(--comp-dot, var(--accent)); }
+    .companion-badge-4 { background-color: color-mix(in srgb, var(--comp-dot, var(--accent-2)) 14%, var(--bg-surface)); color: var(--text-primary); border-color: var(--comp-dot, var(--accent-2)); }
+    .companion-badge-5 { background-color: color-mix(in srgb, var(--comp-dot, var(--accent-3)) 14%, var(--bg-surface)); color: var(--text-primary); border-color: var(--comp-dot, var(--accent-3)); }
 
     .pb-safe { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
     .nav-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -534,7 +553,7 @@
     .theme-matrix-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
     .theme-matrix-btn[data-theme-card="minimal"] { background: #ffffff; color: #1e2a22; border: 1px solid #c2cfc5; border-left: 3.5px solid #3d6349; border-radius: 16px; }
     .theme-matrix-btn[data-theme-card="sketch"] { background: #fbf6eb; color: #473223; border: 1.5px dashed #b89f7d; border-radius: 18px; }
-    .theme-matrix-btn[data-theme-card="blocks"] { background: #ffffff; color: #153656; border: 2px solid #153656; border-top: 4px solid #3b9ae1; border-radius: 18px; box-shadow: 0 4px 0 #153656; }
+    .theme-matrix-btn[data-theme-card="blocks"] { background: #ffffff; color: #1b2f45; border: 2px solid #1b2f45; border-top: 4px solid #2f80c8; border-radius: 18px; box-shadow: 0 4px 0 #1b2f45; }
     .theme-matrix-btn[data-theme-card="royal"] { background: #fbf8f1; color: #002fa7; border: 1.5px solid #002fa7; border-left: 4px solid #ff6a00; border-radius: 12px; }
 
     [data-theme="sketch"] .btn-accent { border: 1.5px dashed #473223; box-shadow: 2px 2px 0 rgba(71, 50, 35, 0.22); }
@@ -542,11 +561,11 @@
     [data-theme="sketch"] .day-tab-btn[data-active="true"] { border-style: dashed; box-shadow: 3px 3px 0 rgba(94, 114, 57, 0.28); }
     [data-theme="sketch"] nav.fixed.bottom-0 { border-top-style: dashed; }
 
-    [data-theme="blocks"] .theme-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #153656; }
-    [data-theme="blocks"] .btn-accent { border: 2px solid #153656; box-shadow: 0 3px 0 #153656; }
-    [data-theme="blocks"] .btn-accent-2 { border: 2px solid #153656; box-shadow: 0 3px 0 #153656; }
-    [data-theme="blocks"] .day-tab-btn[data-active="true"] { box-shadow: 0 4px 0 #153656; transform: translateY(-1px); }
-    [data-theme="blocks"] nav.fixed.bottom-0 { border-top-width: 2px; box-shadow: 0 -3px 0 #153656; }
+    [data-theme="blocks"] .theme-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #1b2f45; }
+    [data-theme="blocks"] .btn-accent { border: 2px solid #1b2f45; box-shadow: 0 3px 0 #1b2f45; }
+    [data-theme="blocks"] .btn-accent-2 { border: 2px solid #1b2f45; box-shadow: 0 3px 0 #1b2f45; }
+    [data-theme="blocks"] .day-tab-btn[data-active="true"] { box-shadow: 0 4px 0 #1b2f45; transform: translateY(-1px); }
+    [data-theme="blocks"] nav.fixed.bottom-0 { border-top-width: 2px; box-shadow: 0 -3px 0 #1b2f45; }
 
     [data-theme="royal"] .section-eyebrow { letter-spacing: 0.16em; color: var(--accent-2); }
     [data-theme="royal"] .btn-accent { border: 1px solid #002fa7; box-shadow: 2px 2px 0 #ff6a00; }
@@ -573,7 +592,7 @@
     #image-zoom-stage.is-dragging { cursor: grabbing; }
     #image-zoom-target { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 0.5rem; user-select: none; -webkit-user-drag: none; }
     .zoom-toolbar-btn { min-width: 2.1rem; height: 2.1rem; padding: 0 0.45rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 700; color: #ffffff; background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer; }
-    .zoom-toolbar-btn[data-active-preset="true"] { background-color: rgba(59, 154, 225, 0.85); border-color: rgba(255, 255, 255, 0.55); }
+    .zoom-toolbar-btn[data-active-preset="true"] { background-color: rgba(47, 128, 200, 0.85); border-color: rgba(255, 255, 255, 0.55); }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -582,7 +601,7 @@
   <header class="sticky top-0 z-30 w-full border-b header-home-icon-backdrop" style="background-color: var(--bg-surface); border-color: var(--border-color);">
     <div class="workspace-container py-3 sm:py-3.5">
       <div class="flex items-start gap-3">
-        <div id="header-brand-icon" class="w-11 h-11 sm:w-12 sm:h-12 overflow-visible shrink-0 flex items-center justify-center"></div>
+        <div id="header-brand-icon" class="w-11 h-11 sm:w-12 sm:h-12 overflow-hidden rounded-xl shrink-0 flex items-center justify-center"></div>
         <div class="min-w-0 flex-1">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
             <div class="min-w-0">
@@ -605,7 +624,6 @@
 
   <!-- Main Workspace -->
   <main class="workspace-container pt-4 sm:pt-5 pb-safe overflow-x-clip">
-
     <!-- TAB 1: 行程 -->
     <section id="tab-itinerary" class="tab-panel">
       <div class="theme-card p-2.5 sm:p-3.5 space-y-2" id="trip-metrics-strip" aria-label="待辦事項・打包進度・支出總額">
@@ -1023,9 +1041,9 @@
           </button>
           <button type="button" data-theme-card="blocks" class="theme-matrix-btn">
             <div class="theme-matrix-swatches" aria-hidden="true">
-              <span style="background-color: #3b9ae1;"></span>
-              <span style="background-color: #f4d35e;"></span>
-              <span style="background-color: #52d1b2;"></span>
+              <span style="background-color: #2f80c8;"></span>
+              <span style="background-color: #f4d05c;"></span>
+              <span style="background-color: #3fa88c;"></span>
             </div>
             <span class="theme-matrix-name">積木拼接</span>
           </button>
@@ -1318,7 +1336,7 @@
     const THEME_META = {
       minimal: { name: '簡約時尚', color: '#3d6349' },
       sketch:  { name: '手繪文青', color: '#5e7239' },
-      blocks:  { name: '積木拼接', color: '#3b9ae1' },
+      blocks:  { name: '積木拼接', color: '#2f80c8' },
       royal:   { name: '藍橘雜誌', color: '#002fa7' }
     };
 
@@ -1760,183 +1778,198 @@
           if (d?.dataJson && (Number(d.updatedAt) || 0) > lastLocalUpdatedAt) applyIncomingSyncedPayload({ updatedAt: Number(d.updatedAt), data: JSON.parse(d.dataJson) }, '共用連結');
         });
         updateSyncStatusUI('synced', `房間 ${SHARED_ROOM_ID} 即時同步已就緒`);
-      } catch (err) { console.warn('Cloud sync fallback:', err); updateSyncStatusUI('local', '已啟用共用網址與本機／分頁即時同步'); }
+      } catch (err) {
+        console.warn('Shared URL cloud sync failed:', err);
+        updateSyncStatusUI('local', '本機已儲存（雲端同步未啟用）');
+      }
     }
 
-    // =======================================================================
-    // 3. Theme Artwork & Desktop PNG Icon / PWA Manifest
-    // =======================================================================
     function buildThemeBrandSvgMarkup(size = 512) {
       const themeKey = state.theme || 'minimal';
-
-      const sparkle = (cx, cy, rOuter, rInner, fill, opacity = 1, rotateDeg = 0, stroke = '', strokeW = 0) => {
+      const sparkle = (cx, cy, rO, rI, fill, alpha = 1) => {
         const pts = [];
         for (let i = 0; i < 8; i++) {
-          const r = i % 2 === 0 ? rOuter : rInner;
+          const r = i % 2 === 0 ? rO : rI;
           const a = (i * Math.PI) / 4 - Math.PI / 2;
           pts.push(`${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`);
         }
-        const rot = rotateDeg ? ` transform="rotate(${rotateDeg} ${cx} ${cy})"` : '';
-        const st = stroke ? ` stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round"` : '';
-        return `<polygon points="${pts.join(' ')}" fill="${fill}" opacity="${opacity}"${rot}${st}/>`;
+        return `<polygon points="${pts.join(' ')}" fill="${fill}" opacity="${alpha}"/>`;
       };
 
-      // 1. 手繪文青：無邊框、有線條（抖動手繪描邊、虛線軌跡、星星・富士山・東京鐵塔）
-      if (themeKey === 'sketch') {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
-          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M34,174 Q114,62 242,50 Q314,44 364,92" stroke="#8c6d46" stroke-width="5" stroke-dasharray="6 9" opacity="0.86"/>
-            <path d="M58,206 Q128,136 188,118" stroke="#b3542d" stroke-width="3.6" stroke-dasharray="4 7" opacity="0.68"/>
-            ${sparkle(92, 114, 54, 13.5, '#e8bc4e', 0.98, 16, '#5e432e', 7.5)}
-            ${sparkle(442, 102, 40, 11, '#7c964b', 0.96, -18, '#5e432e', 6.5)}
-            ${sparkle(156, 164, 24, 7, '#f2d488', 0.95, 24, '#5e432e', 5.5)}
-            ${sparkle(314, 134, 19, 5.5, '#c97e44', 0.92, -12, '#5e432e', 4.5)}
-            <!-- 手繪富士山：雙峰輪廓＋波浪雪線＋手繪斜線陰影 -->
-            <path d="M18,468 C74,394 126,294 174,192 Q193,152 214,182 Q235,152 254,192 C302,294 352,394 408,468 Z" fill="#eadbc0" stroke="#5e432e" stroke-width="10.5" stroke-dasharray="190 6"/>
-            <path d="M214,182 L206,468 L408,468 C352,394 302,294 254,192 Z" fill="#cbb58c" opacity="0.48"/>
-            <path d="M236,306 L318,306 M224,352 L340,352 M214,398 L362,398 M206,438 L382,438" stroke="#5e432e" stroke-width="4.2" stroke-dasharray="7 6" opacity="0.62"/>
-            <path d="M174,192 Q193,152 214,182 Q235,152 254,192 C268,224 278,248 286,268 Q266,246 250,268 Q232,242 214,274 Q196,242 178,268 Q162,246 142,268 C152,242 162,216 174,192 Z" fill="#fbf6eb" stroke="#5e432e" stroke-width="7"/>
-            <path d="M58,418 Q164,382 256,406 Q320,422 376,398" stroke="#5e432e" stroke-width="4.5" stroke-dasharray="8 8" opacity="0.78"/>
-            <line x1="384" y1="52" x2="384" y2="148" stroke="#b3542d" stroke-width="12"/>
-            <line x1="360" y1="100" x2="408" y2="100" stroke="#5e432e" stroke-width="8.5"/>
-            <polygon points="352,148 416,148 430,194 338,194" fill="#f5e7ca" stroke="#5e432e" stroke-width="8"/>
-            <path d="M350,194 L300,468 M418,194 L468,468" stroke="#5e432e" stroke-width="12.5"/>
-            <path d="M340,250 L428,250 M330,306 L438,306 M320,362 L448,362 M311,416 L457,416" stroke="#b3542d" stroke-width="9.5"/>
-            <path d="M348,194 L432,250 M420,194 L336,250 M340,250 L438,306 M428,250 L330,306 M330,306 L448,362 M438,306 L320,362" stroke="#5e432e" stroke-width="5.5" stroke-dasharray="8 6" opacity="0.88"/>
-            <path d="M350,468 Q384,400 418,468" stroke="#5e432e" stroke-width="11"/>
-          </g>
-        </svg>`;
-      }
-
-      // 2. 積木拼接：無邊框、有線條（拼組積木層疊富士山＋硬切色塊＋粗深藍線條＋星星・東京鐵塔）
-      if (themeKey === 'blocks') {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
-          ${sparkle(110, 128, 54, 16, '#153656', 0.34)}
-          ${sparkle(94, 112, 54, 16, '#f4d35e', 1, 0, '#153656', 9)}
-          ${sparkle(450, 114, 38, 11.5, '#153656', 0.34)}
-          ${sparkle(436, 98, 38, 11.5, '#52d1b2', 1, 0, '#153656', 8)}
-          ${sparkle(158, 166, 25, 7.5, '#3b9ae1', 0.98, 0, '#153656', 6.5)}
-          ${sparkle(312, 134, 19, 5.8, '#f4d35e', 1, 0, '#153656', 5.5)}
-          <!-- 積木拼接富士山：階梯式拼組積木＋雪冠 -->
-          <rect x="206" y="156" width="36" height="32" fill="#153656" opacity="0.22"/>
-          <rect x="176" y="198" width="96" height="40" fill="#153656" opacity="0.22"/>
-          <rect x="134" y="248" width="180" height="50" fill="#153656" opacity="0.22"/>
-          <rect x="86" y="308" width="276" height="62" fill="#153656" opacity="0.22"/>
-          <rect x="38" y="380" width="372" height="78" fill="#153656" opacity="0.22"/>
-
-          <rect x="198" y="148" width="36" height="32" fill="#ffffff" stroke="#153656" stroke-width="9"/>
-          <rect x="168" y="190" width="96" height="40" fill="#7ec4f8" stroke="#153656" stroke-width="9"/>
-          <rect x="126" y="240" width="180" height="50" fill="#3b9ae1" stroke="#153656" stroke-width="9"/>
-          <rect x="78" y="300" width="276" height="62" fill="#2563eb" stroke="#153656" stroke-width="9"/>
-          <rect x="30" y="372" width="372" height="78" fill="#1d4ed8" stroke="#153656" stroke-width="9"/>
-
-          <rect x="216" y="148" width="18" height="32" fill="#dceeff" opacity="0.65"/>
-          <rect x="216" y="190" width="48" height="40" fill="#3b9ae1" opacity="0.45"/>
-          <rect x="216" y="240" width="90" height="50" fill="#1d4ed8" opacity="0.42"/>
-          <rect x="216" y="300" width="138" height="62" fill="#1e3a8a" opacity="0.42"/>
-          <rect x="216" y="372" width="186" height="78" fill="#153656" opacity="0.34"/>
-
-          <rect x="208" y="159" width="10" height="7" fill="#153656" opacity="0.22"/>
-          <rect x="180" y="202" width="16" height="9" fill="#ffffff" opacity="0.55"/>
-          <rect x="212" y="202" width="16" height="9" fill="#ffffff" opacity="0.55"/>
-          <rect x="242" y="202" width="16" height="9" fill="#ffffff" opacity="0.55"/>
-          <rect x="142" y="254" width="22" height="11" fill="#93c5fd" opacity="0.65"/>
-          <rect x="192" y="254" width="22" height="11" fill="#93c5fd" opacity="0.65"/>
-          <rect x="242" y="254" width="22" height="11" fill="#93c5fd" opacity="0.5"/>
-          <rect x="282" y="254" width="20" height="11" fill="#93c5fd" opacity="0.5"/>
-          <rect x="96" y="316" width="26" height="13" fill="#60a5fa" opacity="0.65"/>
-          <rect x="156" y="316" width="26" height="13" fill="#60a5fa" opacity="0.65"/>
-          <rect x="216" y="316" width="26" height="13" fill="#60a5fa" opacity="0.5"/>
-          <rect x="276" y="316" width="26" height="13" fill="#60a5fa" opacity="0.5"/>
-          <rect x="326" y="316" width="20" height="13" fill="#60a5fa" opacity="0.5"/>
-          <rect x="52" y="388" width="32" height="14" fill="#60a5fa" opacity="0.65"/>
-          <rect x="122" y="388" width="32" height="14" fill="#60a5fa" opacity="0.65"/>
-          <rect x="192" y="388" width="32" height="14" fill="#60a5fa" opacity="0.5"/>
-          <rect x="262" y="388" width="32" height="14" fill="#60a5fa" opacity="0.5"/>
-          <rect x="332" y="388" width="32" height="14" fill="#60a5fa" opacity="0.5"/>
-
-          <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
-            <rect x="378" y="52" width="14" height="96" fill="#ef4444" stroke="#153656" stroke-width="6"/>
-            <rect x="356" y="96" width="58" height="12" fill="#f4d35e" stroke="#153656" stroke-width="6"/>
-            <polygon points="348,148 420,148 435,194 333,194" fill="#f4d35e" stroke="#153656" stroke-width="8"/>
-            <path d="M348,194 L300,454 M420,194 L468,454" stroke="#153656" stroke-width="16"/>
-            <path d="M337,250 L431,250 M326,306 L442,306 M316,362 L452,362 M308,414 L460,414" stroke="#ef4444" stroke-width="11"/>
-            <path d="M346,194 L433,250 M422,194 L335,250 M338,250 L440,306 M430,250 L328,306 M328,306 L450,362 M440,306 L318,362" stroke="#153656" stroke-width="7.5"/>
-            <path d="M350,454 L384,398 L418,454" stroke="#153656" stroke-width="13"/>
-          </g>
-        </svg>`;
-      }
-
-      // 3. 藍橘雜誌：無邊框、有線條（刊頭幾何線＋切角幾何富士山＆愛馬仕橘銳角星芒＋東京鐵塔）
       if (themeKey === 'royal') {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" preserveAspectRatio="xMidYMid meet" class="w-full h-full pointer-events-none block">
           <defs>
-            <linearGradient id="roy-fuji-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#4d82f3"/>
-              <stop offset="55%" stop-color="#002fa7"/>
-              <stop offset="100%" stop-color="#001654"/>
-            </linearGradient>
+            <clipPath id="royal-postcard-clip">
+              <rect x="44" y="54" width="424" height="404" rx="22"/>
+            </clipPath>
+            <clipPath id="royal-fuji-clip">
+              <polygon points="186,356 296,174 318,174 428,356"/>
+            </clipPath>
           </defs>
-          <line x1="28" y1="64" x2="324" y2="64" stroke="#002fa7" stroke-width="4.5" opacity="0.58"/>
-          <line x1="28" y1="76" x2="210" y2="76" stroke="#ff6a00" stroke-width="3.2" opacity="0.8"/>
-          <rect x="28" y="468" width="456" height="10" fill="#ff6a00"/>
-          ${sparkle(92, 122, 62, 7.5, '#ff6a00', 0.99, 0, '#002fa7', 4.5)}
-          ${sparkle(438, 104, 44, 6.5, '#ff6a00', 0.96, 0, '#002fa7', 4)}
-          ${sparkle(154, 166, 27, 4.8, '#002fa7', 0.95, 0, '#ff6a00', 3)}
-          ${sparkle(312, 134, 21, 4.2, '#ff6a00', 0.92, 0, '#002fa7', 3)}
-          <!-- 雜誌幾何切角富士山：硬朗多邊形＋等高線 -->
-          <polygon points="18,468 188,186 216,154 248,188 408,468" fill="url(#roy-fuji-grad)" stroke="#002fa7" stroke-width="8"/>
-          <polygon points="216,154 248,188 408,468 242,468" fill="#ff6a00" opacity="0.28"/>
-          <polygon points="188,186 216,154 248,188 286,252 248,228 216,264 184,228 148,252" fill="#fbf8f1" stroke="#002fa7" stroke-width="5"/>
-          <line x1="120" y1="306" x2="318" y2="306" stroke="#fbf8f1" stroke-width="3.5" opacity="0.82"/>
-          <line x1="80" y1="372" x2="356" y2="372" stroke="#ff6a00" stroke-width="3.8" opacity="0.92"/>
-          <line x1="48" y1="428" x2="384" y2="428" stroke="#fbf8f1" stroke-width="3" opacity="0.65"/>
-          <g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
-            <line x1="384" y1="52" x2="384" y2="148" stroke="#ff6a00" stroke-width="13.5"/>
-            <line x1="358" y1="100" x2="410" y2="100" stroke="#002fa7" stroke-width="7.5"/>
-            <polygon points="352,148 416,148 430,194 338,194" fill="#ff6a00" stroke="#002fa7" stroke-width="5"/>
-            <path d="M350,194 L302,468 M418,194 L466,468" stroke="#002fa7" stroke-width="13.5"/>
-            <path d="M340,250 L428,250 M330,306 L438,306 M320,362 L448,362 M311,414 L457,414" stroke="#ff6a00" stroke-width="9.5"/>
-            <path d="M348,194 L432,250 M420,194 L336,250 M340,250 L438,306 M428,250 L330,306 M330,306 L448,362 M438,306 L320,362" stroke="#002fa7" stroke-width="5.8" opacity="0.86"/>
-            <path d="M350,468 Q384,400 418,468" stroke="#002fa7" stroke-width="10.5"/>
+          <g clip-path="url(#royal-postcard-clip)">
+            <rect x="44" y="54" width="424" height="404" rx="22" fill="#fbf8f1"/>
+            <rect x="44" y="54" width="424" height="14" fill="#002fa7"/>
+            <rect x="44" y="68" width="424" height="6" fill="#e65c00"/>
+            <g stroke="#e65c00" stroke-width="8" stroke-linecap="round">
+              <line x1="76" y1="106" x2="178" y2="106"/>
+              <line x1="76" y1="132" x2="144" y2="132"/>
+            </g>
+            <circle cx="386" cy="118" r="34" fill="none" stroke="#9e7e4f" stroke-width="3.5" stroke-dasharray="7 5" opacity="0.72"/>
+            <text x="386" y="123" text-anchor="middle" font-size="16" font-weight="700" fill="#002fa7" opacity="0.78">TYO</text>
+            ${sparkle(234, 122, 22, 5.5, '#002fa7', 0.9)}
+            ${sparkle(330, 102, 16, 4, '#e65c00', 0.95)}
+            <g clip-path="url(#royal-fuji-clip)">
+              <polygon points="186,356 296,174 318,174 428,356" fill="#002fa7"/>
+              <polygon points="307,174 428,356 307,356" fill="#001f73"/>
+              <polygon points="282,174 332,174 358,232 330,214 307,242 284,214 256,232" fill="#fbf8f1"/>
+            </g>
+            <polygon points="186,356 296,174 318,174 428,356" fill="none" stroke="#002fa7" stroke-width="9" stroke-linejoin="round"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="146" y1="144" x2="146" y2="206" stroke="#002fa7" stroke-width="8"/>
+              <polygon points="124,206 168,206 196,360 96,360" fill="#dce6ff" stroke="#e65c00" stroke-width="9"/>
+              <line x1="112" y1="258" x2="180" y2="258" stroke="#002fa7" stroke-width="7"/>
+              <line x1="104" y1="308" x2="188" y2="308" stroke="#002fa7" stroke-width="7"/>
+              <line x1="126" y1="206" x2="186" y2="360" stroke="#e65c00" stroke-width="5"/>
+              <line x1="166" y1="206" x2="106" y2="360" stroke="#e65c00" stroke-width="5"/>
+            </g>
+            <path d="M44,368 Q128,352 212,368 T380,368 T468,362 L468,458 L44,458 Z" fill="#dce6ff" stroke="#002fa7" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M72,402 Q156,388 240,402 T408,402 T452,398" fill="none" stroke="#e65c00" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
           </g>
+          <rect x="44" y="54" width="424" height="404" rx="22" fill="none" stroke="#002fa7" stroke-width="7" stroke-dasharray="14 8" opacity="0.55"/>
         </svg>`;
       }
 
-      // 4. 簡約時尚：無邊框、有線條（柔和星芒＋極簡單坡幾何富士山＋赤陶東京鐵塔＋俐落描邊）
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
+      if (themeKey === 'blocks') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" preserveAspectRatio="xMidYMid meet" class="w-full h-full pointer-events-none block">
+          <g fill="#3fa88c">
+            <rect x="74" y="72" width="166" height="136" rx="26"/>
+            <rect x="114" y="50" width="38" height="26" rx="8"/>
+            <rect x="180" y="50" width="38" height="26" rx="8"/>
+          </g>
+          <g fill="#f4d05c">
+            <rect x="262" y="72" width="176" height="136" rx="26"/>
+            <rect x="304" y="50" width="38" height="26" rx="8"/>
+            <rect x="368" y="50" width="38" height="26" rx="8"/>
+          </g>
+          <rect x="74" y="226" width="108" height="224" rx="22" fill="#2f80c8"/>
+          <polygon points="128,288 99,392 157,392" fill="#ffffff"/>
+          <rect x="196" y="226" width="114" height="224" rx="22" fill="#e06d3b"/>
+          <g fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="253" y1="242" x2="253" y2="282"/>
+            <line x1="238" y1="264" x2="268" y2="264" stroke-width="5.2"/>
+            <polygon points="238,282 268,282 292,430 214,430"/>
+            <line x1="229" y1="332" x2="277" y2="332" stroke-width="5.6"/>
+            <line x1="221" y1="382" x2="285" y2="382" stroke-width="5.6"/>
+            <line x1="240" y1="282" x2="279" y2="382" stroke-width="4.4"/>
+            <line x1="266" y1="282" x2="227" y2="382" stroke-width="4.4"/>
+            <line x1="229" y1="382" x2="287" y2="430" stroke-width="4.4"/>
+            <line x1="277" y1="382" x2="219" y2="430" stroke-width="4.4"/>
+            <path d="M240,430 A13,13 0 0,1 266,430" fill="#1b2f45" stroke="#fffaf0" stroke-width="5"/>
+          </g>
+          <rect x="324" y="226" width="114" height="224" rx="22" fill="#eef4fa"/>
+          <circle cx="381" cy="284" r="23" fill="#f4d05c"/>
+          <rect x="350" y="340" width="62" height="80" rx="13" fill="#3fa88c"/>
+        </svg>`;
+      }
+
+      if (themeKey === 'sketch') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" preserveAspectRatio="xMidYMid meet" class="w-full h-full pointer-events-none block">
+          <defs>
+            <clipPath id="sketch-fuji-clip">
+              <path d="M36,436 Q104,358 188,186 Q200,170 212,186 Q296,356 352,436 Z"/>
+            </clipPath>
+          </defs>
+          <g stroke="#7a4c2a" stroke-width="2.6" stroke-linecap="round" opacity="0.45">
+            <line x1="124" y1="74" x2="124" y2="92"/>
+            <line x1="124" y1="146" x2="124" y2="164"/>
+            <line x1="80" y1="119" x2="96" y2="119"/>
+            <line x1="152" y1="119" x2="168" y2="119"/>
+          </g>
+          ${sparkle(124, 119, 32, 7.5, '#9d6b3b', 0.96)}
+          ${sparkle(292, 134, 21, 5, '#7a6332', 0.9)}
+          <g clip-path="url(#sketch-fuji-clip)">
+            <path d="M36,436 Q104,358 188,186 Q200,170 212,186 Q296,356 352,436 Z" fill="#dfd3ba"/>
+            <path d="M200,176 L168,436 L352,436 Z" fill="#cbb892" opacity="0.72"/>
+            <g stroke="#6b4b32" stroke-width="2.4" stroke-linecap="round" opacity="0.32">
+              <line x1="106" y1="428" x2="188" y2="338"/>
+              <line x1="134" y1="428" x2="206" y2="348"/>
+              <line x1="162" y1="428" x2="226" y2="358"/>
+              <path d="M88,374 Q198,358 310,376" fill="none" stroke-dasharray="9 7"/>
+            </g>
+            <path d="M162,238 L184,218 L200,244 L216,218 L238,238 L220,174 L180,174 Z" fill="#fbf6eb"/>
+            <path d="M162,238 L184,218 L200,244 L216,218 L238,238" fill="none" stroke="#6b4b32" stroke-width="7" stroke-linejoin="round"/>
+          </g>
+          <path d="M36,436 Q104,358 188,186 Q200,170 212,186 Q296,356 352,436 Z" fill="none" stroke="#6b4b32" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M44,439 Q110,364 193,193 Q202,181 213,193 Q292,360 346,438" fill="none" stroke="#7a4c2a" stroke-width="2.6" stroke-dasharray="10 7" opacity="0.45"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="406" y1="84" x2="406" y2="180" stroke="#6b4b32" stroke-width="9"/>
+            <line x1="384" y1="132" x2="428" y2="132" stroke="#6b4b32" stroke-width="6.5"/>
+            <polygon points="362,180 450,180 468,436 344,436" fill="#b76c3f" stroke="#6b4b32" stroke-width="10"/>
+            <line x1="353" y1="266" x2="459" y2="266" stroke="#6b4b32" stroke-width="7.2"/>
+            <line x1="348" y1="348" x2="464" y2="348" stroke="#6b4b32" stroke-width="7.2"/>
+            <line x1="365" y1="180" x2="456" y2="348" stroke="#fbf6eb" stroke-width="3.6" opacity="0.55"/>
+            <line x1="447" y1="180" x2="356" y2="348" stroke="#fbf6eb" stroke-width="3.6" opacity="0.55"/>
+            <path d="M380,436 A26,26 0 0,1 432,436" fill="#fbf6eb" stroke="#6b4b32" stroke-width="8.5"/>
+          </g>
+          <path d="M28,438 Q128,426 248,438 T484,436" fill="none" stroke="#5e7239" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+          <path d="M64,452 Q184,446 304,454 T458,450" fill="none" stroke="#6b4b32" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.45"/>
+        </svg>`;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" preserveAspectRatio="xMidYMid meet" class="w-full h-full pointer-events-none block">
+        <g stroke="#e0b34c" stroke-width="3.2" stroke-linecap="round" opacity="0.65">
+          <line x1="140" y1="54" x2="140" y2="74"/>
+          <line x1="140" y1="170" x2="140" y2="190"/>
+          <line x1="72" y1="122" x2="92" y2="122"/>
+          <line x1="188" y1="122" x2="208" y2="122"/>
+        </g>
+        ${sparkle(140, 122, 38, 10, '#e0b34c', 0.98)}
         <defs>
-          <linearGradient id="min-fuji-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#8ab095"/>
-            <stop offset="100%" stop-color="#3d6349"/>
-          </linearGradient>
+          <clipPath id="minimal-fuji-clip">
+            <path d="M46,432 Q104,416 180,214 Q196,194 212,214 Q288,416 346,432 Z"/>
+          </clipPath>
         </defs>
-        <line x1="36" y1="464" x2="476" y2="464" stroke="#3d6349" stroke-width="4.5" opacity="0.35"/>
-        <line x1="56" y1="450" x2="374" y2="450" stroke="#5d7f9c" stroke-width="2.5" opacity="0.32"/>
-        ${sparkle(96, 118, 46, 13.5, '#e8bc52', 0.96, 0, '#3d6349', 4)}
-        ${sparkle(436, 100, 32, 9.5, '#7c9cb8', 0.92, 0, '#3d6349', 3.5)}
-        ${sparkle(154, 164, 21, 6.2, '#5d7f9c', 0.85, 0, '#3d6349', 3)}
-        ${sparkle(312, 134, 16, 5, '#e8bc52', 0.82, 0, '#3d6349', 2.5)}
-        <!-- 簡約時尚富士山：俐落單坡三角＋平直雪帽 -->
-        <polygon points="36,464 214,158 396,464" fill="url(#min-fuji-grad)" stroke="#2b4734" stroke-width="6" stroke-linejoin="round"/>
-        <polygon points="214,158 274,464 396,464" fill="#5d7f9c" opacity="0.38"/>
-        <polygon points="214,158 164,242 192,232 214,250 236,232 264,242" fill="#ffffff" stroke="#2b4734" stroke-width="4" stroke-linejoin="round"/>
-        <line x1="126" y1="364" x2="306" y2="364" stroke="#ffffff" stroke-width="2.5" opacity="0.35"/>
+        <g clip-path="url(#minimal-fuji-clip)">
+          <path d="M46,432 Q104,416 180,214 Q196,194 212,214 Q288,416 346,432 Z" fill="#4f775d"/>
+          <path d="M196,204 L196,432 L346,432 Z" fill="#3a5945" opacity="0.72"/>
+          <g fill="none" stroke="#dce8df" stroke-width="3" stroke-linecap="round" opacity="0.45">
+            <path d="M88,368 Q196,348 304,368"/>
+            <path d="M118,322 Q196,306 274,322"/>
+          </g>
+          <path d="M160,268 L180,250 L196,274 L212,250 L232,268 L215,198 L177,198 Z" fill="#ffffff"/>
+          <path d="M160,268 L180,250 L196,274 L212,250 L232,268" fill="none" stroke="#2c4434" stroke-width="7" stroke-linejoin="round"/>
+        </g>
+        <path d="M46,432 Q104,416 180,214 Q196,194 212,214 Q288,416 346,432 Z" fill="none" stroke="#2c4434" stroke-width="10" stroke-linejoin="round"/>
+        <line x1="34" y1="436" x2="462" y2="436" stroke="#2c4434" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="384" y1="56" x2="384" y2="148" stroke="#b95e3c" stroke-width="12"/>
-          <line x1="362" y1="102" x2="406" y2="102" stroke="#b95e3c" stroke-width="7.5"/>
-          <polygon points="352,148 416,148 430,194 338,194" fill="#b95e3c" stroke="#2b4734" stroke-width="4"/>
-          <path d="M350,194 L302,464 M418,194 L466,464" stroke="#3d6349" stroke-width="12.5"/>
-          <path d="M340,250 L428,250 M330,306 L438,306 M320,362 L448,362 M311,414 L457,414" stroke="#b95e3c" stroke-width="8.5"/>
-          <path d="M348,194 L432,250 M420,194 L336,250 M340,250 L438,306 M428,250 L330,306 M330,306 L448,362 M438,306 L320,362" stroke="#3d6349" stroke-width="5.8" opacity="0.82"/>
-          <path d="M350,464 Q384,400 418,464" stroke="#3d6349" stroke-width="10"/>
+          <line x1="386" y1="68" x2="386" y2="158" stroke="#c86442" stroke-width="9.5"/>
+          <line x1="360" y1="114" x2="412" y2="114" stroke="#c86442" stroke-width="8.5"/>
+          <polygon points="356,158 416,158 442,432 330,432" stroke="#c86442" stroke-width="9.5"/>
+          <line x1="346" y1="226" x2="426" y2="226" stroke="#c86442" stroke-width="8"/>
+          <line x1="340" y1="296" x2="432" y2="296" stroke="#c86442" stroke-width="8"/>
+          <line x1="335" y1="366" x2="437" y2="366" stroke="#c86442" stroke-width="8"/>
+          <line x1="360" y1="158" x2="430" y2="296" stroke="#c86442" stroke-width="5.5"/>
+          <line x1="412" y1="158" x2="342" y2="296" stroke="#c86442" stroke-width="5.5"/>
+          <line x1="346" y1="296" x2="436" y2="432" stroke="#c86442" stroke-width="5.5"/>
+          <line x1="426" y1="296" x2="336" y2="432" stroke="#c86442" stroke-width="5.5"/>
+          <line x1="352" y1="261" x2="420" y2="261" stroke="#c86442" stroke-width="3.2" opacity="0.65"/>
+          <line x1="344" y1="331" x2="428" y2="331" stroke="#c86442" stroke-width="3.2" opacity="0.65"/>
+          <path d="M366,432 A20,20 0 0,1 406,432" stroke="#2c4434" stroke-width="9"/>
         </g>
       </svg>`;
     }
 
-    function generateDesktopIconPngDataUrl(size = 512) {
+    function buildThemeBrandWatermarkSvgMarkup() {
+      const themeKey = state.theme || 'minimal';
+      const baseSvg = buildThemeBrandSvgMarkup(512);
+      if (themeKey !== 'royal') return baseSvg;
+      return baseSvg.replace(/<rect x="44" y="54" width="424" height="404" rx="22" fill="#fbf8f1"\/>/, '');
+    }
+
+    function generateDesktopIconPngDataUrl(size = 512, options = {}) {
       try {
         const themeKey = state.theme || 'minimal';
+        const transparentBg = Boolean(options.transparent);
         const canvas = document.createElement('canvas');
         canvas.width = size;
         canvas.height = size;
@@ -1946,270 +1979,333 @@
         const s = size / 512;
         ctx.clearRect(0, 0, size, size);
 
-        const drawStar = (cx, cy, rO, rI, fill, alpha = 1, rotDeg = 0, strokeC = '', strokeW = 0) => {
+        if (!transparentBg) {
+          const bgMap = {
+            minimal: '#f3f5f1',
+            sketch: '#fbf6eb',
+            blocks: '#f4f7fb',
+            royal: '#fbf8f1'
+          };
+          ctx.fillStyle = bgMap[themeKey] || '#f3f5f1';
+          ctx.fillRect(0, 0, size, size);
+        }
+
+        const drawStar = (cx, cy, rO, rI, fill, alpha = 1) => {
           ctx.save();
           ctx.globalAlpha = alpha;
-          if (rotDeg) {
-            ctx.translate(cx * s, cy * s);
-            ctx.rotate((rotDeg * Math.PI) / 180);
-            ctx.translate(-cx * s, -cy * s);
-          }
           ctx.beginPath();
           for (let i = 0; i < 8; i++) {
             const r = i % 2 === 0 ? rO : rI;
             const a = (i * Math.PI) / 4 - Math.PI / 2;
             const x = cx * s + Math.cos(a) * r * s;
             const y = cy * s + Math.sin(a) * r * s;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           ctx.closePath();
           ctx.fillStyle = fill;
           ctx.fill();
-          if (strokeC && strokeW > 0) {
-            ctx.strokeStyle = strokeC;
-            ctx.lineWidth = strokeW * s;
-            ctx.lineJoin = 'round';
-            ctx.stroke();
-          }
           ctx.restore();
         };
 
-        const drawTower = (opts) => {
-          const { mainC, accentC, deckC, latticeC, strokeW, latticeAlpha = 0.72, dash = false, cap = 'round', baseY = 464 } = opts;
-          ctx.save();
-          ctx.lineCap = cap;
-          ctx.lineJoin = cap === 'square' ? 'miter' : 'round';
-
+        const roundRect = (x, y, w, h, r) => {
           ctx.beginPath();
-          ctx.moveTo(384 * s, 56 * s); ctx.lineTo(384 * s, 148 * s);
-          ctx.strokeStyle = accentC; ctx.lineWidth = strokeW * s; ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(362 * s, 102 * s); ctx.lineTo(406 * s, 102 * s);
-          ctx.lineWidth = 7.5 * s; ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(352 * s, 148 * s); ctx.lineTo(416 * s, 148 * s);
-          ctx.lineTo(430 * s, 194 * s); ctx.lineTo(338 * s, 194 * s);
-          ctx.closePath();
-          ctx.fillStyle = deckC; ctx.fill();
-          if (dash) {
-            ctx.strokeStyle = mainC;
-            ctx.lineWidth = 5.5 * s;
-            ctx.stroke();
-          }
-
-          ctx.beginPath();
-          ctx.moveTo(350 * s, 194 * s); ctx.lineTo(302 * s, baseY * s);
-          ctx.moveTo(418 * s, 194 * s); ctx.lineTo(466 * s, baseY * s);
-          ctx.strokeStyle = mainC; ctx.lineWidth = strokeW * s; ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(340 * s, 250 * s); ctx.lineTo(428 * s, 250 * s);
-          ctx.moveTo(330 * s, 306 * s); ctx.lineTo(438 * s, 306 * s);
-          ctx.moveTo(320 * s, 362 * s); ctx.lineTo(448 * s, 362 * s);
-          ctx.moveTo(311 * s, 414 * s); ctx.lineTo(457 * s, 414 * s);
-          ctx.strokeStyle = accentC; ctx.lineWidth = 8.5 * s; ctx.stroke();
-
-          ctx.save();
-          ctx.globalAlpha = latticeAlpha;
-          if (dash) ctx.setLineDash([10 * s, 7 * s]);
-          ctx.beginPath();
-          ctx.moveTo(348 * s, 194 * s); ctx.lineTo(432 * s, 250 * s);
-          ctx.moveTo(420 * s, 194 * s); ctx.lineTo(336 * s, 250 * s);
-          ctx.moveTo(340 * s, 250 * s); ctx.lineTo(438 * s, 306 * s);
-          ctx.moveTo(428 * s, 250 * s); ctx.lineTo(330 * s, 306 * s);
-          ctx.moveTo(330 * s, 306 * s); ctx.lineTo(448 * s, 362 * s);
-          ctx.moveTo(438 * s, 306 * s); ctx.lineTo(320 * s, 362 * s);
-          ctx.strokeStyle = latticeC; ctx.lineWidth = 5.2 * s; ctx.stroke();
-          ctx.restore();
-
-          ctx.beginPath();
-          ctx.moveTo(350 * s, baseY * s); ctx.quadraticCurveTo(384 * s, (baseY - 64) * s, 418 * s, baseY * s);
-          ctx.strokeStyle = mainC; ctx.lineWidth = 10 * s; ctx.stroke();
-          ctx.restore();
+          ctx.roundRect(x * s, y * s, w * s, h * s, r * s);
         };
 
         if (themeKey === 'sketch') {
+          drawStar(124, 119, 32, 7.5, '#9d6b3b', 0.96);
+          drawStar(292, 134, 21, 5, '#7a6332', 0.9);
+
           ctx.save();
-          ctx.strokeStyle = '#8c6d46';
-          ctx.lineWidth = 5 * s;
-          ctx.globalAlpha = 0.86;
-          ctx.setLineDash([6 * s, 9 * s]);
+          ctx.strokeStyle = 'rgba(122, 76, 42, 0.45)';
+          ctx.lineWidth = 2.6 * s;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(34 * s, 174 * s);
-          ctx.quadraticCurveTo(114 * s, 62 * s, 242 * s, 50 * s);
-          ctx.quadraticCurveTo(314 * s, 44 * s, 364 * s, 92 * s);
+          ctx.moveTo(124 * s, 74 * s); ctx.lineTo(124 * s, 92 * s);
+          ctx.moveTo(124 * s, 146 * s); ctx.lineTo(124 * s, 164 * s);
+          ctx.moveTo(80 * s, 119 * s); ctx.lineTo(96 * s, 119 * s);
+          ctx.moveTo(152 * s, 119 * s); ctx.lineTo(168 * s, 119 * s);
           ctx.stroke();
-          ctx.restore();
 
-          drawStar(92, 114, 54, 13.5, '#e8bc4e', 0.98, 16, '#5e432e', 7.5);
-          drawStar(442, 102, 40, 11, '#7c964b', 0.96, -18, '#5e432e', 6.5);
-          drawStar(156, 164, 24, 7, '#f2d488', 0.95, 24, '#5e432e', 5.5);
-          drawStar(314, 134, 19, 5.5, '#c97e44', 0.92, -12, '#5e432e', 4.5);
+          ctx.beginPath();
+          ctx.moveTo(36 * s, 436 * s);
+          ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s);
+          ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s);
+          ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#dfd3ba';
+          ctx.fill();
+          ctx.clip();
 
-          // 手繪雙峰富士山（Canvas PNG 同步）
-          ctx.save();
+          ctx.fillStyle = 'rgba(203, 184, 146, 0.72)';
           ctx.beginPath();
-          ctx.moveTo(18 * s, 468 * s);
-          ctx.bezierCurveTo(74 * s, 394 * s, 126 * s, 294 * s, 174 * s, 192 * s);
-          ctx.quadraticCurveTo(193 * s, 152 * s, 214 * s, 182 * s);
-          ctx.quadraticCurveTo(235 * s, 152 * s, 254 * s, 192 * s);
-          ctx.bezierCurveTo(302 * s, 294 * s, 352 * s, 394 * s, 408 * s, 468 * s);
-          ctx.closePath();
-          ctx.fillStyle = '#eadbc0';
+          ctx.moveTo(200 * s, 176 * s); ctx.lineTo(168 * s, 436 * s); ctx.lineTo(352 * s, 436 * s); ctx.closePath();
           ctx.fill();
-          ctx.save();
-          ctx.globalAlpha = 0.48;
+
+          ctx.strokeStyle = 'rgba(107, 75, 50, 0.32)';
+          ctx.lineWidth = 2.4 * s;
           ctx.beginPath();
-          ctx.moveTo(214 * s, 182 * s);
-          ctx.lineTo(206 * s, 468 * s);
-          ctx.lineTo(408 * s, 468 * s);
-          ctx.bezierCurveTo(352 * s, 394 * s, 302 * s, 294 * s, 254 * s, 192 * s);
-          ctx.closePath();
-          ctx.fillStyle = '#cbb58c';
-          ctx.fill();
-          ctx.restore();
-          ctx.beginPath();
-          ctx.moveTo(174 * s, 192 * s); ctx.quadraticCurveTo(193 * s, 152 * s, 214 * s, 182 * s);
-          ctx.quadraticCurveTo(235 * s, 152 * s, 254 * s, 192 * s);
-          ctx.bezierCurveTo(268 * s, 224 * s, 278 * s, 248 * s, 286 * s, 268 * s);
-          ctx.quadraticCurveTo(266 * s, 246 * s, 250 * s, 268 * s);
-          ctx.quadraticCurveTo(232 * s, 242 * s, 214 * s, 274 * s);
-          ctx.quadraticCurveTo(196 * s, 242 * s, 178 * s, 268 * s);
-          ctx.quadraticCurveTo(162 * s, 246 * s, 142 * s, 268 * s);
-          ctx.closePath();
+          ctx.moveTo(106 * s, 428 * s); ctx.lineTo(188 * s, 338 * s);
+          ctx.moveTo(134 * s, 428 * s); ctx.lineTo(206 * s, 348 * s);
+          ctx.moveTo(162 * s, 428 * s); ctx.lineTo(226 * s, 358 * s);
+          ctx.stroke();
+
           ctx.fillStyle = '#fbf6eb';
-          ctx.fill();
-          ctx.strokeStyle = '#5e432e';
-          ctx.lineWidth = 7 * s;
-          ctx.stroke();
           ctx.beginPath();
-          ctx.moveTo(18 * s, 468 * s);
-          ctx.bezierCurveTo(74 * s, 394 * s, 126 * s, 294 * s, 174 * s, 192 * s);
-          ctx.quadraticCurveTo(193 * s, 152 * s, 214 * s, 182 * s);
-          ctx.quadraticCurveTo(235 * s, 152 * s, 254 * s, 192 * s);
-          ctx.bezierCurveTo(302 * s, 294 * s, 352 * s, 394 * s, 408 * s, 468 * s);
+          ctx.moveTo(162 * s, 238 * s); ctx.lineTo(184 * s, 218 * s); ctx.lineTo(200 * s, 244 * s);
+          ctx.lineTo(216 * s, 218 * s); ctx.lineTo(238 * s, 238 * s); ctx.lineTo(220 * s, 174 * s); ctx.lineTo(180 * s, 174 * s);
           ctx.closePath();
-          ctx.setLineDash([190 * s, 6 * s]);
-          ctx.lineWidth = 10.5 * s;
+          ctx.fill();
+
+          ctx.strokeStyle = '#6b4b32'; ctx.lineWidth = 7 * s; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(162 * s, 238 * s); ctx.lineTo(184 * s, 218 * s); ctx.lineTo(200 * s, 244 * s);
+          ctx.lineTo(216 * s, 218 * s); ctx.lineTo(238 * s, 238 * s);
           ctx.stroke();
           ctx.restore();
 
-          drawTower({ mainC: '#5e432e', accentC: '#b3542d', deckC: '#f5e7ca', latticeC: '#5e432e', strokeW: 12.5, latticeAlpha: 0.88, dash: true, baseY: 468 });
-        } else if (themeKey === 'blocks') {
-          drawStar(110, 128, 54, 16, '#153656', 0.34);
-          drawStar(94, 112, 54, 16, '#f4d35e', 1, 0, '#153656', 9);
-          drawStar(450, 114, 38, 11.5, '#153656', 0.34);
-          drawStar(436, 98, 38, 11.5, '#52d1b2', 1, 0, '#153656', 8);
-          drawStar(158, 166, 25, 7.5, '#3b9ae1', 0.98, 0, '#153656', 6.5);
-          drawStar(312, 134, 19, 5.8, '#f4d35e', 1, 0, '#153656', 5.5);
-
-          // 積木拼接富士山（Canvas PNG 同步）
-          const blocks = [
-            { x: 198, y: 148, w: 36, h: 32, fill: '#ffffff' },
-            { x: 168, y: 190, w: 96, h: 40, fill: '#7ec4f8' },
-            { x: 126, y: 240, w: 180, h: 50, fill: '#3b9ae1' },
-            { x: 78, y: 300, w: 276, h: 62, fill: '#2563eb' },
-            { x: 30, y: 372, w: 372, h: 78, fill: '#1d4ed8' }
-          ];
-          blocks.forEach(b => {
-            ctx.save();
-            ctx.globalAlpha = 0.22;
-            ctx.fillStyle = '#153656';
-            ctx.fillRect((b.x + 8) * s, (b.y + 8) * s, b.w * s, b.h * s);
-            ctx.restore();
-
-            ctx.fillStyle = b.fill;
-            ctx.fillRect(b.x * s, b.y * s, b.w * s, b.h * s);
-            ctx.strokeStyle = '#153656';
-            ctx.lineWidth = 9 * s;
-            ctx.strokeRect(b.x * s, b.y * s, b.w * s, b.h * s);
-          });
-
-          drawTower({ mainC: '#153656', accentC: '#ef4444', deckC: '#f4d35e', latticeC: '#153656', strokeW: 16, latticeAlpha: 1, cap: 'square', baseY: 454 });
-        } else if (themeKey === 'royal') {
-          ctx.fillStyle = '#002fa7';
-          ctx.fillRect(28 * s, 64 * s, 296 * s, 4.5 * s);
-          ctx.fillStyle = '#ff6a00';
-          ctx.fillRect(28 * s, 76 * s, 182 * s, 3.2 * s);
-          ctx.fillRect(28 * s, 468 * s, 456 * s, 10 * s);
-          drawStar(92, 122, 62, 7.5, '#ff6a00', 0.99, 0, '#002fa7', 4.5);
-          drawStar(438, 104, 44, 6.5, '#ff6a00', 0.96, 0, '#002fa7', 4);
-          drawStar(154, 166, 27, 4.8, '#002fa7', 0.95, 0, '#ff6a00', 3);
-          drawStar(312, 134, 21, 4.2, '#ff6a00', 0.92, 0, '#002fa7', 3);
-
-          // 雜誌幾何切角富士山（Canvas PNG 同步）
           ctx.save();
-          const royGrad = ctx.createLinearGradient(0, 154 * s, 408 * s, 468 * s);
-          royGrad.addColorStop(0, '#4d82f3');
-          royGrad.addColorStop(0.55, '#002fa7');
-          royGrad.addColorStop(1, '#001654');
+          ctx.strokeStyle = '#6b4b32'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round';
           ctx.beginPath();
-          ctx.moveTo(18 * s, 468 * s); ctx.lineTo(188 * s, 186 * s); ctx.lineTo(216 * s, 154 * s); ctx.lineTo(248 * s, 188 * s); ctx.lineTo(408 * s, 468 * s);
+          ctx.moveTo(36 * s, 436 * s);
+          ctx.quadraticCurveTo(104 * s, 358 * s, 188 * s, 186 * s);
+          ctx.quadraticCurveTo(200 * s, 170 * s, 212 * s, 186 * s);
+          ctx.quadraticCurveTo(296 * s, 356 * s, 352 * s, 436 * s);
           ctx.closePath();
-          ctx.fillStyle = royGrad;
-          ctx.fill();
-          ctx.strokeStyle = '#002fa7';
-          ctx.lineWidth = 8 * s;
           ctx.stroke();
 
+          ctx.save();
+          ctx.strokeStyle = 'rgba(122, 76, 42, 0.45)';
+          ctx.lineWidth = 2.6 * s;
+          ctx.setLineDash([10 * s, 7 * s]);
           ctx.beginPath();
-          ctx.moveTo(188 * s, 186 * s); ctx.lineTo(216 * s, 154 * s); ctx.lineTo(248 * s, 188 * s);
-          ctx.lineTo(286 * s, 252 * s); ctx.lineTo(248 * s, 228 * s); ctx.lineTo(216 * s, 264 * s);
-          ctx.lineTo(184 * s, 228 * s); ctx.lineTo(148 * s, 252 * s);
-          ctx.closePath();
-          ctx.fillStyle = '#fbf8f1';
-          ctx.fill();
-          ctx.strokeStyle = '#002fa7';
-          ctx.lineWidth = 5 * s;
-          ctx.stroke();
-
-          ctx.strokeStyle = '#ff6a00';
-          ctx.lineWidth = 3.8 * s;
-          ctx.beginPath();
-          ctx.moveTo(80 * s, 372 * s); ctx.lineTo(356 * s, 372 * s);
+          ctx.moveTo(44 * s, 439 * s);
+          ctx.quadraticCurveTo(110 * s, 364 * s, 193 * s, 193 * s);
+          ctx.quadraticCurveTo(202 * s, 181 * s, 213 * s, 193 * s);
+          ctx.quadraticCurveTo(292 * s, 360 * s, 346 * s, 438 * s);
           ctx.stroke();
           ctx.restore();
 
-          drawTower({ mainC: '#002fa7', accentC: '#ff6a00', deckC: '#ff6a00', latticeC: '#002fa7', strokeW: 13.5, latticeAlpha: 0.86, cap: 'butt', baseY: 468 });
-        } else {
-          ctx.fillStyle = 'rgba(61, 99, 73, 0.35)';
-          ctx.fillRect(36 * s, 464 * s, 440 * s, 4.5 * s);
-          ctx.fillStyle = 'rgba(93, 127, 156, 0.32)';
-          ctx.fillRect(56 * s, 450 * s, 318 * s, 2.5 * s);
-          drawStar(96, 118, 46, 13.5, '#e8bc52', 0.96, 0, '#3d6349', 4);
-          drawStar(436, 100, 32, 9.5, '#7c9cb8', 0.92, 0, '#3d6349', 3.5);
-          drawStar(154, 164, 21, 6.2, '#5d7f9c', 0.85, 0, '#3d6349', 3);
-          drawStar(312, 134, 16, 5, '#e8bc52', 0.82, 0, '#3d6349', 2.5);
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(406 * s, 84 * s); ctx.lineTo(406 * s, 180 * s); ctx.lineWidth = 9 * s; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(384 * s, 132 * s); ctx.lineTo(428 * s, 132 * s); ctx.lineWidth = 6.5 * s; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(362 * s, 180 * s); ctx.lineTo(450 * s, 180 * s); ctx.lineTo(468 * s, 436 * s); ctx.lineTo(344 * s, 436 * s); ctx.closePath();
+          ctx.fillStyle = '#b76c3f'; ctx.fill(); ctx.lineWidth = 10 * s; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(353 * s, 266 * s); ctx.lineTo(459 * s, 266 * s); ctx.moveTo(348 * s, 348 * s); ctx.lineTo(464 * s, 348 * s);
+          ctx.lineWidth = 7.2 * s; ctx.stroke();
 
-          // 簡約時尚單坡富士山（Canvas PNG 同步）
           ctx.save();
-          const minGrad = ctx.createLinearGradient(0, 158 * s, 0, 464 * s);
-          minGrad.addColorStop(0, '#8ab095');
-          minGrad.addColorStop(1, '#3d6349');
+          ctx.strokeStyle = 'rgba(251, 246, 235, 0.55)';
+          ctx.lineWidth = 3.6 * s;
           ctx.beginPath();
-          ctx.moveTo(36 * s, 464 * s); ctx.lineTo(214 * s, 158 * s); ctx.lineTo(396 * s, 464 * s);
-          ctx.closePath();
-          ctx.fillStyle = minGrad;
-          ctx.fill();
-          ctx.strokeStyle = '#2b4734';
+          ctx.moveTo(365 * s, 180 * s); ctx.lineTo(456 * s, 348 * s);
+          ctx.moveTo(447 * s, 180 * s); ctx.lineTo(356 * s, 348 * s);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.beginPath(); ctx.arc(406 * s, 436 * s, 26 * s, Math.PI, 0);
+          ctx.fillStyle = '#fbf6eb'; ctx.fill(); ctx.lineWidth = 8.5 * s; ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(94, 114, 57, 0.72)';
           ctx.lineWidth = 6 * s;
+          ctx.beginPath();
+          ctx.moveTo(28 * s, 438 * s);
+          ctx.bezierCurveTo(128 * s, 426 * s, 188 * s, 450 * s, 248 * s, 438 * s);
+          ctx.bezierCurveTo(308 * s, 426 * s, 396 * s, 448 * s, 484 * s, 436 * s);
           ctx.stroke();
+          ctx.restore();
+        } else if (themeKey === 'blocks') {
+          ctx.save();
+          ctx.fillStyle = '#3fa88c';
+          roundRect(74, 72, 166, 136, 26); ctx.fill();
+          roundRect(114, 50, 38, 26, 8); ctx.fill();
+          roundRect(180, 50, 38, 26, 8); ctx.fill();
+
+          ctx.fillStyle = '#f4d05c';
+          roundRect(262, 72, 176, 136, 26); ctx.fill();
+          roundRect(304, 50, 38, 26, 8); ctx.fill();
+          roundRect(368, 50, 38, 26, 8); ctx.fill();
+
+          ctx.fillStyle = '#2f80c8'; roundRect(74, 226, 108, 224, 22); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.moveTo(128 * s, 288 * s); ctx.lineTo(99 * s, 392 * s); ctx.lineTo(157 * s, 392 * s); ctx.closePath(); ctx.fill();
+
+          ctx.fillStyle = '#e06d3b'; roundRect(196, 226, 114, 224, 22); ctx.fill();
+          ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = 6 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(253 * s, 242 * s); ctx.lineTo(253 * s, 282 * s);
+          ctx.moveTo(238 * s, 282 * s); ctx.lineTo(268 * s, 282 * s); ctx.lineTo(292 * s, 430 * s); ctx.lineTo(214 * s, 430 * s); ctx.closePath();
+          ctx.stroke();
+          ctx.lineWidth = 5.2 * s;
+          ctx.beginPath(); ctx.moveTo(238 * s, 264 * s); ctx.lineTo(268 * s, 264 * s); ctx.stroke();
+          ctx.lineWidth = 5.6 * s;
+          ctx.beginPath(); ctx.moveTo(229 * s, 332 * s); ctx.lineTo(277 * s, 332 * s); ctx.moveTo(221 * s, 382 * s); ctx.lineTo(285 * s, 382 * s); ctx.stroke();
+          ctx.lineWidth = 4.4 * s;
+          ctx.beginPath();
+          ctx.moveTo(240 * s, 282 * s); ctx.lineTo(279 * s, 382 * s);
+          ctx.moveTo(266 * s, 282 * s); ctx.lineTo(227 * s, 382 * s);
+          ctx.moveTo(229 * s, 382 * s); ctx.lineTo(287 * s, 430 * s);
+          ctx.moveTo(277 * s, 382 * s); ctx.lineTo(219 * s, 430 * s);
+          ctx.stroke();
+          ctx.beginPath(); ctx.arc(253 * s, 430 * s, 13 * s, Math.PI, 0);
+          ctx.fillStyle = '#1b2f45'; ctx.fill(); ctx.lineWidth = 5 * s; ctx.stroke();
+
+          ctx.fillStyle = '#eef4fa'; roundRect(324, 226, 114, 224, 22); ctx.fill();
+          ctx.fillStyle = '#f4d05c'; ctx.beginPath(); ctx.arc(381 * s, 284 * s, 23 * s, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#3fa88c'; roundRect(350, 340, 62, 80, 13); ctx.fill();
+          ctx.restore();
+        } else if (themeKey === 'royal') {
+          ctx.save();
+          if (!transparentBg) {
+            ctx.fillStyle = '#fbf8f1';
+            roundRect(44, 54, 424, 404, 22);
+            ctx.fill();
+          }
+          ctx.save();
+          roundRect(44, 54, 424, 404, 22);
+          ctx.clip();
+
+          ctx.fillStyle = '#002fa7';
+          ctx.fillRect(44 * s, 54 * s, 424 * s, 14 * s);
+          ctx.fillStyle = '#e65c00';
+          ctx.fillRect(44 * s, 68 * s, 424 * s, 6 * s);
+
+          ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 8 * s; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(76 * s, 106 * s); ctx.lineTo(178 * s, 106 * s); ctx.moveTo(76 * s, 132 * s); ctx.lineTo(144 * s, 132 * s); ctx.stroke();
+          drawStar(234, 122, 22, 5.5, '#002fa7', 0.9);
+          drawStar(330, 102, 16, 4, '#e65c00', 0.95);
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(158, 126, 79, 0.72)';
+          ctx.lineWidth = 3.5 * s;
+          ctx.setLineDash([7 * s, 5 * s]);
+          ctx.beginPath(); ctx.arc(386 * s, 118 * s, 34 * s, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(0, 47, 167, 0.78)';
+          ctx.font = `700 ${Math.round(16 * s)}px "Noto Serif TC", serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('TYO', 386 * s, 120 * s);
+          ctx.restore();
+
+          ctx.beginPath(); ctx.moveTo(186 * s, 356 * s); ctx.lineTo(296 * s, 174 * s); ctx.lineTo(318 * s, 174 * s); ctx.lineTo(428 * s, 356 * s); ctx.closePath();
+          ctx.fillStyle = '#002fa7'; ctx.fill();
+          ctx.save(); ctx.clip();
+          ctx.fillStyle = '#001f73'; ctx.beginPath(); ctx.moveTo(307 * s, 174 * s); ctx.lineTo(428 * s, 356 * s); ctx.lineTo(307 * s, 356 * s); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fbf8f1'; ctx.beginPath(); ctx.moveTo(282 * s, 174 * s); ctx.lineTo(332 * s, 174 * s); ctx.lineTo(358 * s, 232 * s); ctx.lineTo(330 * s, 214 * s); ctx.lineTo(307 * s, 242 * s); ctx.lineTo(284 * s, 214 * s); ctx.lineTo(256 * s, 232 * s); ctx.closePath(); ctx.fill();
+          ctx.restore();
+          ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 9 * s; ctx.lineJoin = 'round'; ctx.stroke();
+
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(146 * s, 144 * s); ctx.lineTo(146 * s, 206 * s); ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 8 * s; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(124 * s, 206 * s); ctx.lineTo(168 * s, 206 * s); ctx.lineTo(196 * s, 360 * s); ctx.lineTo(96 * s, 360 * s); ctx.closePath();
+          ctx.fillStyle = '#dce6ff'; ctx.fill(); ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 9 * s; ctx.stroke();
+          ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 7 * s;
+          ctx.beginPath(); ctx.moveTo(112 * s, 258 * s); ctx.lineTo(180 * s, 258 * s); ctx.moveTo(104 * s, 308 * s); ctx.lineTo(188 * s, 308 * s); ctx.stroke();
+          ctx.strokeStyle = '#e65c00'; ctx.lineWidth = 5 * s;
+          ctx.beginPath(); ctx.moveTo(126 * s, 206 * s); ctx.lineTo(186 * s, 360 * s); ctx.moveTo(166 * s, 206 * s); ctx.lineTo(106 * s, 360 * s); ctx.stroke();
 
           ctx.beginPath();
-          ctx.moveTo(214 * s, 158 * s); ctx.lineTo(164 * s, 242 * s); ctx.lineTo(192 * s, 232 * s);
-          ctx.lineTo(214 * s, 250 * s); ctx.lineTo(236 * s, 232 * s); ctx.lineTo(264 * s, 242 * s);
+          ctx.moveTo(44 * s, 368 * s);
+          ctx.bezierCurveTo(128 * s, 352 * s, 170 * s, 384 * s, 212 * s, 368 * s);
+          ctx.bezierCurveTo(254 * s, 352 * s, 296 * s, 384 * s, 380 * s, 368 * s);
+          ctx.lineTo(468 * s, 362 * s); ctx.lineTo(468 * s, 458 * s); ctx.lineTo(44 * s, 458 * s); ctx.closePath();
+          ctx.fillStyle = '#dce6ff'; ctx.fill();
+          ctx.strokeStyle = '#002fa7'; ctx.lineWidth = 8 * s; ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(230, 92, 0, 0.72)'; ctx.lineWidth = 5 * s;
+          ctx.beginPath();
+          ctx.moveTo(72 * s, 402 * s);
+          ctx.bezierCurveTo(156 * s, 388 * s, 198 * s, 416 * s, 240 * s, 402 * s);
+          ctx.bezierCurveTo(282 * s, 388 * s, 324 * s, 416 * s, 408 * s, 402 * s);
+          ctx.stroke();
+
+          ctx.restore();
+          ctx.strokeStyle = 'rgba(0, 47, 167, 0.55)'; ctx.lineWidth = 7 * s;
+          ctx.setLineDash([14 * s, 8 * s]);
+          roundRect(44, 54, 424, 404, 22);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        } else {
+          drawStar(140, 122, 38, 10, '#e0b34c', 0.98);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(46 * s, 432 * s);
+          ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s);
+          ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s);
+          ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s);
           ctx.closePath();
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = '#4f775d';
           ctx.fill();
-          ctx.strokeStyle = '#2b4734';
-          ctx.lineWidth = 4 * s;
+          ctx.clip();
+
+          ctx.fillStyle = 'rgba(58, 89, 69, 0.72)';
+          ctx.beginPath(); ctx.moveTo(196 * s, 204 * s); ctx.lineTo(196 * s, 432 * s); ctx.lineTo(346 * s, 432 * s); ctx.closePath(); ctx.fill();
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(220, 232, 223, 0.45)';
+          ctx.lineWidth = 3 * s;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(88 * s, 368 * s); ctx.quadraticCurveTo(196 * s, 348 * s, 304 * s, 368 * s);
+          ctx.moveTo(118 * s, 322 * s); ctx.quadraticCurveTo(196 * s, 306 * s, 274 * s, 322 * s);
           ctx.stroke();
           ctx.restore();
 
-          drawTower({ mainC: '#3d6349', accentC: '#b95e3c', deckC: '#b95e3c', latticeC: '#3d6349', strokeW: 12.5, latticeAlpha: 0.82, baseY: 464 });
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.moveTo(160 * s, 268 * s); ctx.lineTo(180 * s, 250 * s); ctx.lineTo(196 * s, 274 * s); ctx.lineTo(212 * s, 250 * s); ctx.lineTo(232 * s, 268 * s); ctx.lineTo(215 * s, 198 * s); ctx.lineTo(177 * s, 198 * s); ctx.closePath(); ctx.fill();
+
+          ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 7 * s; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(160 * s, 268 * s); ctx.lineTo(180 * s, 250 * s); ctx.lineTo(196 * s, 274 * s); ctx.lineTo(212 * s, 250 * s); ctx.lineTo(232 * s, 268 * s); ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 10 * s; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(46 * s, 432 * s);
+          ctx.quadraticCurveTo(104 * s, 416 * s, 180 * s, 214 * s);
+          ctx.quadraticCurveTo(196 * s, 194 * s, 212 * s, 214 * s);
+          ctx.quadraticCurveTo(288 * s, 416 * s, 346 * s, 432 * s);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(44, 68, 52, 0.35)';
+          ctx.lineWidth = 4 * s;
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(34 * s, 436 * s); ctx.lineTo(462 * s, 436 * s); ctx.stroke();
+          ctx.restore();
+
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#c86442'; ctx.lineWidth = 9.5 * s;
+          ctx.beginPath(); ctx.moveTo(386 * s, 68 * s); ctx.lineTo(386 * s, 158 * s); ctx.stroke();
+          ctx.lineWidth = 8.5 * s;
+          ctx.beginPath(); ctx.moveTo(360 * s, 114 * s); ctx.lineTo(412 * s, 114 * s); ctx.stroke();
+          ctx.lineWidth = 9.5 * s;
+          ctx.beginPath(); ctx.moveTo(356 * s, 158 * s); ctx.lineTo(416 * s, 158 * s); ctx.lineTo(442 * s, 432 * s); ctx.lineTo(330 * s, 432 * s); ctx.closePath(); ctx.stroke();
+
+          ctx.lineWidth = 8 * s;
+          ctx.beginPath(); ctx.moveTo(346 * s, 226 * s); ctx.lineTo(426 * s, 226 * s); ctx.moveTo(340 * s, 296 * s); ctx.lineTo(432 * s, 296 * s); ctx.moveTo(335 * s, 366 * s); ctx.lineTo(437 * s, 366 * s); ctx.stroke();
+
+          ctx.lineWidth = 5.5 * s;
+          ctx.beginPath();
+          ctx.moveTo(360 * s, 158 * s); ctx.lineTo(430 * s, 296 * s);
+          ctx.moveTo(412 * s, 158 * s); ctx.lineTo(342 * s, 296 * s);
+          ctx.moveTo(346 * s, 296 * s); ctx.lineTo(436 * s, 432 * s);
+          ctx.moveTo(426 * s, 296 * s); ctx.lineTo(336 * s, 432 * s);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(200, 100, 66, 0.65)';
+          ctx.lineWidth = 3.2 * s;
+          ctx.beginPath(); ctx.moveTo(352 * s, 261 * s); ctx.lineTo(420 * s, 261 * s); ctx.moveTo(344 * s, 331 * s); ctx.lineTo(428 * s, 331 * s); ctx.stroke();
+          ctx.restore();
+
+          ctx.strokeStyle = '#2c4434'; ctx.lineWidth = 9 * s;
+          ctx.beginPath(); ctx.arc(386 * s, 432 * s, 20 * s, Math.PI, 0); ctx.stroke();
+          ctx.restore();
         }
 
         return canvas.toDataURL('image/png');
@@ -2228,13 +2324,13 @@
       const png192 = generateDesktopIconPngDataUrl(192);
       const png512 = generateDesktopIconPngDataUrl(512);
       const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+      const watermarkSvgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildThemeBrandWatermarkSvgMarkup());
       const iconUrl = png512 || png192 || svgDataUrl;
       latestDesktopIconPngUrl = iconUrl;
 
       const headerEl = document.querySelector('header.header-home-icon-backdrop');
       if (headerEl) {
-        const watermarkUrl = png192 || svgDataUrl;
-        headerEl.style.setProperty('--header-watermark-url', `url("${watermarkUrl.replace(/"/g, '%22')}")`);
+        headerEl.style.setProperty('--header-watermark-url', `url("${watermarkSvgDataUrl.replace(/"/g, '%22')}")`);
       }
 
       document.getElementById('favicon-link')?.setAttribute('href', png192 || svgDataUrl);
@@ -2270,7 +2366,7 @@
     }
 
     // =======================================================================
-    // 4. Navigation, Theme & Renderers (preserved from REV.250)
+    // 4. Navigation, Theme & Renderers
     // =======================================================================
     function setTheme(themeKey) {
       state.theme = THEME_META[themeKey] ? themeKey : 'minimal';
@@ -2303,12 +2399,17 @@
     }
 
     function getCompanionPaletteIndex(name) { const idx = (state.companions || []).findIndex(c => String(c).trim() === String(name || '').trim()); return idx >= 0 ? idx % 6 : 0; }
-    function renderCompanionBadge(name, extraClasses = '') { const label = String(name || '').trim() || '旅伴'; return `<span class="companion-pill companion-badge-${getCompanionPaletteIndex(label)} ${extraClasses}"><span class="companion-dot"></span><span>${esc(label)}</span></span>`; }
+    function renderCompanionBadge(name, extraClasses = '') {
+      const label = String(name || '').trim() || '旅伴';
+      const palIdx = getCompanionPaletteIndex(label);
+      const dot = getThemeCompanionDotHex(palIdx);
+      return `<span class="companion-pill companion-badge-${palIdx} ${extraClasses}" style="--comp-dot: ${dot};"><span class="companion-dot"></span><span>${esc(label)}</span></span>`;
+    }
     function getThemeCompanionDotHex(palIdx) {
       const maps = {
         minimal: ['#3d6349', '#b95e3c', '#5d7f9c', '#7d6b53', '#3d756d', '#9e536e'],
         sketch:  ['#5e7239', '#7a4c2a', '#997229', '#487368', '#a34938', '#6c578f'],
-        blocks:  ['#3b9ae1', '#d97706', '#2eb896', '#f27438', '#7c5dfa', '#e84a98'],
+        blocks:  ['#2f80c8', '#e06d3b', '#3fa88c', '#e6b83a', '#6d62d9', '#d4548a'],
         royal:   ['#002fa7', '#e65c00', '#9c7944', '#23799e', '#2f7d56', '#ad3973']
       };
       const palette = maps[state.theme] || maps.minimal;
@@ -2493,7 +2594,7 @@
         splitMatrixEl.innerHTML = companions.map((person, idx) => {
           const dot = getThemeCompanionDotHex(idx);
           const isChecked = hasPrevState ? prevChecked.has(person) : true;
-          return `<div class="flex items-center gap-1.5 p-1.5 rounded-lg border min-w-0 overflow-hidden" style="border-color: var(--border-color); background-color: ${isChecked ? 'var(--bg-subtle)' : 'var(--bg-surface)'}; opacity: ${isChecked ? '1' : '0.65'};"><label class="flex items-center gap-1.5 min-w-0 flex-1 cursor-pointer"><input type="checkbox" name="exp-split-member" value="${esc(person)}" ${isChecked ? 'checked' : ''} class="w-3.5 h-3.5 shrink-0 cursor-pointer" style="accent-color: var(--accent);" /><span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${dot};"></span><span class="text-[11px] font-bold truncate">${esc(person)}</span></label><div class="w-24 sm:w-28 max-w-[44%] shrink-0"><input type="number" step="any" min="0" placeholder="均攤" data-exp-share-person="${esc(person)}" value="${esc(prevShares[person] ?? '')}" class="w-full min-w-0 px-2 py-1 text-xs rounded border num-tabular text-right" style="border-color: var(--border-color); background-color: var(--bg-surface);" /></div></div>`;
+          return `<div class="flex items-center gap-1.5 p-1.5 rounded-lg border min-w-0 overflow-hidden" style="border-color: ${isChecked ? dot : 'var(--border-color)'}; background-color: ${isChecked ? 'var(--bg-subtle)' : 'var(--bg-surface)'}; opacity: ${isChecked ? '1' : '0.65'};"><label class="flex items-center gap-1.5 min-w-0 flex-1 cursor-pointer"><input type="checkbox" name="exp-split-member" value="${esc(person)}" ${isChecked ? 'checked' : ''} class="w-3.5 h-3.5 shrink-0 cursor-pointer" style="accent-color: ${dot};" /><span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${dot};"></span><span class="text-[11px] font-bold truncate">${esc(person)}</span></label><div class="w-24 sm:w-28 max-w-[44%] shrink-0"><input type="number" step="any" min="0" placeholder="均攤" data-exp-share-person="${esc(person)}" value="${esc(prevShares[person] ?? '')}" class="w-full min-w-0 px-2 py-1 text-xs rounded border num-tabular text-right" style="border-color: var(--border-color); background-color: var(--bg-surface);" /></div></div>`;
         }).join('');
       }
       validateExpenseFormShares();
@@ -2520,7 +2621,7 @@
           const pAmt = categoryPayerTotals[cat][person] || 0;
           const pPct = catAllVal > 0 ? Math.round((pAmt / catAllVal) * 100) : 0;
           const dimmed = expenseCategoryCompanionFilter !== 'ALL' && expenseCategoryCompanionFilter !== person;
-          return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[9.5px] font-semibold num-tabular ${dimmed ? 'opacity-35' : ''}" style="border-color: color-mix(in srgb, var(--border-color) 60%, transparent); background-color: var(--bg-subtle);"><span class="w-1.5 h-1.5 rounded-full" style="background-color: ${getThemeCompanionDotHex(idx)};"></span>${esc(person)} NT$${formatNum(pAmt)}${catAllVal > 0 ? ` <span class="opacity-65">${pPct}%</span>` : ''}</span>`;
+          return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[9.5px] font-semibold num-tabular ${dimmed ? 'opacity-35' : ''}" style="border-color: color-mix(in srgb, ${getThemeCompanionDotHex(idx)} 35%, var(--border-color)); background-color: var(--bg-subtle);"><span class="w-1.5 h-1.5 rounded-full" style="background-color: ${getThemeCompanionDotHex(idx)};"></span>${esc(person)} NT$${formatNum(pAmt)}${catAllVal > 0 ? ` <span class="opacity-65">${pPct}%</span>` : ''}</span>`;
         }).join('');
         return `<div class="p-2 rounded-lg border flex flex-col gap-1.5" style="border-color: color-mix(in srgb, var(--border-color) 68%, transparent); background-color: var(--bg-surface);"><div class="flex items-center justify-between gap-1.5 text-[11px]"><span class="font-bold flex items-center gap-1 min-w-0"><span class="truncate">${esc(cat)}</span><span class="text-[9.5px] px-1.5 rounded-full badge-accent num-tabular">${pct}%</span></span><span class="text-xs font-extrabold num-tabular">${formatMoney(val, 'TWD')}</span></div><div class="expense-meter-track"><div class="expense-meter-fill" style="width: ${pct}%; background-color: ${barColor};"></div></div><div class="flex flex-wrap gap-1">${payerChips}</div></div>`;
       }).join('');
@@ -2581,7 +2682,7 @@
         const splitIndividualChips = targets.map((person, pIdx) => {
           const shareTwd = Number(shareMap[person]) || 0, shareOrig = isJPY && rate > 0 ? shareTwd / rate : shareTwd;
           const dot = getThemeCompanionDotHex(companions.indexOf(person) >= 0 ? companions.indexOf(person) : pIdx);
-          return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-bold num-tabular" style="border-color: color-mix(in srgb, ${dot} 32%, var(--border-color)); background-color: var(--bg-surface);"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${dot};"></span><span>${esc(person)}</span><span style="color: var(--accent-2);">${formatMoney(shareOrig, e.currency, { decimals: 0 })}</span></span>`;
+          return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-bold num-tabular" style="border-color: color-mix(in srgb, ${dot} 38%, var(--border-color)); background-color: var(--bg-surface);"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${dot};"></span><span>${esc(person)}</span><span style="color: var(--accent-2);">${formatMoney(shareOrig, e.currency, { decimals: 0 })}</span></span>`;
         }).join('');
         return `<div class="expense-ledger-row"><div class="expense-ledger-main"><span class="expense-ledger-index num-tabular">${idx + 1}</span><div class="min-w-0 flex-1 space-y-1"><div class="flex items-center gap-1.5 flex-wrap"><span class="expense-ledger-title">${esc(e.title)}</span>${renderCompanionBadge(e.payer, 'text-[10px] px-1.5 py-0.5')}<span class="expense-meta-tag num-tabular">${esc(e.date || '03/19 (四)')}</span><span class="expense-meta-tag">${esc(e.category || '其他')}</span>${hasCustomShares ? `<span class="expense-meta-tag">自訂</span>` : ''}</div><div class="flex flex-wrap items-center gap-1">${splitIndividualChips}</div></div></div><div class="expense-ledger-meta"><div class="expense-ledger-amounts"><span class="expense-ledger-amount text-sm sm:text-base font-extrabold num-tabular">${formatMoney(amt, e.currency)}</span>${isJPY ? `<span class="expense-ledger-converted text-[11px] font-bold num-tabular">≈ ${formatMoney(convertedTwd, 'TWD')}</span>` : ''}</div><div class="flex items-center gap-1 shrink-0"><button type="button" data-edit-expense="${esc(e.id)}" class="px-2 py-1 text-[11px] font-bold rounded-lg border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface);">編輯</button><button type="button" data-delete-expense="${esc(e.id)}" class="px-2 py-1 text-[11px] font-bold rounded-lg border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent-2);">刪除</button></div></div></div>`;
       }).join('');
@@ -2631,7 +2732,8 @@
       renderTripMetricsStrip();
       document.getElementById('companion-roster-cards').innerHTML = companions.map((c, idx) => {
         const items = state.packing.filter(p => p.companion === c), pDone = items.filter(p => p.checked).length, pPct = items.length ? Math.round((pDone / items.length) * 100) : 0, selected = packingFilter === c;
-        return `<button type="button" data-select-companion="${esc(c)}" data-selected="${selected}" class="companion-member-card"><div class="companion-member-top"><span class="inline-flex items-center gap-1.5 text-xs font-bold truncate"><span class="w-2 h-2 rounded-full" style="background-color: ${getThemeCompanionDotHex(idx)};"></span>${esc(c)}</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md badge-accent num-tabular">${pPct}%</span></div><div class="companion-member-stat num-tabular"><span>${selected ? '已篩選' : '旅伴'}</span><span>${pDone}/${items.length}</span></div></button>`;
+        const dot = getThemeCompanionDotHex(idx);
+        return `<button type="button" data-select-companion="${esc(c)}" data-selected="${selected}" class="companion-member-card" style="--comp-dot: ${dot};"><div class="companion-member-top"><span class="inline-flex items-center gap-1.5 text-xs font-bold truncate"><span class="w-2 h-2 rounded-full" style="background-color: ${dot};"></span>${esc(c)}</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md badge-accent num-tabular">${pPct}%</span></div><div class="companion-member-stat num-tabular"><span>${selected ? '已篩選' : '旅伴'}</span><span>${pDone}/${items.length}</span></div></button>`;
       }).join('');
       const filtered = packingFilter === 'ALL' ? state.packing : state.packing.filter(p => p.companion === packingFilter);
       const listEl = document.getElementById('packing-list');
@@ -2998,7 +3100,7 @@
           const curName = editItemBtn.getAttribute('data-pack-name') || '', curCat = editItemBtn.getAttribute('data-pack-cat') || '其他物品', idSet = new Set((editItemBtn.getAttribute('data-pack-ids') || '').split(',').filter(Boolean)), rowEl = editItemBtn.closest('.packing-checklist-row');
           if (rowEl && !rowEl.querySelector('.pack-inline-edit-box')) {
             const box = document.createElement('div'); box.className = 'pack-inline-edit-box p-2 rounded-lg border flex flex-col sm:flex-row gap-1.5 w-full mt-1'; box.style.borderColor = 'var(--accent)'; box.style.backgroundColor = 'var(--bg-surface)';
-            box.innerHTML = `<select class="pack-edit-cat px-2 py-1 text-xs font-bold rounded border" style="border-color: var(--border-color); background-color: var(--bg-subtle);">${PACKING_CATEGORIES.map(c => `<option value="${esc(c)}" ${c === curCat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><input type="text" class="pack-edit-name flex-1 px-2 py-1 text-xs rounded border" value="${esc(curName)}" style="border-color: var(--border-color); background-color: var(--bg-surface);" /><div class="flex gap-1 shrink-0"><button type="button" class="pack-edit-save px-2.5 py-1 text-[10.5px] font-bold btn-accent cursor-pointer">儲存</button><button type="button" class="pack-edit-cancel px-2 py-1 text-[10.5px] font-bold rounded border cursor-pointer" style="border-color: var(--border-color);">取消</button></div>`;
+            box.innerHTML = `<select class="pack-edit-cat px-2 py-1 text-xs font-bold rounded border" style="border-color: var(--border-color); background-color: var(--bg-subtle);">${PACKING_CATEGORIES.map(c => `<option value="${esc(c)}" ${c === curCat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><input type="text" class="pack-edit-name flex-1 px-2 py-1 text-xs rounded border" value="${esc(curName)}" style="border-color: var(--border-color); background-color: var(--bg-surface);" /><div class="flex gap-1 shrink-0"><button type="button" class="pack-edit-save px-2.5 py-1 text-[10.5px] font-bold btn-accent cursor-pointer">儲存</button><button type="button" class="pack-edit-cancel px-2.5 py-1 text-[10.5px] font-bold rounded border cursor-pointer" style="border-color: var(--border-color);">取消</button></div>`;
             rowEl.appendChild(box);
             box.querySelector('.pack-edit-cancel')?.addEventListener('click', () => box.remove());
             box.querySelector('.pack-edit-save')?.addEventListener('click', () => { const nextName = box.querySelector('.pack-edit-name')?.value.trim(), nextCat = normalizePackingCategory(box.querySelector('.pack-edit-cat')?.value, nextName); if (nextName) { state.packing.forEach(p => { if (idSet.has(p.id)) { p.name = nextName; p.category = nextCat; } }); state.packing = dedupePacking(state.packing); saveDualEngine(); renderPacking(); } });
