@@ -1769,124 +1769,118 @@
     function buildThemeBrandSvgMarkup(size = 512) {
       const themeKey = state.theme || 'minimal';
 
-      const sparkle = (cx, cy, rOuter, rInner, fill, stroke = '', strokeW = 0, dash = '', opacity = 1) => {
+      const sparkle = (cx, cy, rOuter, rInner, fill, opacity = 1, rotateDeg = 0, stroke = '', strokeW = 0) => {
         const pts = [];
         for (let i = 0; i < 8; i++) {
           const r = i % 2 === 0 ? rOuter : rInner;
           const a = (i * Math.PI) / 4 - Math.PI / 2;
           pts.push(`${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`);
         }
-        const strokeAttr = stroke ? ` stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round"` : '';
-        const dashAttr = dash ? ` stroke-dasharray="${dash}" stroke-linecap="round"` : '';
-        return `<polygon points="${pts.join(' ')}" fill="${fill}" opacity="${opacity}"${strokeAttr}${dashAttr}/>`;
+        const rot = rotateDeg ? ` transform="rotate(${rotateDeg} ${cx} ${cy})"` : '';
+        const st = stroke ? ` stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round"` : '';
+        return `<polygon points="${pts.join(' ')}" fill="${fill}" opacity="${opacity}"${rot}${st}/>`;
       };
 
-      // 1. 手繪文青：铅筆虛線＋暖紙感＋手繪星星
+      // 1. 手繪文青：無邊框暖紙草圖線條＋抖動筆觸與手繪星星
       if (themeKey === 'sketch') {
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
-          ${sparkle(82, 106, 48, 12, '#e8b948', '#5e4028', 6.5, '13 7', 0.96)}
-          ${sparkle(450, 90, 34, 9, '#7f964e', '#5e4028', 5.2, '10 6', 0.94)}
-          ${sparkle(158, 158, 22, 6, '#fffdf7', '#5e4028', 4.5, '8 5', 0.92)}
-          ${sparkle(308, 128, 18, 5, '#d49a3a', '#5e4028', 4, '7 5', 0.88)}
-          <g stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="13 8">
-            <path d="M30,448 Q114,328 190,174 Q214,142 238,174 Q314,328 398,448 Z" fill="#efe4cc" stroke="#5e4028" stroke-width="10.5"/>
-            <path d="M214,160 L166,448 L398,448 Q314,328 238,174 Z" fill="#cbb791" opacity="0.32" stroke="none"/>
-            <path d="M190,174 L214,158 L238,174 L274,248 L254,234 L240,268 L226,242 L214,274 L201,242 L187,268 L173,234 L153,248 Z" fill="#fffdf7" stroke="#5e4028" stroke-width="6.5"/>
-          </g>
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 7">
-            <line x1="384" y1="54" x2="384" y2="144" stroke="#a9512b" stroke-width="10.5"/>
-            <line x1="364" y1="98" x2="404" y2="98" stroke="#a9512b" stroke-width="6.5"/>
-            <polygon points="354,144 414,144 428,190 340,190" fill="#f7eedc" stroke="#5e4028" stroke-width="8.5"/>
-            <path d="M352,190 L306,448 M416,190 L462,448" stroke="#5e4028" stroke-width="11"/>
-            <path d="M342,246 L426,246 M332,302 L436,302 M322,358 L446,358 M314,406 L454,406" stroke="#a9512b" stroke-width="7.2"/>
-            <path d="M349,190 L431,246 M419,190 L337,246 M342,246 L436,302 M426,246 L332,302 M332,302 L446,358 M436,302 L322,358" stroke="#7a4c2a" stroke-width="4.6" opacity="0.72"/>
-            <path d="M354,448 Q384,388 414,448" stroke="#5e4028" stroke-width="8.8"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            ${sparkle(82, 102, 48, 12, '#e6b84c', 0.96, 14, '#6e4f37', 5.5)}
+            ${sparkle(448, 94, 35, 9.5, '#7c964b', 0.92, -16, '#6e4f37', 4.5)}
+            ${sparkle(154, 152, 22, 6, '#f2d488', 0.9, 26, '#6e4f37', 3.5)}
+            ${sparkle(312, 126, 16, 5, '#c97e44', 0.85, -12, '#6e4f37', 3)}
+            <path d="M22,452 Q104,334 188,176 Q214,144 240,176 Q318,334 398,452 Z" fill="#eadbc0" stroke="#5e432e" stroke-width="8.5" stroke-dasharray="220 6"/>
+            <path d="M214,162 L166,452 L398,452 Q318,334 240,176 Z" fill="#cbb58c" opacity="0.52"/>
+            <path d="M188,176 L214,158 L240,176 L275,248 L254,234 L239,268 L225,242 L214,274 L201,242 L187,268 L173,234 L152,248 Z" fill="#fbf6eb" stroke="#5e432e" stroke-width="5.5"/>
+            <path d="M84,394 Q172,368 258,386 Q316,398 364,382" stroke="#856343" stroke-width="3.5" stroke-dasharray="8 8" opacity="0.65"/>
+            <line x1="384" y1="50" x2="384" y2="144" stroke="#b3542d" stroke-width="10.5"/>
+            <line x1="364" y1="96" x2="404" y2="96" stroke="#b3542d" stroke-width="7.5"/>
+            <polygon points="353,144 415,144 430,190 338,190" fill="#f5e7ca" stroke="#5e432e" stroke-width="6.5"/>
+            <path d="M351,190 L304,452 M417,190 L464,452" stroke="#5e432e" stroke-width="11"/>
+            <path d="M341,246 L427,246 M331,302 L437,302 M321,358 L447,358 M313,408 L455,408" stroke="#b3542d" stroke-width="8"/>
+            <path d="M348,190 L432,246 M420,190 L336,246 M341,246 L437,302 M427,246 L331,302 M331,302 L447,358 M437,302 L321,358" stroke="#856343" stroke-width="4.5" stroke-dasharray="9 7" opacity="0.85"/>
+            <path d="M352,452 Q384,390 416,452" stroke="#5e432e" stroke-width="9.5"/>
           </g>
         </svg>`;
       }
 
-      // 2. 積木拼接：高對比色塊＋硬邊描邊＋立體投影星星
+      // 2. 積木拼接：無邊框硬切色塊＋錯位深藍投影＋拼塊鐵塔
       if (themeKey === 'blocks') {
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
-          ${sparkle(96, 114, 48, 15, '#153656', 'none', 0, '', 0.22)}
-          ${sparkle(90, 108, 48, 15, '#f4d35e', '#153656', 8, '', 1)}
-          ${sparkle(450, 98, 34, 10.5, '#153656', 'none', 0, '', 0.22)}
-          ${sparkle(444, 92, 34, 10.5, '#52d1b2', '#153656', 7, '', 1)}
-          ${sparkle(152, 154, 22, 7, '#ffffff', '#153656', 6, '', 1)}
-          ${sparkle(312, 128, 17, 5.5, '#f4d35e', '#153656', 5, '', 1)}
-          <g stroke-linejoin="round" stroke-linecap="round">
-            <polygon points="42,456 198,182 222,166 246,182 402,456" fill="#153656" opacity="0.18"/>
-            <polygon points="34,448 190,174 214,158 238,174 394,448" fill="#3b9ae1" stroke="#153656" stroke-width="12"/>
-            <polygon points="214,158 238,174 394,448 214,448" fill="#2563eb" stroke="none" opacity="0.62"/>
-            <polygon points="190,174 214,158 238,174 274,248 254,234 240,268 226,242 214,274 201,242 187,268 173,234 153,248" fill="#ffffff" stroke="#153656" stroke-width="7"/>
-          </g>
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-            <line x1="384" y1="54" x2="384" y2="144" stroke="#ef4444" stroke-width="12"/>
-            <line x1="364" y1="98" x2="404" y2="98" stroke="#153656" stroke-width="7"/>
-            <polygon points="354,144 414,144 428,190 340,190" fill="#f4d35e" stroke="#153656" stroke-width="9"/>
-            <path d="M352,190 L306,448 M416,190 L462,448" stroke="#153656" stroke-width="12"/>
-            <path d="M342,246 L426,246 M332,302 L436,302 M322,358 L446,358 M314,406 L454,406" stroke="#ef4444" stroke-width="8"/>
-            <path d="M349,190 L431,246 M419,190 L337,246 M342,246 L436,302 M426,246 L332,302 M332,302 L446,358 M436,302 L322,358" stroke="#153656" stroke-width="5.2" opacity="0.82"/>
-            <path d="M354,448 Q384,388 414,448" stroke="#153656" stroke-width="10"/>
+          ${sparkle(102, 120, 50, 15, '#153656', 0.3)}
+          ${sparkle(84, 102, 50, 15, '#f4d35e', 1)}
+          ${sparkle(458, 104, 36, 11, '#153656', 0.3)}
+          ${sparkle(442, 88, 36, 11, '#52d1b2', 1)}
+          ${sparkle(154, 156, 23, 7, '#3b9ae1', 0.96)}
+          ${sparkle(312, 128, 18, 5.5, '#f4d35e', 0.98)}
+          <polygon points="48,458 202,184 226,168 250,184 404,458" fill="#153656" opacity="0.28"/>
+          <polygon points="30,448 188,174 212,158 236,174 394,448" fill="#3b9ae1"/>
+          <polygon points="212,158 236,174 394,448 212,448" fill="#2563eb"/>
+          <polygon points="188,174 212,158 236,174 274,248 253,234 238,268 225,242 212,274 199,242 186,268 171,234 150,248" fill="#ffffff"/>
+          <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+            <rect x="378" y="50" width="12" height="94" fill="#ef4444"/>
+            <rect x="360" y="92" width="48" height="10" fill="#f4d35e"/>
+            <polygon points="350,144 418,144 434,190 334,190" fill="#f4d35e"/>
+            <path d="M350,190 L302,448 M418,190 L466,448" stroke="#153656" stroke-width="15"/>
+            <path d="M339,246 L429,246 M329,302 L439,302 M319,358 L449,358 M311,406 L457,406" stroke="#ef4444" stroke-width="10"/>
+            <path d="M348,190 L432,246 M420,190 L336,246 M340,246 L438,302 M428,246 L330,302 M330,302 L448,358 M438,302 L320,358" stroke="#52d1b2" stroke-width="6.5"/>
+            <path d="M352,448 L384,392 L416,448" stroke="#153656" stroke-width="11.5"/>
           </g>
         </svg>`;
       }
 
-      // 3. 藍橘雜誌：克萊因藍＋愛馬仕橘＋編輯部幾何星芒
+      // 3. 藍橘雜誌：無邊框刊頭幾何＋克萊因藍＆愛馬仕橘銳角星芒
       if (themeKey === 'royal') {
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
           <defs>
             <linearGradient id="roy-fuji-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#e5eeff"/>
-              <stop offset="100%" stop-color="#87adf2"/>
+              <stop offset="0%" stop-color="#7ea8f5"/>
+              <stop offset="100%" stop-color="#002fa7"/>
             </linearGradient>
           </defs>
-          ${sparkle(88, 110, 50, 11, '#ff6a00', '#002fa7', 3.2, '', 0.98)}
-          ${sparkle(446, 94, 34, 8, '#ff6a00', 'none', 0, '', 0.94)}
-          ${sparkle(150, 154, 22, 5.5, '#002fa7', 'none', 0, '', 0.9)}
-          ${sparkle(312, 130, 17, 4.5, '#ff6a00', 'none', 0, '', 0.85)}
-          <g stroke-linejoin="round" stroke-linecap="round">
-            <path d="M34,448 Q116,328 190,174 Q214,142 238,174 Q312,328 394,448 Z" fill="url(#roy-fuji-grad)" stroke="#002fa7" stroke-width="11.5"/>
-            <path d="M214,160 L166,448 L394,448 Q312,328 238,174 Z" fill="#002fa7" opacity="0.28" stroke="none"/>
-            <path d="M190,174 L214,158 L238,174 L274,248 L254,234 L240,268 L226,242 L214,274 L201,242 L187,268 L173,234 L153,248 Z" fill="#fbf8f1" stroke="#002fa7" stroke-width="6.5"/>
-          </g>
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-            <line x1="384" y1="54" x2="384" y2="144" stroke="#ff6a00" stroke-width="11.5"/>
-            <line x1="364" y1="98" x2="404" y2="98" stroke="#ff6a00" stroke-width="6.5"/>
-            <polygon points="354,144 414,144 428,190 340,190" fill="#ffe4d1" stroke="#002fa7" stroke-width="8.5"/>
-            <path d="M352,190 L306,448 M416,190 L462,448" stroke="#002fa7" stroke-width="11.5"/>
-            <path d="M342,246 L426,246 M332,302 L436,302 M322,358 L446,358 M314,406 L454,406" stroke="#ff6a00" stroke-width="7.8"/>
-            <path d="M349,190 L431,246 M419,190 L337,246 M342,246 L436,302 M426,246 L332,302 M332,302 L446,358 M436,302 L322,358" stroke="#002fa7" stroke-width="4.8" opacity="0.76"/>
-            <path d="M354,448 Q384,388 414,448" stroke="#002fa7" stroke-width="9.2"/>
+          <rect x="20" y="446" width="472" height="8" fill="#ff6a00" opacity="0.9"/>
+          ${sparkle(86, 108, 56, 7.5, '#ff6a00', 0.99)}
+          ${sparkle(448, 92, 38, 6.5, '#ff6a00', 0.96)}
+          ${sparkle(150, 152, 24, 4.5, '#002fa7', 0.94)}
+          ${sparkle(312, 126, 19, 4, '#ff6a00', 0.9)}
+          <path d="M30,446 Q114,326 190,174 Q214,142 238,174 Q314,326 398,446 Z" fill="url(#roy-fuji-grad)"/>
+          <path d="M214,160 L166,446 L398,446 Q314,326 238,174 Z" fill="#001a66" opacity="0.56"/>
+          <path d="M190,174 L214,158 L238,174 L274,248 L254,234 L240,268 L226,242 L214,274 L201,242 L187,268 L173,234 L153,248 Z" fill="#fbf8f1"/>
+          <g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+            <line x1="384" y1="48" x2="384" y2="144" stroke="#ff6a00" stroke-width="12.5"/>
+            <line x1="360" y1="96" x2="408" y2="96" stroke="#ff6a00" stroke-width="7.5"/>
+            <polygon points="354,144 414,144 428,190 340,190" fill="#ff6a00"/>
+            <path d="M352,190 L306,446 M416,190 L462,446" stroke="#002fa7" stroke-width="12.5"/>
+            <path d="M342,246 L426,246 M332,302 L436,302 M322,358 L446,358 M314,406 L454,406" stroke="#ff6a00" stroke-width="8.5"/>
+            <path d="M349,190 L431,246 M419,190 L337,246 M342,246 L436,302 M426,246 L332,302 M332,302 L446,358 M436,302 L322,358" stroke="#002fa7" stroke-width="5" opacity="0.78"/>
+            <path d="M354,446 Q384,386 414,446" stroke="#002fa7" stroke-width="9.5"/>
           </g>
         </svg>`;
       }
 
-      // 4. 簡約時尚：柔和森綠＋霧藍陰影＋赤陶鐵塔
+      // 4. 簡約時尚：無邊框柔和漸層＋森綠／霧藍／赤陶極簡構圖
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-full pointer-events-none overflow-visible">
         <defs>
           <linearGradient id="min-fuji-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#e9f2eb"/>
-            <stop offset="100%" stop-color="#b5ccb9"/>
+            <stop offset="0%" stop-color="#8ab095"/>
+            <stop offset="100%" stop-color="#3d6349"/>
           </linearGradient>
         </defs>
-        ${sparkle(88, 108, 44, 13, '#e8bc52', '#3d6349', 2.4, '', 0.96)}
-        ${sparkle(444, 90, 31, 9, '#7c9cb8', 'none', 0, '', 0.9)}
-        ${sparkle(146, 152, 20, 6, '#5d7f9c', 'none', 0, '', 0.78)}
-        ${sparkle(312, 126, 16, 5, '#e8bc52', 'none', 0, '', 0.72)}
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <path d="M34,448 Q116,328 190,174 Q214,142 238,174 Q312,328 394,448 Z" fill="url(#min-fuji-grad)" stroke="#2a4633" stroke-width="11"/>
-          <path d="M214,160 L166,448 L394,448 Q312,328 238,174 Z" fill="#7c9cb8" opacity="0.34" stroke="none"/>
-          <path d="M190,174 L214,158 L238,174 L274,248 L254,234 L240,268 L226,242 L214,274 L201,242 L187,268 L173,234 L153,248 Z" fill="#ffffff" stroke="#2a4633" stroke-width="6.5"/>
-        </g>
-        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-          <line x1="384" y1="54" x2="384" y2="144" stroke="#b95e3c" stroke-width="11"/>
-          <line x1="364" y1="98" x2="404" y2="98" stroke="#b95e3c" stroke-width="6.5"/>
-          <polygon points="354,144 414,144 428,190 340,190" fill="#fae8e1" stroke="#2a4633" stroke-width="8.5"/>
-          <path d="M352,190 L306,448 M416,190 L462,448" stroke="#2a4633" stroke-width="11.5"/>
-          <path d="M342,246 L426,246 M332,302 L436,302 M322,358 L446,358 M314,406 L454,406" stroke="#b95e3c" stroke-width="7.5"/>
-          <path d="M349,190 L431,246 M419,190 L337,246 M342,246 L436,302 M426,246 L332,302 M332,302 L446,358 M436,302 L322,358" stroke="#3d6349" stroke-width="4.8" opacity="0.72"/>
-          <path d="M354,448 Q384,388 414,448" stroke="#2a4633" stroke-width="9"/>
+        ${sparkle(88, 108, 44, 13, '#e8bc52', 0.96)}
+        ${sparkle(444, 90, 31, 9, '#7c9cb8', 0.9)}
+        ${sparkle(146, 152, 20, 6, '#5d7f9c', 0.78)}
+        ${sparkle(312, 126, 16, 5, '#e8bc52', 0.74)}
+        <path d="M34,448 Q116,328 190,174 Q214,142 238,174 Q312,328 394,448 Z" fill="url(#min-fuji-grad)"/>
+        <path d="M214,160 L166,448 L394,448 Q312,328 238,174 Z" fill="#5d7f9c" opacity="0.45"/>
+        <path d="M190,174 L214,158 L238,174 L274,248 L254,234 L240,268 L226,242 L214,274 L201,242 L187,268 L173,234 L153,248 Z" fill="#ffffff"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="384" y1="54" x2="384" y2="144" stroke="#b95e3c" stroke-width="11.5"/>
+          <line x1="364" y1="98" x2="404" y2="98" stroke="#b95e3c" stroke-width="7"/>
+          <polygon points="354,144 414,144 428,190 340,190" fill="#b95e3c"/>
+          <path d="M352,190 L306,448 M416,190 L462,448" stroke="#3d6349" stroke-width="12"/>
+          <path d="M342,246 L426,246 M332,302 L436,302 M322,358 L446,358 M314,406 L454,406" stroke="#b95e3c" stroke-width="8"/>
+          <path d="M349,190 L431,246 M419,190 L337,246 M342,246 L436,302 M426,246 L332,302 M332,302 L446,358 M436,302 L322,358" stroke="#3d6349" stroke-width="5" opacity="0.72"/>
+          <path d="M354,448 Q384,388 414,448" stroke="#3d6349" stroke-width="9.5"/>
         </g>
       </svg>`;
     }
@@ -1903,9 +1897,14 @@
         const s = size / 512;
         ctx.clearRect(0, 0, size, size);
 
-        const drawStar = (cx, cy, rO, rI, fill, stroke = '', strokeW = 0, dash = [], alpha = 1) => {
+        const drawStar = (cx, cy, rO, rI, fill, alpha = 1, rotDeg = 0, strokeC = '', strokeW = 0) => {
           ctx.save();
           ctx.globalAlpha = alpha;
+          if (rotDeg) {
+            ctx.translate(cx * s, cy * s);
+            ctx.rotate((rotDeg * Math.PI) / 180);
+            ctx.translate(-cx * s, -cy * s);
+          }
           ctx.beginPath();
           for (let i = 0; i < 8; i++) {
             const r = i % 2 === 0 ? rO : rI;
@@ -1918,9 +1917,8 @@
           ctx.closePath();
           ctx.fillStyle = fill;
           ctx.fill();
-          if (stroke && strokeW > 0) {
-            if (dash.length) ctx.setLineDash(dash.map(d => d * s));
-            ctx.strokeStyle = stroke;
+          if (strokeC && strokeW > 0) {
+            ctx.strokeStyle = strokeC;
             ctx.lineWidth = strokeW * s;
             ctx.lineJoin = 'round';
             ctx.stroke();
@@ -1928,38 +1926,41 @@
           ctx.restore();
         };
 
-        const drawFuji = (topC, botC, shadowC, snowC, strokeC, strokeW, dash = [], shadowAlpha = 0.34, offsetX = 0, offsetY = 0) => {
+        const drawFuji = (opts) => {
+          const {
+            topC, botC, shadowC, snowC, shadowAlpha = 0.45,
+            offsetX = 0, offsetY = 0, strokeC = '', strokeW = 0, sharp = false, dash = false
+          } = opts;
           ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          if (dash.length) ctx.setLineDash(dash.map(d => d * s));
-
           ctx.beginPath();
           ctx.moveTo((34 + offsetX) * s, (448 + offsetY) * s);
-          ctx.quadraticCurveTo((116 + offsetX) * s, (328 + offsetY) * s, (190 + offsetX) * s, (174 + offsetY) * s);
-          ctx.quadraticCurveTo((214 + offsetX) * s, (142 + offsetY) * s, (238 + offsetX) * s, (174 + offsetY) * s);
-          ctx.quadraticCurveTo((312 + offsetX) * s, (328 + offsetY) * s, (394 + offsetX) * s, (448 + offsetY) * s);
+          if (sharp) {
+            ctx.lineTo((190 + offsetX) * s, (174 + offsetY) * s);
+            ctx.lineTo((214 + offsetX) * s, (158 + offsetY) * s);
+            ctx.lineTo((238 + offsetX) * s, (174 + offsetY) * s);
+            ctx.lineTo((394 + offsetX) * s, (448 + offsetY) * s);
+          } else {
+            ctx.quadraticCurveTo((116 + offsetX) * s, (328 + offsetY) * s, (190 + offsetX) * s, (174 + offsetY) * s);
+            ctx.quadraticCurveTo((214 + offsetX) * s, (142 + offsetY) * s, (238 + offsetX) * s, (174 + offsetY) * s);
+            ctx.quadraticCurveTo((312 + offsetX) * s, (328 + offsetY) * s, (394 + offsetX) * s, (448 + offsetY) * s);
+          }
           ctx.closePath();
           const g = ctx.createLinearGradient(0, (142 + offsetY) * s, 0, (448 + offsetY) * s);
           g.addColorStop(0, topC);
           g.addColorStop(1, botC);
           ctx.fillStyle = g;
           ctx.fill();
-          if (strokeC && strokeW > 0) {
-            ctx.strokeStyle = strokeC;
-            ctx.lineWidth = strokeW * s;
-            ctx.stroke();
-          }
 
           if (shadowAlpha > 0) {
             ctx.save();
-            ctx.setLineDash([]);
             ctx.globalAlpha = shadowAlpha;
             ctx.beginPath();
             ctx.moveTo((214 + offsetX) * s, (160 + offsetY) * s);
             ctx.lineTo((166 + offsetX) * s, (448 + offsetY) * s);
             ctx.lineTo((394 + offsetX) * s, (448 + offsetY) * s);
-            ctx.quadraticCurveTo((312 + offsetX) * s, (328 + offsetY) * s, (238 + offsetX) * s, (174 + offsetY) * s);
+            if (!sharp) {
+              ctx.quadraticCurveTo((312 + offsetX) * s, (328 + offsetY) * s, (238 + offsetX) * s, (174 + offsetY) * s);
+            }
             ctx.closePath();
             ctx.fillStyle = shadowC;
             ctx.fill();
@@ -1977,18 +1978,38 @@
             ctx.fill();
             if (strokeC && strokeW > 0) {
               ctx.strokeStyle = strokeC;
-              ctx.lineWidth = 6.5 * s;
+              ctx.lineWidth = Math.max(1.5, strokeW * 0.55) * s;
               ctx.stroke();
             }
+          }
+
+          if (strokeC && strokeW > 0) {
+            ctx.beginPath();
+            ctx.moveTo((34 + offsetX) * s, (448 + offsetY) * s);
+            if (sharp) {
+              ctx.lineTo((190 + offsetX) * s, (174 + offsetY) * s);
+              ctx.lineTo((214 + offsetX) * s, (158 + offsetY) * s);
+              ctx.lineTo((238 + offsetX) * s, (174 + offsetY) * s);
+              ctx.lineTo((394 + offsetX) * s, (448 + offsetY) * s);
+            } else {
+              ctx.quadraticCurveTo((116 + offsetX) * s, (328 + offsetY) * s, (190 + offsetX) * s, (174 + offsetY) * s);
+              ctx.quadraticCurveTo((214 + offsetX) * s, (142 + offsetY) * s, (238 + offsetX) * s, (174 + offsetY) * s);
+              ctx.quadraticCurveTo((312 + offsetX) * s, (328 + offsetY) * s, (394 + offsetX) * s, (448 + offsetY) * s);
+            }
+            ctx.closePath();
+            if (dash) ctx.setLineDash([220 * s, 6 * s]);
+            ctx.strokeStyle = strokeC;
+            ctx.lineWidth = strokeW * s;
+            ctx.stroke();
           }
           ctx.restore();
         };
 
-        const drawTower = (mainC, accentC, deckC, latticeC, strokeW, dash = []) => {
+        const drawTower = (opts) => {
+          const { mainC, accentC, deckC, latticeC, strokeW, latticeAlpha = 0.72, dash = false, cap = 'round' } = opts;
           ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          if (dash.length) ctx.setLineDash(dash.map(d => d * s));
+          ctx.lineCap = cap;
+          ctx.lineJoin = cap === 'square' ? 'miter' : 'round';
 
           ctx.beginPath();
           ctx.moveTo(384 * s, 54 * s); ctx.lineTo(384 * s, 144 * s);
@@ -1996,14 +2017,18 @@
 
           ctx.beginPath();
           ctx.moveTo(364 * s, 98 * s); ctx.lineTo(404 * s, 98 * s);
-          ctx.lineWidth = 6.5 * s; ctx.stroke();
+          ctx.lineWidth = 7 * s; ctx.stroke();
 
           ctx.beginPath();
           ctx.moveTo(354 * s, 144 * s); ctx.lineTo(414 * s, 144 * s);
           ctx.lineTo(428 * s, 190 * s); ctx.lineTo(340 * s, 190 * s);
           ctx.closePath();
           ctx.fillStyle = deckC; ctx.fill();
-          ctx.strokeStyle = mainC; ctx.lineWidth = 8.5 * s; ctx.stroke();
+          if (dash) {
+            ctx.strokeStyle = mainC;
+            ctx.lineWidth = 5 * s;
+            ctx.stroke();
+          }
 
           ctx.beginPath();
           ctx.moveTo(352 * s, 190 * s); ctx.lineTo(306 * s, 448 * s);
@@ -2015,10 +2040,11 @@
           ctx.moveTo(332 * s, 302 * s); ctx.lineTo(436 * s, 302 * s);
           ctx.moveTo(322 * s, 358 * s); ctx.lineTo(446 * s, 358 * s);
           ctx.moveTo(314 * s, 406 * s); ctx.lineTo(454 * s, 406 * s);
-          ctx.strokeStyle = accentC; ctx.lineWidth = 7.5 * s; ctx.stroke();
+          ctx.strokeStyle = accentC; ctx.lineWidth = 8 * s; ctx.stroke();
 
           ctx.save();
-          ctx.globalAlpha = 0.75;
+          ctx.globalAlpha = latticeAlpha;
+          if (dash) ctx.setLineDash([10 * s, 7 * s]);
           ctx.beginPath();
           ctx.moveTo(349 * s, 190 * s); ctx.lineTo(431 * s, 246 * s);
           ctx.moveTo(419 * s, 190 * s); ctx.lineTo(337 * s, 246 * s);
@@ -2026,46 +2052,48 @@
           ctx.moveTo(426 * s, 246 * s); ctx.lineTo(332 * s, 302 * s);
           ctx.moveTo(332 * s, 302 * s); ctx.lineTo(446 * s, 358 * s);
           ctx.moveTo(436 * s, 302 * s); ctx.lineTo(322 * s, 358 * s);
-          ctx.strokeStyle = latticeC; ctx.lineWidth = 4.8 * s; ctx.stroke();
+          ctx.strokeStyle = latticeC; ctx.lineWidth = 5 * s; ctx.stroke();
           ctx.restore();
 
           ctx.beginPath();
           ctx.moveTo(354 * s, 448 * s); ctx.quadraticCurveTo(384 * s, 388 * s, 414 * s, 448 * s);
-          ctx.strokeStyle = mainC; ctx.lineWidth = 9 * s; ctx.stroke();
+          ctx.strokeStyle = mainC; ctx.lineWidth = 9.5 * s; ctx.stroke();
           ctx.restore();
         };
 
         if (themeKey === 'sketch') {
-          drawStar(82, 106, 48, 12, '#e8b948', '#5e4028', 6.5, [13, 7], 0.96);
-          drawStar(450, 90, 34, 9, '#7f964e', '#5e4028', 5.2, [10, 6], 0.94);
-          drawStar(158, 158, 22, 6, '#fffdf7', '#5e4028', 4.5, [8, 5], 0.92);
-          drawStar(308, 128, 18, 5, '#d49a3a', '#5e4028', 4, [7, 5], 0.88);
-          drawFuji('#efe4cc', '#e3d5b7', '#cbb791', '#fffdf7', '#5e4028', 10.5, [13, 8], 0.32);
-          drawTower('#5e4028', '#a9512b', '#f7eedc', '#7a4c2a', 11, [10, 7]);
+          drawStar(82, 102, 48, 12, '#e6b84c', 0.96, 14, '#6e4f37', 5.5);
+          drawStar(448, 94, 35, 9.5, '#7c964b', 0.92, -16, '#6e4f37', 4.5);
+          drawStar(154, 152, 22, 6, '#f2d488', 0.9, 26, '#6e4f37', 3.5);
+          drawStar(312, 126, 16, 5, '#c97e44', 0.85, -12, '#6e4f37', 3);
+          drawFuji({ topC: '#eadbc0', botC: '#d7c4a1', shadowC: '#cbb58c', snowC: '#fbf6eb', shadowAlpha: 0.52, strokeC: '#5e432e', strokeW: 8.5, dash: true });
+          drawTower({ mainC: '#5e432e', accentC: '#b3542d', deckC: '#f5e7ca', latticeC: '#856343', strokeW: 11, latticeAlpha: 0.85, dash: true });
         } else if (themeKey === 'blocks') {
-          drawStar(96, 114, 48, 15, '#153656', '', 0, [], 0.22);
-          drawStar(90, 108, 48, 15, '#f4d35e', '#153656', 8, [], 1);
-          drawStar(450, 98, 34, 10.5, '#153656', '', 0, [], 0.22);
-          drawStar(444, 92, 34, 10.5, '#52d1b2', '#153656', 7, [], 1);
-          drawStar(152, 154, 22, 7, '#ffffff', '#153656', 6, [], 1);
-          drawStar(312, 128, 17, 5.5, '#f4d35e', '#153656', 5, [], 1);
-          drawFuji('#153656', '#153656', '#153656', '', '', 0, [], 0, 8, 8);
-          drawFuji('#3b9ae1', '#3b9ae1', '#2563eb', '#ffffff', '#153656', 12, [], 0.62);
-          drawTower('#153656', '#ef4444', '#f4d35e', '#153656', 12, []);
+          drawStar(102, 120, 50, 15, '#153656', 0.3);
+          drawStar(84, 102, 50, 15, '#f4d35e', 1);
+          drawStar(458, 104, 36, 11, '#153656', 0.3);
+          drawStar(442, 88, 36, 11, '#52d1b2', 1);
+          drawStar(154, 156, 23, 7, '#3b9ae1', 0.96);
+          drawStar(312, 128, 18, 5.5, '#f4d35e', 0.98);
+          drawFuji({ topC: '#153656', botC: '#153656', shadowC: '#153656', snowC: '', shadowAlpha: 0, offsetX: 14, offsetY: 10, sharp: true });
+          drawFuji({ topC: '#3b9ae1', botC: '#2563eb', shadowC: '#1d4ed8', snowC: '#ffffff', shadowAlpha: 0.45, sharp: true });
+          drawTower({ mainC: '#153656', accentC: '#ef4444', deckC: '#f4d35e', latticeC: '#52d1b2', strokeW: 14.5, latticeAlpha: 1, cap: 'square' });
         } else if (themeKey === 'royal') {
-          drawStar(88, 110, 50, 11, '#ff6a00', '#002fa7', 3.2, [], 0.98);
-          drawStar(446, 94, 34, 8, '#ff6a00', '', 0, [], 0.94);
-          drawStar(150, 154, 22, 5.5, '#002fa7', '', 0, [], 0.9);
-          drawStar(312, 130, 17, 4.5, '#ff6a00', '', 0, [], 0.85);
-          drawFuji('#e5eeff', '#87adf2', '#002fa7', '#fbf8f1', '#002fa7', 11.5, [], 0.28);
-          drawTower('#002fa7', '#ff6a00', '#ffe4d1', '#002fa7', 11.5, []);
+          ctx.fillStyle = '#ff6a00';
+          ctx.fillRect(20 * s, 446 * s, 472 * s, 8 * s);
+          drawStar(86, 108, 56, 7.5, '#ff6a00', 0.99);
+          drawStar(448, 92, 38, 6.5, '#ff6a00', 0.96);
+          drawStar(150, 152, 24, 4.5, '#002fa7', 0.94);
+          drawStar(312, 126, 19, 4, '#ff6a00', 0.9);
+          drawFuji({ topC: '#7ea8f5', botC: '#002fa7', shadowC: '#001a66', snowC: '#fbf8f1', shadowAlpha: 0.56 });
+          drawTower({ mainC: '#002fa7', accentC: '#ff6a00', deckC: '#ff6a00', latticeC: '#002fa7', strokeW: 12.5, latticeAlpha: 0.78, cap: 'butt' });
         } else {
-          drawStar(88, 108, 44, 13, '#e8bc52', '#3d6349', 2.4, [], 0.96);
-          drawStar(444, 90, 31, 9, '#7c9cb8', '', 0, [], 0.9);
-          drawStar(146, 152, 20, 6, '#5d7f9c', '', 0, [], 0.78);
-          drawStar(312, 126, 16, 5, '#e8bc52', '', 0, [], 0.72);
-          drawFuji('#e9f2eb', '#b5ccb9', '#7c9cb8', '#ffffff', '#2a4633', 11, [], 0.34);
-          drawTower('#2a4633', '#b95e3c', '#fae8e1', '#3d6349', 11.5, []);
+          drawStar(88, 108, 44, 13, '#e8bc52', 0.96);
+          drawStar(444, 90, 31, 9, '#7c9cb8', 0.9);
+          drawStar(146, 152, 20, 6, '#5d7f9c', 0.78);
+          drawStar(312, 126, 16, 5, '#e8bc52', 0.74);
+          drawFuji({ topC: '#8ab095', botC: '#3d6349', shadowC: '#5d7f9c', snowC: '#ffffff', shadowAlpha: 0.45 });
+          drawTower({ mainC: '#3d6349', accentC: '#b95e3c', deckC: '#b95e3c', latticeC: '#3d6349', strokeW: 12, latticeAlpha: 0.72 });
         }
 
         return canvas.toDataURL('image/png');
