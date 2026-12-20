@@ -1153,9 +1153,6 @@
               <i class="fa-solid fa-upload"></i><span>匯入 JSON</span>
               <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" />
             </label>
-            <button type="button" id="btn-reset-trip" class="px-3.5 py-2 text-xs font-bold rounded-xl border cursor-pointer" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--accent-2);">
-              重設 REV.250
-            </button>
           </div>
         </div>
       </div>
@@ -2931,7 +2928,6 @@
       document.getElementById('btn-export-handbook')?.addEventListener('click', exportTravelHandbook);
       document.getElementById('btn-export-json')?.addEventListener('click', () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = Object.assign(document.createElement('a'), { href: url, download: `${state.id}-rev${state.revision}-backup.json` }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); });
       document.getElementById('backup-file-input')?.addEventListener('change', e => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(String(reader.result || '')); state = normalizeTripData(parsed?.data || parsed); saveDualEngine(); renderAll(); } catch (err) { console.warn('JSON import error:', err); } }; reader.readAsText(file); e.target.value = ''; });
-      document.getElementById('btn-reset-trip')?.addEventListener('click', () => { state = structuredClone(DEFAULT_TRIP); saveDualEngine(); renderAll(); });
 
       window.addEventListener('trip-cloud-sdk-ready', initSharedUrlCloudSync, { once: true });
       window.addEventListener('focusin', e => { if (e.target && e.target.matches('input, textarea, select, [contenteditable="true"]')) setTimeout(lockViewportZoomDuringTyping, 40); });
